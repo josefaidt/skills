@@ -25,7 +25,7 @@ Keep this turn read-only, apart from running the coverage check below. Do not me
 | Hard to reverse | Each decision that would cost a migration, a breaking change, or lost data to undo, with whether an ADR records it |
 | Exceptions | Each accepted exception to a `blocking` `SHOULD` rule, each rejected exception to a `MUST` rule as a possible change to that rule, and each finding that merged unfixed |
 | Rules | Each rule ready to promote, retire, or rewrite under the repository's thresholds, with its counts. Each rule candidate that came up in more than one pull request |
-| Coverage | Required behaviors (`MUST` or P0) with no test first, then expected ones (`SHOULD` or P1). Each RFC or PRD that has every required behavior tested and is not yet `implemented`. IDs in tests that no document defines |
+| Coverage | Required behaviors (`MUST` or P0) with no test first, then expected ones (`SHOULD` or P1). Each RFC or PRD that has every required behavior tested and has no `stage: implemented` yet. IDs in tests that no document defines |
 
 Leave out findings that were fixed, advisory findings that merged unfixed on a rule nobody proposes to change, the list of tasks, and how the work went. The pull requests hold that.
 

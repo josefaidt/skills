@@ -43,7 +43,7 @@ A `GLOSSARY_MAP.md` at the repository root marks a repository with several conte
 
 Create files lazily, once you have something to write. A `GLOSSARY.md` appears when its first term is resolved, and a `docs/adr/` directory when its first ADR is needed. When you create the first glossary, add a pointer to it wherever the repository lists its docs for agents, such as `AGENTS.md`, so other sessions read it for vocabulary.
 
-An ADR follows the conventions of the `docs/` directory it lands in. If the other documents there open with frontmatter, follow a naming scheme, or appear in a generated index, the ADR does the same.
+An ADR opens with the OKF frontmatter in the format reference, and otherwise follows the conventions of the `docs/` directory it lands in. If the other documents there follow a naming scheme or appear in an `index.md`, the ADR does the same.
 
 ## During the session
 

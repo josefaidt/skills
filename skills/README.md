@@ -47,6 +47,7 @@ Document structure lives in reference files, so a task only pays for the shape i
 | [`writing-prose/references/markdown-gfm.md`](./writing-prose/references/markdown-gfm.md) | GFM formatting: fences, lists, headings, tables, emphasis, blockquotes |
 | [`writing-prose/references/developer-docs.md`](./writing-prose/references/developer-docs.md) | Tutorials, how-tos, reference, and explanation, after Diátaxis |
 | [`writing-prose/references/briefings.md`](./writing-prose/references/briefings.md) | Pull request bodies, commit messages, issues, thread replies, and task reports |
+| [`writing-prose/references/okf.md`](./writing-prose/references/okf.md) | Frontmatter, types, links, and reserved filenames for documents in a repository's `docs/`, which form an Open Knowledge Format (OKF) v0.2 bundle |
 | [`writing-prose/references/revising.md`](./writing-prose/references/revising.md) | Revising a shared document, superseding versions, moving content in, and changelogs |
 
 The anti-pattern catalog draws on two open-source skills that document AI writing tells:

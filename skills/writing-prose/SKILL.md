@@ -66,6 +66,8 @@ Pick the kind before writing, and keep one document to one kind. Split and link 
 | Business document | A product or business analysis for stakeholders | [references/business-doc.md](references/business-doc.md) |
 | Proposal | Options weighed against tenets, and a recommendation | [references/proposal.md](references/proposal.md), with [tenets](references/tenets.md) and [FAQs](references/faqs.md) |
 
+A document that lives in a repository's `docs/` directory is also a concept in an Open Knowledge Format (OKF) bundle. Load [references/okf.md](references/okf.md) for its frontmatter, links, and reserved filenames.
+
 [references/revising.md](references/revising.md) covers revising a shared document, writing a new version, moving content in, and changelogs. [references/markdown-gfm.md](references/markdown-gfm.md) covers markdown formatting.
 
 ## Known tells

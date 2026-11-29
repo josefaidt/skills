@@ -8,7 +8,9 @@ Skills follow the [Agent Skills](https://code.claude.com/docs/en/skills) format:
 
 ```
 .claude-plugin/
-  marketplace.json          the plugins, each a group of skills
+  marketplace.json          the plugins: each group of skills, three pinned upstream plugins, and all
+plugins/
+  all/                      the plugin that installs every other plugin as a dependency
 skills/
   writing-prose/            layered prose rules, plus structure for each kind of document
     SKILL.md
@@ -81,8 +83,22 @@ The repo is a Claude Code plugin marketplace, `josefaidt-skills`, defined in [`.
 | `learn-mcp-apps` | `learn-mcp-apps` |
 | `issues` | `new-github-repo`, `filing-issues`, `addressing-issues`, `coordinating-sessions` |
 | `deploys` | `deploying-with-alchemy` |
+| `impeccable` | Paul Bakaus's [Impeccable](https://github.com/pbakaus/impeccable) skill, from `plugin/skills/impeccable`, without the hooks and agents its own plugin adds |
+| `emil-kowalski` | Emil Kowalski's [skills](https://github.com/emilkowalski/skills) for animation, gestures, and interface taste |
+| `okf` | Fabricio Telles's [`okf-open-knowledge-format`](https://github.com/fabricioctelles/skills/tree/main/skills/okf-open-knowledge-format), for the docs bundle the docs skills write |
+| `all` | None of its own. It depends on every plugin above, so one install brings them all |
 
-Install a plugin from inside Claude Code:
+The three upstream plugins are read from their own repositories at a pinned commit, the `sha` in each entry's `source`. Upstream changes reach you only when that `sha` moves, which matters because a plugin can run code. To take an upstream update, read its diff since the pinned commit, then set the `sha` to the new commit.
+
+The `impeccable` entry reads only the skill folder, so it registers none of the hooks that Impeccable's own plugin does. Those hooks run Impeccable's design checker, a binary the skill downloads from GitHub into `~/.impeccable/` unless `IMPECCABLE_HOME` points elsewhere, after every `Edit` or `Write` in every project and again at the end of each turn. Without them, the skill asks the agent to run the checker once at the end of a UI change instead. For the hooks, install Impeccable's own plugin with `claude plugin marketplace add pbakaus/impeccable` and `claude plugin install impeccable@impeccable`.
+
+Install everything with one command:
+
+```sh
+claude plugin install all@josefaidt-skills --marketplace josefaidt/skills
+```
+
+Or install one plugin at a time from inside Claude Code:
 
 ```
 /plugin install writing --marketplace josefaidt/skills
@@ -150,4 +166,4 @@ Tool versions are pinned in the root `package.json` catalog. Reference them from
 4. Add `user-invocable: false` for skills an agent should load on its own, and `argument-hint` for skills a user invokes with arguments.
 5. Keep the skill self-contained. Do not write a prerequisite that tells the agent to load a file in a sibling skill directory, because the relative path breaks the moment someone installs one skill without the other. Rules two skills share belong in a reference file inside one of them, or the two skills belong together as one.
 6. Add a row to [`skills/README.md`](./skills/README.md).
-7. Add the skill's path to one plugin's `skills` list in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), or add a plugin for a new group, and the row to the plugin table above. Then run `claude plugin validate .`, which checks the manifest's shape but not that each skill path exists, so check the path by hand.
+7. Add the skill's path to one plugin's `skills` list in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), or add a plugin for a new group, and the row to the plugin table above. A new plugin also goes in the `dependencies` of [`plugins/all/.claude-plugin/plugin.json`](./plugins/all/.claude-plugin/plugin.json). Then run `claude plugin validate .`, which checks the manifest's shape but not that each skill path exists, so check the path by hand.

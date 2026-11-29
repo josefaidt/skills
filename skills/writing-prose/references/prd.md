@@ -16,7 +16,9 @@ A PRD has five required sections in this order, and closes with an optional FAQ.
 
 ```markdown
 ---
-kind: prd
+type: PRD
+title: [Feature name]
+description: [One sentence on what the feature lets its users do]
 key: [KEY]
 status: draft
 ---
@@ -37,6 +39,8 @@ status: draft
 
 ## FAQ (optional)
 ```
+
+The `type`, `title`, and `description` keys make the PRD a concept in the docs bundle, as [okf.md](okf.md) describes. Its `status` takes OKF's values, and `stage` marks where it is in this workflow.
 
 ### Executive summary
 
@@ -144,7 +148,7 @@ Rules:
 Every criterion opens with a bold ID, so a design document, a test, and a review can point at it. The ID is the PRD's key, the story number, and the criterion's number within the story, as in `RESET-3.2` for story 3, criterion 2 of the PRD whose key is `RESET`.
 
 - The key is a short uppercase word set once in the PRD's frontmatter (`key: RESET`), unique across the repository's RFCs and PRDs, and never changed.
-- The frontmatter `status` is `draft` while an agent writes it, `approved` once the maintainer merges it, and `implemented` once every P0 criterion has shipped with a test.
+- The frontmatter `status` is `draft` while an agent writes it and `stable` once the maintainer approves and merges it, with `stage: implemented` added once every P0 criterion has shipped with a test. A PRD that is dropped or replaced sets `status: deprecated`.
 - IDs never move. Add a new criterion at the end of its story with the next number, even when it reads better earlier.
 - To remove a criterion, keep its ID and strike its text through, as in `- **RESET-3.2** ~~A used link is rejected.~~`, so a test that still names it shows up as stale. To change one's meaning, strike it and add a new criterion. Fixing its wording keeps the ID.
 - A story keeps its number for the same reason. A removed story keeps its heading with "(removed)" after its title and its criteria struck through.

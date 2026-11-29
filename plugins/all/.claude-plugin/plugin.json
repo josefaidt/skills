@@ -1,0 +1,21 @@
+{
+  "name": "all",
+  "description": "Every plugin in this marketplace in one install: josefaidt's skill groups, Impeccable, Emil Kowalski's skills, and the Open Knowledge Format skill",
+  "author": {
+    "name": "josefaidt"
+  },
+  "dependencies": [
+    "writing",
+    "answering",
+    "typescript",
+    "design",
+    "review",
+    "agents",
+    "learn-mcp-apps",
+    "issues",
+    "deploys",
+    "impeccable",
+    "emil-kowalski",
+    "okf"
+  ]
+}

@@ -15,7 +15,7 @@ Run it after the design is drafted and again after each revision, and cut no tas
 2. The design: the RFC's Design section, or the design document.
 3. `CODING_STANDARDS.md` and any ADRs in `docs/adr/`, when they exist.
 
-Review an RFC's design only once its status is `accepted`, so the design is never checked against behavior the user has not approved. When a design document names no PRD, stop and ask which one it implements.
+Review an RFC's design only once it is accepted, with `status: stable`, so the design is never checked against behavior the user has not approved. When a design document names no PRD, stop and ask which one it implements.
 
 In what follows, a traced behavior is a `MUST` or `SHOULD` statement in an RFC, or a criterion of a P0 or P1 story in a PRD. Of those, `MUST` and P0 are required, and `SHOULD` and P1 are expected, as in the coverage check.
 
