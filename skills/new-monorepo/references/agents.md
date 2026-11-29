@@ -25,12 +25,10 @@ The skills are Claude Code plugins from the `josefaidt-skills` marketplace in [j
 
 ```sh
 claude plugin marketplace add josefaidt/skills
-claude plugin install writing@josefaidt-skills --scope project
-claude plugin install typescript@josefaidt-skills --scope project
-claude plugin install design@josefaidt-skills --scope project
-claude plugin install review@josefaidt-skills --scope project
-claude plugin install agents@josefaidt-skills --scope project
+claude plugin install all@josefaidt-skills --scope project
 ```
+
+`all` installs every plugin in the marketplace, including the upstream `impeccable`, `emil-kowalski`, and `okf` plugins.
 
 Load the matching skill before starting the work it covers.
 
@@ -47,6 +45,16 @@ Load the matching skill before starting the work it covers.
 | `review:reviewing-behavior` | Checking an RFC's behavior or a PRD before the maintainer reads it |
 | `review:reviewing-code` | Reviewing a diff or pull request |
 | `review:reviewing-design` | Reviewing a design document before cutting tasks from it |
+| `answering:answering-with-sources` | Answering a question whose answer depends on docs, specs, or code |
+| `issues:new-github-repo` | Setting up or checking the GitHub repository's settings and labels |
+| `issues:filing-issues` | Filing, editing, closing, or auditing an issue |
+| `issues:addressing-issues` | Carrying one issue to a reviewed pull request |
+| `issues:coordinating-sessions` | Running a milestone's issues across several sessions |
+| `deploys:deploying-with-alchemy` | Changing how the repository deploys to Cloudflare with Alchemy |
+| `learn-mcp-apps:learn-mcp-apps` | Building or debugging an MCP App |
+| `okf:okf-open-knowledge-format` | Validating the docs bundle, or converting existing docs to OKF |
+| `impeccable:impeccable` | Designing, polishing, or critiquing UI |
+| `emil-kowalski:*`, such as `emil-kowalski:animate` | Adding or reviewing animation, gestures, or interface polish |
 
 `agents:reflect` runs only when the user invokes it by name, and routes what a session taught to the files and checks future agents read.
 
@@ -89,7 +97,7 @@ Commit messages and pull request titles follow Conventional Commits, `type(scope
 
 ## `.claude/settings.json`
 
-The allow list covers the commands an agent runs on every task, and the deny list keeps dotenv files out of its context. The hooks wire in the four scripts below. The last two keys declare the `josefaidt-skills` marketplace and the plugins the repository uses, and they stay after `hooks`, where `claude plugin install` writes them, so an install leaves the file unchanged.
+The allow list covers the commands an agent runs on every task, and the deny list keeps dotenv files out of its context. The hooks wire in the four scripts below. The last two keys declare the `josefaidt-skills` marketplace and the plugins the repository uses, and they stay after `hooks`, where `claude plugin install` writes them, so an install leaves the file unchanged. `enabledPlugins` lists `all` and every plugin it depends on in the order the install writes them.
 
 ```json
 {
@@ -176,11 +184,19 @@ The allow list covers the commands an agent runs on every task, and the deny lis
     ]
   },
   "enabledPlugins": {
+    "all@josefaidt-skills": true,
     "writing@josefaidt-skills": true,
+    "answering@josefaidt-skills": true,
     "typescript@josefaidt-skills": true,
     "design@josefaidt-skills": true,
     "review@josefaidt-skills": true,
-    "agents@josefaidt-skills": true
+    "agents@josefaidt-skills": true,
+    "learn-mcp-apps@josefaidt-skills": true,
+    "issues@josefaidt-skills": true,
+    "deploys@josefaidt-skills": true,
+    "impeccable@josefaidt-skills": true,
+    "emil-kowalski@josefaidt-skills": true,
+    "okf@josefaidt-skills": true
   },
   "extraKnownMarketplaces": {
     "josefaidt-skills": {

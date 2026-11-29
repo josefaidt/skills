@@ -103,17 +103,14 @@ Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from `re
 
 ### 8. Skills
 
-The skills come as Claude Code plugins from the `josefaidt-skills` marketplace. The `.claude/settings.json` example declares the marketplace and enables four plugins, `writing`, `typescript`, `design`, and `agents`, and the `AGENTS.md` example lists their skills under their plugin names, such as `typescript:writing-typescript`. Settings don't install a plugin, so install them for the user with the commands in the `AGENTS.md` example:
+The skills come as Claude Code plugins from the `josefaidt-skills` marketplace. Its `all` plugin has no skills of its own and depends on every other plugin there: the skill groups, plus the upstream `impeccable`, `emil-kowalski`, and `okf` plugins pinned to a commit. The `.claude/settings.json` example declares the marketplace and enables `all` and each plugin it depends on, since installing `all` writes every one of them, and the `AGENTS.md` example lists their skills under their plugin names, such as `typescript:writing-typescript`. Settings don't install a plugin, so install them for the user with the commands in the `AGENTS.md` example:
 
 ```sh
 claude plugin marketplace add josefaidt/skills
-claude plugin install writing@josefaidt-skills --scope project
-claude plugin install typescript@josefaidt-skills --scope project
-claude plugin install design@josefaidt-skills --scope project
-claude plugin install agents@josefaidt-skills --scope project
+claude plugin install all@josefaidt-skills --scope project
 ```
 
-Add or drop a plugin only with the user's say, and keep `enabledPlugins`, the install commands, and the Skills table in `AGENTS.md` matching. When the user also works in Codex, which doesn't read Claude Code plugins, vendor the skills there with `bunx skills add josefaidt/skills`, as the skills repository's README describes.
+Leave a plugin out only with the user's say. Then install the wanted plugins one at a time instead of `all`, list only those in `enabledPlugins`, and drop the other plugins' rows from the Skills table, so `enabledPlugins`, the install commands, and the Skills table in `AGENTS.md` keep matching. When the user also works in Codex, which doesn't read Claude Code plugins, vendor the skills there with `bunx skills add josefaidt/skills`, as the skills repository's README describes.
 
 ### 9. The first package
 
