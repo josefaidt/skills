@@ -113,12 +113,14 @@ const frontmatterField = (source: string, field: string): string | undefined => 
 
 // The text of the document's first H1, skipping the frontmatter and fenced code blocks, so an
 // example heading inside a fence is never read as the document's title.
-const title = (source: string): string | undefined => {
+const documentTitle = (source: string): string | undefined => {
   let fence = ""
   for (const line of source.replace(/^---\n[\s\S]*?\n---/, "").split("\n")) {
     const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1]
     if (fence) {
-      if (marker?.[0] === fence[0] && marker.length >= fence.length) fence = ""
+      if (marker !== undefined && marker[0] === fence[0] && marker.length >= fence.length) {
+        fence = ""
+      }
     } else if (marker) {
       fence = marker
     } else {
@@ -151,7 +153,7 @@ const parseDocument = (path: string, source: string): Parsed => {
   const kind = (
     frontmatterField(source, "type") ??
     frontmatterField(source, "kind") ??
-    /\b(RFC|PRD)$/.exec(title(source) ?? "")?.[1]
+    /\b(RFC|PRD)$/.exec(documentTitle(source) ?? "")?.[1]
   )?.toUpperCase()
   if (!key || (kind !== "RFC" && kind !== "PRD")) return { counted: [], defined: [] }
   const counts = okfStatus(source) === "stable"
