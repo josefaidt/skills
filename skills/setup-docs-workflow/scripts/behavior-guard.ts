@@ -17,13 +17,16 @@
   - The statuses this workflow used before it adopted OKF still count: `review` as pending,
     `accepted` and `implemented` as `stable`, and `withdrawn` and `superseded` as `deprecated`.
 
-  An RFC is a markdown file whose frontmatter has `type: RFC`, or, without `type`, `kind: rfc` or an
-  H1 that ends in "RFC". A renamed RFC is compared with its old path.
+  An RFC is a markdown file whose frontmatter has `type: RFC`, or, without `type`, `kind: rfc` or a
+  first H1 that ends in "RFC". An H1 inside a fenced code block is an example, not the title, so it
+  never counts. A renamed RFC is compared with its old path.
 
   Usage: bun behavior-guard.ts [--base <ref>]
 */
 import { readFileSync } from "node:fs"
 import { parseArgs } from "node:util"
+
+type Change = { path: string; basePath: string; deleted: boolean }
 
 const git = (args: string[]): { ok: boolean; out: string } => {
   const result = Bun.spawnSync(["git", ...args])
@@ -35,11 +38,29 @@ const frontmatterField = (source: string, field: string): string | undefined => 
   return new RegExp(`^${field}:\\s*["']?([^"'\\n]+?)["']?\\s*$`, "m").exec(frontmatter)?.[1]
 }
 
+// The text of the document's first H1, skipping the frontmatter and fenced code blocks, so an
+// example heading inside a fence is never read as the document's title.
+const title = (source: string): string | undefined => {
+  let fence = ""
+  for (const line of source.replace(/^---\n[\s\S]*?\n---/, "").split("\n")) {
+    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1]
+    if (fence) {
+      if (marker?.[0] === fence[0] && marker.length >= fence.length) fence = ""
+    } else if (marker) {
+      fence = marker
+    } else {
+      const heading = /^ {0,3}#\s+(.*)$/.exec(line)?.[1]
+      if (heading !== undefined) return heading.trim()
+    }
+  }
+  return undefined
+}
+
 const isRfc = (source: string): boolean =>
   (
     frontmatterField(source, "type") ??
     frontmatterField(source, "kind") ??
-    /^#\s+.*\b(RFC)\s*$/m.exec(source)?.[1]
+    /\b(RFC)$/.exec(title(source) ?? "")?.[1]
   )?.toLowerCase() === "rfc"
 
 // The OKF status a document's frontmatter gives: `draft`, `stable`, or `deprecated`. A document with
@@ -99,8 +120,6 @@ const showAt = (commit: string, paths: string[]): string | undefined => {
   }
   return undefined
 }
-
-type Change = { path: string; basePath: string; deleted: boolean }
 
 // Each markdown file the diff touches, keyed by its path now, with the path it had at the base.
 const changes = (args: string[], into: Map<string, Change>): boolean => {
