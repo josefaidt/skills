@@ -2,19 +2,23 @@
 /*
   Lists the behaviors in a repository's RFCs and PRDs that no test names, and the IDs tests name that
   no document defines or that a document has struck. Exits 1 only when a required behavior in an
-  `implemented` document has no test, so an approved document waiting on its code never fails CI.
+  implemented document, one with `stage: implemented`, has no test, so an approved document waiting
+  on its code never fails CI.
 
-  A document is a markdown file with a `key` in its frontmatter and a `kind` of `rfc` or `prd`, or,
-  without `kind`, an H1 that ends in "RFC" or "PRD". Each behavior is a bullet that opens with its
-  bold ID, such as `- **RESET-3.2** A used link MUST be rejected.`, and one struck through with `~~`
-  is removed and skipped.
+  A document is a markdown file with a `key` in its frontmatter and a `type` of `RFC` or `PRD`, or,
+  without `type`, a `kind` of `rfc` or `prd` or an H1 that ends in "RFC" or "PRD". Each behavior is
+  a bullet that opens with its bold ID, such as `- **RESET-3.2** A used link MUST be rejected.`, and
+  one struck through with `~~` is removed and skipped.
+
+  Only a document whose OKF status is `stable` counts toward coverage, though a test may name the
+  IDs of a draft. A document with no status counts as `stable`. The statuses this workflow used
+  before it adopted OKF still count: `accepted`, `approved`, and `implemented` as `stable`, with
+  `implemented` also marking the document implemented.
 
   - In an RFC, behaviors sit under `## Behavior`, and the keyword sets the tier: `MUST` is required,
-    `SHOULD` expected, and `MAY` optional. Only an `accepted` or `implemented` RFC counts toward
-    coverage, though a test may name the IDs of a draft.
+    `SHOULD` expected, and `MAY` optional.
   - In a PRD, behaviors are the criteria under `### Story N: Title - P0` headings, and the story's
-    priority sets the tier: P0 is required, P1 expected, and P2 optional. A PRD counts unless its
-    status is `draft`, and one with no status counts as approved.
+    priority sets the tier: P0 is required, P1 expected, and P2 optional.
 
   A TypeScript or JavaScript test names a behavior by its ID anywhere in a `.test.` or `.spec.`
   file, usually the test's title.
@@ -46,7 +50,7 @@ type Behavior = {
   doc: string
   // The behavior's text, without its ID.
   text: string
-  // Whether its document is `implemented`, so a missing test fails the check.
+  // Whether its document is implemented, so a missing test fails the check.
   shipped: boolean
 }
 
@@ -80,7 +84,6 @@ const RUST_FN = /^(?:pub(?:\([^)]*\))?\s+)?(?:(?:const|async|unsafe)\s+)*fn\s+(?
 const RUST_DOC_COMMENT = /^\/\/\/(?!\/)(.*)$/
 // A snake_case ID prefix, such as `reset_3_2_` for `RESET-3.2`.
 const RUST_NAME_ID = /^([a-z][a-z0-9]*)_(\d+)_(\d+)(?:_|$)/
-const COUNTED_RFC_STATUSES = ["accepted", "implemented"]
 
 const TIER_OF: Record<string, Tier> = {
   MUST: "required",
@@ -106,15 +109,35 @@ const frontmatterField = (source: string, field: string): string | undefined => 
   return new RegExp(`^${field}:\\s*["']?([^"'\\n]+?)["']?\\s*$`, "m").exec(frontmatter)?.[1]
 }
 
+// The OKF status a document's frontmatter gives: `draft`, `stable`, or `deprecated`. A document with
+// no status is `stable`, as OKF reads it. The values this workflow used before it adopted OKF map
+// onto it, so repositories that have not migrated keep passing.
+const LEGACY_STATUS: Record<string, string> = {
+  review: "draft",
+  accepted: "stable",
+  approved: "stable",
+  implemented: "stable",
+  withdrawn: "deprecated",
+  superseded: "deprecated",
+}
+
+const okfStatus = (source: string): string => {
+  const value = frontmatterField(source, "status") ?? "stable"
+  return LEGACY_STATUS[value] ?? value
+}
+
 const parseDocument = (path: string, source: string): Parsed => {
   const key = frontmatterField(source, "key")
   const kind = (
-    frontmatterField(source, "kind") ?? /^#\s+.*\b(RFC|PRD)\s*$/m.exec(source)?.[1]
+    frontmatterField(source, "type") ??
+    frontmatterField(source, "kind") ??
+    /^#\s+.*\b(RFC|PRD)\s*$/m.exec(source)?.[1]
   )?.toUpperCase()
   if (!key || (kind !== "RFC" && kind !== "PRD")) return { counted: [], defined: [] }
-  const status = frontmatterField(source, "status")
-  const counts = kind === "PRD" ? status !== "draft" : COUNTED_RFC_STATUSES.includes(status ?? "")
-  const shipped = status === "implemented"
+  const counts = okfStatus(source) === "stable"
+  const shipped =
+    frontmatterField(source, "stage") === "implemented" ||
+    frontmatterField(source, "status") === "implemented"
 
   const counted: Behavior[] = []
   const defined: string[] = []

@@ -20,11 +20,13 @@ The scripts find documents by their content, not their path, so a document can s
 | Marker | RFC | PRD |
 | :-- | :-- | :-- |
 | Frontmatter `key` | A short uppercase word, unique in the repository | Same |
-| Frontmatter `kind` | `rfc`, or an H1 ending in "RFC" | `prd`, or an H1 ending in "PRD" |
-| Frontmatter `status` | `draft` (with an optional `stage: review`), `accepted`, `implemented`, `withdrawn`, or `superseded` | `draft`, `approved`, or `implemented`. None counts as `approved` |
+| Frontmatter `type` | `RFC`. Older documents may use `kind: rfc` or an H1 ending in "RFC" instead | `PRD`. Older documents may use `kind: prd` or an H1 ending in "PRD" instead |
+| Frontmatter `status` | `draft`, `stable`, or `deprecated`, with `stage: review` on a draft waiting on the maintainer and `stage: implemented` on a shipped `stable` RFC. None counts as `stable` | `draft`, `stable`, or `deprecated`, with `stage: implemented` on a shipped `stable` PRD. None counts as `stable` |
 | Behavior | Bold-ID bullets with `MUST`, `SHOULD`, or `MAY` under `## Behavior` | Bold-ID bullets under `### Story N: Title - P0` headings |
 
 A document without a `key` is ignored, which is how a finished document stays out of the checks.
+
+The docs directory is also an Open Knowledge Format (OKF) bundle, so every document in it needs a `type`, a `title`, and a `description`, as `writing:writing-prose` describes. A document still being built gets them with the markers above. A shipped document in the bundle gets only these three keys, which change no behavior and no status, unless the user picks Start fresh below, which changes no existing file.
 
 ## Ask
 
@@ -41,7 +43,8 @@ Ask the questions the inventory leaves open in the same message, such as which s
 ## Apply
 
 - Make the change in one pull request, separate from any feature work, so the user reviews the restructuring on its own.
+- Add the OKF keys to shipped documents in a commit of their own, so the diff shows frontmatter only.
 - Never renumber or reword an existing requirement while adding IDs. Give each statement an ID in its current order, and put any statement that needs rewording in the pull request description as a question.
-- Set the status of every adopted or migrated document to what the user mapped. A document that becomes `accepted` or `approved` must have no open questions left, or it goes in as `draft`.
+- Set the status of every adopted or migrated document to what the user mapped. A document that becomes `stable` must have no open questions left, or it goes in as `draft`.
 - A migrated document keeps its history through `git mv`. Move it in its own commit before restructuring, so the diff of the restructuring reads on its own.
 - For tests that already cite an old requirement ID, list them in the pull request and offer to rename the citations in a follow-up, rather than mixing test changes into the docs change.

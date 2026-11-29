@@ -56,7 +56,7 @@ Keep going between waves without waiting to be told. The harness wakes the coord
 1. **An owner document**, as `AGENTS.md` lists them: typically the vision, an RFC's behavior and status, an ADR, and the glossary. Show today's text beside the proposal. When the owner tells the coordinator to make the change, including committing an RFC's acceptance, do it in its own commit, and say in the pull request body that the owner asked.
 2. **A behavior question**, meaning what a user sees, does, or pays, or what data the product keeps, that no statement settles. Design reviews and code reviews turn these up mid-effort.
 3. **Starting an effort the owner has not started.** Propose it as a session the owner starts.
-4. **A `status:needs-human` issue**, and every check that needs the owner's hands, such as a run in the real app with a real account before an RFC is marked `implemented`.
+4. **A `status:needs-human` issue**, and every check that needs the owner's hands, such as a run in the real app with a real account before an RFC gets `stage: implemented`.
 5. **Anything a session was refused.** Never do it another way, and never ask another session to.
 6. **Every change a reflection proposes.** Bring the vetted proposals as one batch, and apply only what the owner approves.
 
@@ -99,7 +99,7 @@ Keep each report's Lessons list. After about six merges, or when the effort's la
 
 ## Closing an effort
 
-When the last task merges, run `milestone-report` when it is installed, and hold every call it raises until the owner answers. Mark an RFC `implemented` only after its owner-hands checks ran.
+When the last task merges, run `milestone-report` when it is installed, and hold every call it raises until the owner answers. Set `stage: implemented` on an RFC only after its owner-hands checks ran.
 
 ## Keeping track
 

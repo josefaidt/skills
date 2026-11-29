@@ -13,6 +13,9 @@ The prose rules in `SKILL.md` are already in force. This file adds document shap
 
 ```markdown
 ---
+type: Design Document
+title: [Feature name] design
+description: [One sentence on what the design builds and how]
 prd: docs/prd/password-reset.md
 ---
 
@@ -30,6 +33,8 @@ prd: docs/prd/password-reset.md
 
 ## Open questions
 ```
+
+The frontmatter makes the design a concept in the docs bundle, as [okf.md](okf.md) describes, and `prd` names the PRD it delivers.
 
 ### Summary
 

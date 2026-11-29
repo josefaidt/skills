@@ -14,12 +14,13 @@ Each feature is an RFC in `docs/rfcs/<feature>.md`, holding its motivation, its 
 | Status | Who acts | What happens |
 | :-- | :-- | :-- |
 | `draft` | Agent | Writes the Summary, Motivation, and Behavior sections in a pull request, runs `review:reviewing-behavior` until it comes back clean, then sets `stage: review` |
-| `draft` with `stage: review` | Maintainer | Reads the review comment and the behavior. The RFC stays a draft until the maintainer approves it by committing `status: accepted` and removing `stage` as the last change to the behavior, then merging |
-| `accepted` | Agent | Writes the Design section in a new pull request, runs `review:reviewing-design` until it comes back clean, then cuts tasks from it |
-| `implemented` | Agent | Set once every `MUST` statement has shipped with a test |
+| `draft` with `stage: review` | Maintainer | Reads the review comment and the behavior. The RFC stays a draft until the maintainer approves it by committing `status: stable` and removing `stage` as the last change to the behavior, then merging |
+| `stable` | Agent | Writes the Design section in a new pull request, runs `review:reviewing-design` until it comes back clean, then cuts tasks from it |
+| `stable` with `stage: implemented` | Agent | Set once every `MUST` statement has shipped with a test |
 
-- A change to the Behavior section of an `accepted` or `implemented` RFC sets its status back to `draft` with `stage: review` in the same pull request, and the maintainer approves it there the same way. `bun run docs:guard` fails a pull request whose behavior changed after the last move from `draft` to `accepted`.
-- A test names each behavior it covers by ID. In TypeScript the ID opens the title, as in `test("RESET-3.2 rejects a used link", ...)`. In Rust it opens the function name in snake_case, as in `fn reset_3_2_rejects_a_used_link()`, and a test that covers a second behavior names it in a doc comment above the function, as in `/// Also covers RESET-3.3.` `bun run docs:coverage` lists every untested behavior, and fails when a `MUST` in an `implemented` RFC has no test. Code review blocks a pull request that claims a `MUST` with no test.
+- A change to the Behavior section of a `stable` RFC sets its status back to `draft` with `stage: review` in the same pull request, and the maintainer approves it there the same way. `bun run docs:guard` fails a pull request whose behavior changed after the last move from `draft` to `stable`. A dropped or replaced RFC is never deleted. It gets `status: deprecated`, plus `superseded-by` when another RFC replaces it.
+- A test names each behavior it covers by ID. In TypeScript the ID opens the title, as in `test("RESET-3.2 rejects a used link", ...)`. In Rust it opens the function name in snake_case, as in `fn reset_3_2_rejects_a_used_link()`, and a test that covers a second behavior names it in a doc comment above the function, as in `/// Also covers RESET-3.3.` `bun run docs:coverage` lists every untested behavior, and fails when a `MUST` in an RFC with `stage: implemented` has no test. Code review blocks a pull request that claims a `MUST` with no test.
+- Every document in `docs/` is an [OKF v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format) concept: frontmatter with a `type` such as `RFC`, `PRD`, `Design Document`, or `ADR`, a `title`, and a one-sentence `description`, above the workflow's own keys. Never name a document `index.md` or `log.md`, which OKF reserves. `writing:writing-prose` has the rules.
 - Code review loads `review:reviewing-code`. A milestone ends with `agents:milestone-report`.
 ```
 
@@ -31,10 +32,11 @@ Each feature is an RFC in `docs/rfcs/<feature>.md`, holding its motivation, its 
 Each feature has a PRD in `docs/prd/<feature>.md`, with acceptance criteria IDs such as `RESET-3.2`, and a design document in `docs/design/<feature>.md`. Load `writing:writing-prose` to write either. The maintainer approves the PRD, and agents own the design.
 
 1. An agent drafts the PRD in a pull request with `status: draft` and runs `review:reviewing-behavior` until it comes back clean.
-2. The maintainer approves the PRD by setting `status: approved` and merging. A later change to a merged PRD goes through the maintainer the same way.
+2. The maintainer approves the PRD by setting `status: stable` and merging. A later change to a merged PRD goes through the maintainer the same way.
 3. An agent writes the design document in a new pull request, runs `review:reviewing-design` until it comes back clean, then cuts tasks from it.
 
-- A test names each criterion it covers by ID. In TypeScript the ID opens the title, as in `test("RESET-3.2 rejects a used link", ...)`. In Rust it opens the function name in snake_case, as in `fn reset_3_2_rejects_a_used_link()`, and a test that covers a second criterion names it in a doc comment above the function, as in `/// Also covers RESET-3.3.` `bun run docs:coverage` lists every untested criterion, and fails when a P0 criterion in an `implemented` PRD has no test. An agent sets `implemented` once every P0 criterion has shipped with a test.
+- A test names each criterion it covers by ID. In TypeScript the ID opens the title, as in `test("RESET-3.2 rejects a used link", ...)`. In Rust it opens the function name in snake_case, as in `fn reset_3_2_rejects_a_used_link()`, and a test that covers a second criterion names it in a doc comment above the function, as in `/// Also covers RESET-3.3.` `bun run docs:coverage` lists every untested criterion, and fails when a P0 criterion in a PRD with `stage: implemented` has no test. An agent sets `stage: implemented` once every P0 criterion has shipped with a test.
+- Every document in `docs/` is an [OKF v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format) concept: frontmatter with a `type` such as `RFC`, `PRD`, `Design Document`, or `ADR`, a `title`, and a one-sentence `description`, above the workflow's own keys. Never name a document `index.md` or `log.md`, which OKF reserves. `writing:writing-prose` has the rules.
 - Code review loads `review:reviewing-code`. A milestone ends with `agents:milestone-report`.
 ```
 

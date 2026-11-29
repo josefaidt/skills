@@ -5,7 +5,7 @@ description: Structure for an RFC, one document holding why a feature exists, th
 
 # Writing RFCs
 
-An RFC defines one feature in one file: why it exists, what it must do, and how it is built. It has two owners. The maintainer approves the Motivation and Behavior sections, and an agent owns the Design section. The status in its frontmatter says which half is settled, and an RFC stays `draft` until the maintainer approves it by committing `status: accepted`.
+An RFC defines one feature in one file: why it exists, what it must do, and how it is built. It has two owners. The maintainer approves the Motivation and Behavior sections, and an agent owns the Design section. The status in its frontmatter says which half is settled, and an RFC stays `draft` until the maintainer approves it by committing `status: stable`.
 
 The prose rules in `SKILL.md` are already in force. This file adds document shape only.
 
@@ -13,7 +13,9 @@ The prose rules in `SKILL.md` are already in force. This file adds document shap
 
 ```markdown
 ---
-kind: rfc
+type: RFC
+title: Password reset
+description: How a user who forgot their password regains access through a single-use emailed link.
 key: RESET
 status: draft
 stage: review # only while the behavior waits on the maintainer
@@ -40,20 +42,26 @@ stage: review # only while the behavior waits on the maintainer
 ### Out of scope
 ```
 
+The `type`, `title`, and `description` keys make the RFC a concept in the docs bundle, as [okf.md](okf.md) describes. Its `status` takes OKF's values, and `stage` marks where it is in this workflow.
+
 Summary, Motivation, Behavior, and Open questions are the maintainer's half. Design is the agent's half, and it may arrive in a later pull request than the rest.
 
 ## Status
 
-| Status | Stage | Means |
-| :-- | :-- | :-- |
-| `draft` | none | An agent is writing or fixing the maintainer's half. Nobody else needs to read it |
-| `draft` | `review` | The behavior pre-check came back clean, and the maintainer's half waits on the maintainer. The RFC stays a draft until the maintainer approves it |
-| `accepted` | none | The maintainer approved the behavior. Design review can run, and the Behavior section changes only through a new `draft` at `stage: review` |
-| `implemented` | none | Every `MUST` behavior has shipped with a test |
-| `withdrawn` | none | Dropped before it shipped. The file stays, so its IDs are never reused |
-| `superseded` | none | Replaced. Add `superseded-by` with the new RFC's path |
+An RFC moves through six states. `status` holds the OKF value, and `stage` narrows it.
 
-A change to the Behavior section of an `accepted` or `implemented` RFC sets the status back to `draft` with `stage: review` in the same pull request, so the change reaches the maintainer. Fixing a typo is still a change. The maintainer approves it in that pull request by committing `status: accepted` and removing `stage` after the last change to the behavior, and the behavior guard fails a pull request whose behavior changed after that commit. An amended `implemented` RFC returns to `accepted`, and moves to `implemented` again once its new `MUST` statements have tests.
+| State | `status` | `stage` | Means |
+| :-- | :-- | :-- | :-- |
+| Draft | `draft` | none | An agent is writing or fixing the maintainer's half. Nobody else needs to read it |
+| In review | `draft` | `review` | The behavior pre-check came back clean, and the maintainer's half waits on the maintainer. The RFC stays a draft until the maintainer approves it |
+| Accepted | `stable` | none | The maintainer approved the behavior. Design review can run, and the Behavior section changes only through a new review |
+| Implemented | `stable` | `implemented` | Every `MUST` behavior has shipped with a test |
+| Withdrawn | `deprecated` | none | Dropped before it shipped. The file stays, so its IDs are never reused |
+| Superseded | `deprecated` | none | Replaced. Add `superseded-by` with the new RFC's path |
+
+A change to the Behavior section of an accepted or implemented RFC sets it back to `status: draft` with `stage: review` in the same pull request, so the change reaches the maintainer. Fixing a typo is still a change. The maintainer approves it in that pull request by committing `status: stable` and removing `stage` after the last change to the behavior, and the behavior guard fails a pull request whose behavior changed after that commit. An amended implemented RFC returns to accepted, and gets `stage: implemented` again once its new `MUST` statements have tests.
+
+The scripts still read the statuses this workflow used before it adopted OKF, so an older RFC with `status: accepted` keeps passing until it is migrated.
 
 ## Summary
 
@@ -83,7 +91,7 @@ Each statement:
 - Holds one requirement, with its keyword in capitals: `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, or `MAY`. Outside a statement, write requirements in plain present tense and never use these words in lowercase, so every requirement is a statement with an ID.
 - Names its subject, and describes behavior a test can observe from outside: values, states, messages, and limits. A statement that names a table, a module, or an algorithm belongs in Design.
 
-The keyword sets priority as well as strength. `MUST` is required for the RFC to ship: a pull request that claims a `MUST` with no test does not merge, and the RFC cannot be `implemented` while one is untested. `SHOULD` ships in this RFC unless Design gives a reason to defer it. `MAY` is optional.
+The keyword sets priority as well as strength. `MUST` is required for the RFC to ship: a pull request that claims a `MUST` with no test does not merge, and the RFC cannot be implemented while one is untested. `SHOULD` ships in this RFC unless Design gives a reason to defer it. `MAY` is optional.
 
 IDs never move. The key is a short uppercase word, unique across the repository's RFCs and PRDs. Add a new statement at the end of its capability with the next number, and a new capability at the end of the section. To remove a statement, strike its text through and keep the ID, as in `- **RESET-3.3** ~~Issuing a new link SHOULD...~~`. To change its meaning, strike it and add a new statement.
 
@@ -91,7 +99,7 @@ When a behavior depends on several inputs, add a table under the capability with
 
 ## Open questions
 
-Behavior the maintainer has not decided, each led by the author's recommendation: `- **[Question]** Recommendation: [position]. [One-sentence reason].` This section is empty before the status moves to `accepted`. A technical question goes in Design instead.
+Behavior the maintainer has not decided, each led by the author's recommendation: `- **[Question]** Recommendation: [position]. [One-sentence reason].` This section is empty before the status moves to `stable`. A technical question goes in Design instead.
 
 ## Design
 

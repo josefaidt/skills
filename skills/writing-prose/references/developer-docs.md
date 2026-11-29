@@ -9,6 +9,8 @@ Developer documentation comes in four kinds, after [Diátaxis](https://diataxis.
 | Reference | Looking up a fact | Describes and nothing else. Dry, complete, and sure, structured like the thing it describes |
 | Explanation | Wants to understand why | Covers one bounded topic with its context: design decisions, history, constraints, and alternatives considered |
 
+A page in the docs bundle opens with OKF frontmatter whose `type` is its kind: `Tutorial`, `How-to`, `Reference`, or `Explanation`. [okf.md](okf.md) has the rest of the frontmatter.
+
 ## Voice by kind
 
 Explanation may hold a view, since weighing alternatives is its job. Everywhere else, keep opinion out. A tutorial or how-to that argues for its approach slows the reader down, and a reference that editorializes stops being trustworthy.

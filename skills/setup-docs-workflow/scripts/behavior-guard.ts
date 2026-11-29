@@ -3,28 +3,27 @@
   Fails when a change would alter approved behavior without the maintainer approving it.
 
   For each RFC this branch changes, compared with where it branched from the base ref:
-  - When the RFC was `accepted` or `implemented` and its Behavior section changed, the branch must
-    end with the RFC pending, waiting on the maintainer, or back in `accepted` or `implemented`
-    through a commit that moves the status from `draft` after the last commit that changed the
-    Behavior section. That commit is the maintainer's approval, so nothing may change the behavior
-    after it.
-  - Pending means `status: draft` with `stage: review`. The old `review` status also counts as
-    pending, and as the state an approval moves from, so repositories that have not migrated keep
-    passing.
-  - When the branch ends with the RFC `accepted` or `implemented`, its Open questions section holds
-    no question, since the maintainer cannot accept behavior that is still undecided.
-  - An `accepted` or `implemented` RFC is never deleted. Its status moves to `withdrawn` or
-    `superseded` instead, so its IDs stay taken.
+  - An RFC is accepted when its status is `stable`, with or without `stage: implemented`, and a
+    document with no status counts as `stable`, as OKF reads it.
+  - When the RFC was accepted and its Behavior section changed, the branch must end with the RFC
+    pending, waiting on the maintainer, or accepted again through a commit that moves the status
+    from `draft` to `stable` after the last commit that changed the Behavior section. That commit
+    is the maintainer's approval, so nothing may change the behavior after it.
+  - Pending means `status: draft` with `stage: review`.
+  - When the branch ends with the RFC accepted, its Open questions section holds no question, since
+    the maintainer cannot accept behavior that is still undecided.
+  - An accepted RFC is never deleted. Its status moves to `deprecated` instead, so its IDs stay
+    taken.
+  - The statuses this workflow used before it adopted OKF still count: `review` as pending,
+    `accepted` and `implemented` as `stable`, and `withdrawn` and `superseded` as `deprecated`.
 
-  An RFC is a markdown file whose frontmatter has `kind: rfc`, or whose H1 ends in "RFC". A renamed
-  RFC is compared with its old path.
+  An RFC is a markdown file whose frontmatter has `type: RFC`, or, without `type`, `kind: rfc` or an
+  H1 that ends in "RFC". A renamed RFC is compared with its old path.
 
   Usage: bun behavior-guard.ts [--base <ref>]
 */
 import { readFileSync } from "node:fs"
 import { parseArgs } from "node:util"
-
-const APPROVED = ["accepted", "implemented"]
 
 const git = (args: string[]): { ok: boolean; out: string } => {
   const result = Bun.spawnSync(["git", ...args])
@@ -37,20 +36,46 @@ const frontmatterField = (source: string, field: string): string | undefined => 
 }
 
 const isRfc = (source: string): boolean =>
-  (frontmatterField(source, "kind") ?? /^#\s+.*\b(RFC)\s*$/m.exec(source)?.[1])?.toLowerCase() ===
-  "rfc"
+  (
+    frontmatterField(source, "type") ??
+    frontmatterField(source, "kind") ??
+    /^#\s+.*\b(RFC)\s*$/m.exec(source)?.[1]
+  )?.toLowerCase() === "rfc"
 
-const status = (source: string): string => frontmatterField(source, "status") ?? ""
+// The OKF status a document's frontmatter gives: `draft`, `stable`, or `deprecated`. A document with
+// no status is `stable`, as OKF reads it. The values this workflow used before it adopted OKF map
+// onto it, so repositories that have not migrated keep passing.
+const LEGACY_STATUS: Record<string, string> = {
+  review: "draft",
+  accepted: "stable",
+  approved: "stable",
+  implemented: "stable",
+  withdrawn: "deprecated",
+  superseded: "deprecated",
+}
 
-const approved = (source: string): boolean => APPROVED.includes(status(source))
+const okfStatus = (source: string): string => {
+  const value = frontmatterField(source, "status") ?? "stable"
+  return LEGACY_STATUS[value] ?? value
+}
+
+const approved = (source: string): boolean => okfStatus(source) === "stable"
 
 // Waiting on the maintainer: a draft at the review stage, or the old `review` status.
 const pending = (source: string): boolean =>
-  (status(source) === "draft" && frontmatterField(source, "stage") === "review") ||
-  status(source) === "review"
+  (frontmatterField(source, "status") === "draft" &&
+    frontmatterField(source, "stage") === "review") ||
+  frontmatterField(source, "status") === "review"
 
-// The state an approval moves from. Any draft counts, and so does the old `review` status.
-const approvable = (source: string): boolean => status(source) === "draft" || pending(source)
+// The state an approval moves from: any draft, including the old `review` status.
+const approvable = (source: string): boolean => okfStatus(source) === "draft"
+
+// How a message names an accepted RFC's state.
+const state = (source: string): string =>
+  frontmatterField(source, "stage") === "implemented" ||
+  frontmatterField(source, "status") === "implemented"
+    ? "implemented"
+    : "accepted"
 
 // The text of an H2 section, from its heading up to the next H2, with trailing whitespace trimmed.
 const section = (source: string, title: string): string => {
@@ -99,7 +124,7 @@ const check = (change: Change, mergeBase: string): string[] => {
   if (change.deleted) {
     if (before && isRfc(before) && approved(before)) {
       problems.push(
-        `${path}: an ${status(before)} RFC was deleted. Set its status to withdrawn or superseded instead, so its IDs stay taken.`,
+        `${path}: an ${state(before)} RFC was deleted. Set its status to deprecated instead, adding superseded-by when another RFC replaces it, so its IDs stay taken.`,
       )
     }
     return problems
@@ -130,19 +155,19 @@ const check = (change: Change, mergeBase: string): string[] => {
       )
       if (!approval) {
         problems.push(
-          `${path}: the Behavior section changed on an ${status(before)} RFC without an approval. Set its status to draft with stage: review, and the maintainer approves by committing status: accepted and removing stage in a later commit.`,
+          `${path}: the Behavior section changed on an ${state(before)} RFC without an approval. Set its status to draft with stage: review, and the maintainer approves by committing status: stable and removing stage in a later commit.`,
         )
       }
     } else if (!pending(head)) {
       problems.push(
-        `${path}: the Behavior section changed on an ${status(before)} RFC. Set its status to draft with stage: review so the maintainer approves the change.`,
+        `${path}: the Behavior section changed on an ${state(before)} RFC. Set its status to draft with stage: review so the maintainer approves the change.`,
       )
     }
   }
 
   if (approved(head) && /^\s*-\s+\S/m.test(section(head, "Open questions"))) {
     problems.push(
-      `${path}: status is ${status(head)}, but Open questions still lists questions. Settle each one in the Behavior section first.`,
+      `${path}: the RFC is ${state(head)}, but Open questions still lists questions. Settle each one in the Behavior section first.`,
     )
   }
   return problems
