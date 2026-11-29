@@ -20,7 +20,7 @@ The scripts find documents by their content, not their path, so a document can s
 | Marker | RFC | PRD |
 | :-- | :-- | :-- |
 | Frontmatter `key` | A short uppercase word, unique in the repository | Same |
-| Frontmatter `type` | `RFC`. Older documents may use `kind: rfc` or an H1 ending in "RFC" instead | `PRD`. Older documents may use `kind: prd` or an H1 ending in "PRD" instead |
+| Frontmatter `type` | `RFC`. Older documents may use `kind: rfc` or a first H1 ending in "RFC" instead | `PRD`. Older documents may use `kind: prd` or a first H1 ending in "PRD" instead |
 | Frontmatter `status` | `draft`, `stable`, or `deprecated`, with `stage: review` on a draft waiting on the maintainer and `stage: implemented` on a shipped `stable` RFC. None counts as `stable` | `draft`, `stable`, or `deprecated`, with `stage: implemented` on a shipped `stable` PRD. None counts as `stable` |
 | Behavior | Bold-ID bullets with `MUST`, `SHOULD`, or `MAY` under `## Behavior` | Bold-ID bullets under `### Story N: Title - P0` headings |
 

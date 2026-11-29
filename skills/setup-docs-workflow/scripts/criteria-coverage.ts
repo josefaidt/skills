@@ -6,9 +6,10 @@
   on its code never fails CI.
 
   A document is a markdown file with a `key` in its frontmatter and a `type` of `RFC` or `PRD`, or,
-  without `type`, a `kind` of `rfc` or `prd` or an H1 that ends in "RFC" or "PRD". Each behavior is
-  a bullet that opens with its bold ID, such as `- **RESET-3.2** A used link MUST be rejected.`, and
-  one struck through with `~~` is removed and skipped.
+  without `type`, a `kind` of `rfc` or `prd` or a first H1 that ends in "RFC" or "PRD". An H1 inside
+  a fenced code block is an example, not the title, so it never counts. Each behavior is a bullet
+  that opens with its bold ID, such as `- **RESET-3.2** A used link MUST be rejected.`, and one
+  struck through with `~~` is removed and skipped.
 
   Only a document whose OKF status is `stable` counts toward coverage, though a test may name the
   IDs of a draft. A document with no status counts as `stable`. The statuses this workflow used
@@ -37,7 +38,6 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { parseArgs } from "node:util"
 
-const TIERS = ["required", "expected", "optional"] as const
 type Tier = (typeof TIERS)[number]
 
 type Behavior = {
@@ -70,6 +70,8 @@ type Coverage = {
   unknown: Record<string, string[]>
   tested: number
 }
+
+const TIERS = ["required", "expected", "optional"] as const
 
 const BULLET = /^\s*-\s+\*\*([A-Z][A-Z0-9]*-\d+\.\d+)\*\*\s*(.*)$/
 const STORY = /^###\s+Story\s+\d+:.*-\s*(P[012])\s*$/
@@ -109,6 +111,24 @@ const frontmatterField = (source: string, field: string): string | undefined => 
   return new RegExp(`^${field}:\\s*["']?([^"'\\n]+?)["']?\\s*$`, "m").exec(frontmatter)?.[1]
 }
 
+// The text of the document's first H1, skipping the frontmatter and fenced code blocks, so an
+// example heading inside a fence is never read as the document's title.
+const title = (source: string): string | undefined => {
+  let fence = ""
+  for (const line of source.replace(/^---\n[\s\S]*?\n---/, "").split("\n")) {
+    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1]
+    if (fence) {
+      if (marker?.[0] === fence[0] && marker.length >= fence.length) fence = ""
+    } else if (marker) {
+      fence = marker
+    } else {
+      const heading = /^ {0,3}#\s+(.*)$/.exec(line)?.[1]
+      if (heading !== undefined) return heading.trim()
+    }
+  }
+  return undefined
+}
+
 // The OKF status a document's frontmatter gives: `draft`, `stable`, or `deprecated`. A document with
 // no status is `stable`, as OKF reads it. The values this workflow used before it adopted OKF map
 // onto it, so repositories that have not migrated keep passing.
@@ -131,7 +151,7 @@ const parseDocument = (path: string, source: string): Parsed => {
   const kind = (
     frontmatterField(source, "type") ??
     frontmatterField(source, "kind") ??
-    /^#\s+.*\b(RFC|PRD)\s*$/m.exec(source)?.[1]
+    /\b(RFC|PRD)$/.exec(title(source) ?? "")?.[1]
   )?.toUpperCase()
   if (!key || (kind !== "RFC" && kind !== "PRD")) return { counted: [], defined: [] }
   const counts = okfStatus(source) === "stable"
@@ -243,7 +263,7 @@ const HEADINGS: Record<Tier, string> = {
 
 const report = ({ untested, unknown, tested }: Coverage): string => {
   const lines = [`${tested} of ${tested + untested.length} behaviors have a test.`]
-  const failing = untested.filter(fails)
+  const failing = untested.filter((behavior) => fails(behavior))
   if (failing.length > 0) {
     lines.push(
       "",
