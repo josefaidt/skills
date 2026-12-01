@@ -12,8 +12,11 @@
   - Pending means `status: draft` with `stage: review`.
   - When the branch ends with the RFC accepted, its Open questions section holds no question, since
     the maintainer cannot accept behavior that is still undecided.
-  - An accepted RFC is never deleted. Its status moves to `deprecated` instead, so its IDs stay
-    taken.
+  - An accepted RFC is never deleted, and never stops reading as an RFC. Its status moves to
+    `deprecated` instead, so its IDs stay taken. A file that was an RFC where the branch started is
+    checked even when its type, kind, or title no longer marks it as one.
+  - The Behavior section is the text under every `## Behavior` heading, read the same way
+    criteria-coverage.ts reads it, so a second Behavior section is a change like any other.
   - The statuses this workflow used before it adopted OKF still count: `review` as pending,
     `accepted` and `implemented` as `stable`, and `withdrawn` and `superseded` as `deprecated`.
 
@@ -100,16 +103,31 @@ const state = (source: string): string =>
     ? "implemented"
     : "accepted"
 
-// The text of an H2 section, from its heading up to the next H2, with trailing whitespace trimmed.
+// The text of every H2 section with this title, each running from its heading up to the next H2,
+// joined in order with trailing whitespace trimmed. Each section after the first keeps its heading,
+// so splitting a section in two is a change too. The frontmatter is skipped, and an H2 inside a
+// fenced code block is an example, so it neither starts nor ends a section. criteria-coverage.ts
+// reads behaviors with the same function, so the guard compares exactly the text coverage counts.
 const section = (source: string, title: string): string => {
-  const lines = source.split("\n")
-  const start = lines.findIndex((line) => new RegExp(`^##\\s+${title}\\s*$`).test(line))
-  if (start === -1) return ""
-  const end = lines.findIndex((line, index) => index > start && /^##\s/.test(line))
-  return lines
-    .slice(start + 1, end === -1 ? undefined : end)
-    .join("\n")
-    .trimEnd()
+  const parts: string[][] = []
+  let current: string[] | undefined
+  let fence = ""
+  for (const line of source.replace(/^---\n[\s\S]*?\n---/, "").split("\n")) {
+    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1]
+    if (fence) {
+      if (marker !== undefined && marker[0] === fence[0] && marker.length >= fence.length) {
+        fence = ""
+      }
+    } else if (marker) {
+      fence = marker
+    } else if (/^##\s/.test(line)) {
+      current = new RegExp(`^##\\s+${title}\\s*$`).test(line) ? [] : undefined
+      if (current) parts.push(current)
+      continue
+    }
+    current?.push(line)
+  }
+  return parts.map((part) => part.join("\n").trimEnd()).join(`\n## ${title}\n`)
 }
 
 const behavior = (source: string): string => section(source, "Behavior")
@@ -152,7 +170,16 @@ const check = (change: Change, mergeBase: string): string[] => {
   }
 
   const head = readFileSync(path, "utf8")
-  if (!isRfc(head)) return problems
+  // A file that was an RFC at the base is checked even when it no longer reads as one, so changing
+  // its type, kind, or title never lets its Behavior section change unseen.
+  const wasRfc = before !== undefined && isRfc(before)
+  if (!wasRfc && !isRfc(head)) return problems
+
+  if (before && wasRfc && approved(before) && !isRfc(head)) {
+    problems.push(
+      `${path}: an ${state(before)} RFC no longer reads as an RFC. Keep it an RFC and set its status to deprecated instead, adding superseded-by when another RFC replaces it, so its IDs stay taken.`,
+    )
+  }
 
   if (before && approved(before) && behavior(before) !== behavior(head)) {
     if (approved(head)) {
@@ -186,7 +213,7 @@ const check = (change: Change, mergeBase: string): string[] => {
     }
   }
 
-  if (approved(head) && /^\s*-\s+\S/m.test(section(head, "Open questions"))) {
+  if (isRfc(head) && approved(head) && /^\s*-\s+\S/m.test(section(head, "Open questions"))) {
     problems.push(
       `${path}: the RFC is ${state(head)}, but Open questions still lists questions. Settle each one in the Behavior section first.`,
     )

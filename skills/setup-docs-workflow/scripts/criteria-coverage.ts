@@ -17,7 +17,9 @@
   `implemented` also marking the document implemented.
 
   - In an RFC, behaviors sit under `## Behavior`, and the keyword sets the tier: `MUST` is required,
-    `SHOULD` expected, and `MAY` optional.
+    `SHOULD` expected, and `MAY` optional. Every `## Behavior` heading counts, read the same way
+    behavior-guard.ts reads it, and one inside a fenced code block is an example, so it never
+    counts.
   - In a PRD, behaviors are the criteria under `### Story N: Title - P0` headings, and the story's
     priority sets the tier: P0 is required, P1 expected, and P2 optional.
 
@@ -148,6 +150,33 @@ const okfStatus = (source: string): string => {
   return LEGACY_STATUS[value] ?? value
 }
 
+// The text of every H2 section with this title, each running from its heading up to the next H2,
+// joined in order with trailing whitespace trimmed. Each section after the first keeps its heading,
+// so splitting a section in two is a change too. The frontmatter is skipped, and an H2 inside a
+// fenced code block is an example, so it neither starts nor ends a section. behavior-guard.ts
+// compares Behavior sections with the same function, so coverage counts exactly what it protects.
+const section = (source: string, title: string): string => {
+  const parts: string[][] = []
+  let current: string[] | undefined
+  let fence = ""
+  for (const line of source.replace(/^---\n[\s\S]*?\n---/, "").split("\n")) {
+    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1]
+    if (fence) {
+      if (marker !== undefined && marker[0] === fence[0] && marker.length >= fence.length) {
+        fence = ""
+      }
+    } else if (marker) {
+      fence = marker
+    } else if (/^##\s/.test(line)) {
+      current = new RegExp(`^##\\s+${title}\\s*$`).test(line) ? [] : undefined
+      if (current) parts.push(current)
+      continue
+    }
+    current?.push(line)
+  }
+  return parts.map((part) => part.join("\n").trimEnd()).join(`\n## ${title}\n`)
+}
+
 const parseDocument = (path: string, source: string): Parsed => {
   const key = frontmatterField(source, "key")
   const kind = (
@@ -163,17 +192,16 @@ const parseDocument = (path: string, source: string): Parsed => {
 
   const counted: Behavior[] = []
   const defined: string[] = []
-  // In an RFC, whether the line sits under `## Behavior`. In a PRD, the current story's priority.
-  let inBehavior = false
+  // In an RFC, behaviors are read from its Behavior sections alone. In a PRD, every line is read,
+  // and the current story's priority labels its criteria.
   let storyPriority: string | undefined
-  for (const line of source.split("\n")) {
-    if (kind === "RFC" && /^##\s/.test(line)) inBehavior = /^##\s+Behavior\s*$/.test(line)
+  const lines = (kind === "RFC" ? section(source, "Behavior") : source).split("\n")
+  for (const line of lines) {
     if (kind === "PRD" && /^#{1,3}\s/.test(line)) storyPriority = STORY.exec(line)?.[1]
 
     const [, id, text = ""] = BULLET.exec(line) ?? []
     if (!id?.startsWith(`${key}-`) || text.startsWith("~~")) continue
-    const label =
-      kind === "RFC" ? (inBehavior ? KEYWORD.exec(text)?.[1] : undefined) : storyPriority
+    const label = kind === "RFC" ? KEYWORD.exec(text)?.[1] : storyPriority
     if (!label) continue
 
     defined.push(id)
