@@ -66,7 +66,7 @@ bun scripts/criteria-coverage.ts
 
 | Language | Which files | What counts as a test | How a test names `RESET-3.2` |
 | :-- | :-- | :-- | :-- |
-| TypeScript, JavaScript | `*.test.*` and `*.spec.*` | Anything in the file | The ID anywhere in the file, usually the title |
+| TypeScript, JavaScript | `*.test.*`, `*.spec.*`, and `*.e2e.*`, such as `tests/e2e/checkout.e2e.ts` | Anything in the file | The ID anywhere in the file, usually the title |
 | Rust | Every tracked `.rs` file, so inline `#[cfg(test)] mod tests` in `src/` and files in `tests/` | A function marked `#[test]` or by a path ending in `::test`, such as `#[tokio::test]` or `#[gpui::test]`, with other attributes allowed between | The function name starts with `reset_3_2` followed by `_` or the end of the name, as in `fn reset_3_2_rejects_a_used_link()`. A second behavior goes in the function's own doc comment in the ID's normal form: `/// Also covers RESET-3.3.` |
 
 A Rust name prefix counts only when its key, `reset` here, belongs to a document, so `fn parse_1_0_header()` is never read as an ID. When the key matches but the number is not in the document, the ID is reported as unknown, as a mistyped ID in a TypeScript test is. A function that is not a test never counts, whatever it is named.

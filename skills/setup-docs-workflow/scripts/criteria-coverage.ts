@@ -23,8 +23,9 @@
   - In a PRD, behaviors are the criteria under `### Story N: Title - P0` headings, and the story's
     priority sets the tier: P0 is required, P1 expected, and P2 optional.
 
-  A TypeScript or JavaScript test names a behavior by its ID anywhere in a `.test.` or `.spec.`
-  file, usually the test's title.
+  A TypeScript or JavaScript test names a behavior by its ID anywhere in a `.test.`, `.spec.`, or
+  `.e2e.` file, usually the test's title. `.e2e.` covers end-to-end suites such as
+  `tests/e2e/checkout.e2e.ts`.
 
   A Rust test is a function marked `#[test]` or by a path ending in `::test`, such as
   `#[tokio::test]`, in any `.rs` file, so inline `#[cfg(test)] mod tests` blocks count along with
@@ -79,7 +80,7 @@ const BULLET = /^\s*-\s+\*\*([A-Z][A-Z0-9]*-\d+\.\d+)\*\*\s*(.*)$/
 const STORY = /^###\s+Story\s+\d+:.*-\s*(P[012])\s*$/
 const KEYWORD = /\b(MUST|SHOULD|MAY)\b/
 const ID = /\b[A-Z][A-Z0-9]*-\d+\.\d+\b/g
-const TEST_FILE = /\.(test|spec)\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/
+const TEST_FILE = /\.(test|spec|e2e)\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/
 const RUST_FILE = /\.rs$/
 // `#[test]`, or an attribute whose path ends in `::test`, with or without arguments. `#[cfg(test)]`
 // and `#[test_case]` do not match.
