@@ -4,7 +4,7 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 
 | Skill | Group | Covers |
 | :-- | :-- | :-- |
-| [`writing-prose`](./writing-prose/) | Writing | Prose rules, PRDs, and internal documents |
+| [`writing-prose`](./writing-prose/) | Writing | Anything that is not code: replies, skills, procedures, RFCs, PRDs, and business documents |
 | [`writing-code`](./writing-code/) | Writing | When a comment earns its place, in any language |
 | [`answering-with-sources`](./answering-with-sources/) | Answering | Sourced answers with confidence levels |
 | [`writing-typescript`](./writing-typescript/) | TypeScript | File-level conventions, typing, and layout |
@@ -31,9 +31,11 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 
 ## Writing skills
 
-Two skills cover writing. [`writing-prose`](./writing-prose/) holds the rules for anything you write that is not code, layered so each builds on the one before: core rules, sentences, unambiguous Global English, and paragraphs and structure, then the structure for each kind of document. Those rules load with the skill and always apply. The layering and the developer-docs, briefing, and Global English rules come from pstack's `technical-writing`, which draws on [Diátaxis](https://diataxis.fr/), the [Google developer documentation style guide](https://developers.google.com/style), Simplified Technical English, and Global English. [`writing-code`](./writing-code/) holds the guidance for code that holds in any language, starting with comments: what earns one, what to delete, and how to clear them from a diff, turning an excuse for surprising code into a fix and a protective comment into a test or check. Language skills such as `writing-typescript` set the syntax.
+Two skills cover writing. [`writing-prose`](./writing-prose/) holds the rules for anything you write that is not code, layered so each builds on the one before: core rules, sentences, unambiguous Global English, and paragraphs and structure, then the structure for each kind of writing, from a reply or a skill to an RFC. Those rules load with the skill and always apply. The layering and the developer-docs, briefing, and Global English rules come from pstack's `technical-writing`, which draws on [Diátaxis](https://diataxis.fr/), the [Google developer documentation style guide](https://developers.google.com/style), Simplified Technical English, and Global English. The rules on keeping a fact's meaning, the order for each kind of reply, and the procedure rules are adapted from [`asd-ste100`](https://github.com/harry-sandhu/ASD-STE100) by harry-sandhu (MIT, copyright 2026 harry-sandhu). [`writing-code`](./writing-code/) holds the guidance for code that holds in any language, starting with comments: what earns one, what to delete, and how to clear them from a diff, turning an excuse for surprising code into a fix and a protective comment into a test or check. Language skills such as `writing-typescript` set the syntax.
 
 Document structure lives in reference files, so a task only pays for the shape it needs. Asking for a PRD loads the PRD structure, a pull request body loads the briefing structure, and a docs page loads the developer-docs structure, and none loads the others.
+
+A skill loads only when the agent decides that it fits, so it cannot shape every reply. The `writing` plugin's output style, [`styles/simplified-english.md`](../styles/simplified-english.md), does that with a short version of the core and reply rules. After installing the plugin, set `"outputStyle": "writing:Simplified English"` in a Claude Code settings file. It does not reach most subagents, and the skills CLI does not install it.
 
 ### References
 
@@ -46,6 +48,9 @@ Document structure lives in reference files, so a task only pays for the shape i
 | [`writing-prose/references/anti-patterns.md`](./writing-prose/references/anti-patterns.md) | The tripwire scan: phrase patterns, em-dash use, banned words, comparison closures, heading shapes |
 | [`writing-prose/references/markdown-gfm.md`](./writing-prose/references/markdown-gfm.md) | GFM formatting: fences, lists, headings, tables, emphasis, blockquotes |
 | [`writing-prose/references/developer-docs.md`](./writing-prose/references/developer-docs.md) | Tutorials, how-tos, reference, and explanation, after Diátaxis |
+| [`writing-prose/references/replies.md`](./writing-prose/references/replies.md) | Answers, explanations, debugging, review findings, and research summaries in a conversation |
+| [`writing-prose/references/agent-instructions.md`](./writing-prose/references/agent-instructions.md) | Skills, `AGENTS.md`, output styles, prompts, and briefs that an agent acts on |
+| [`writing-prose/references/procedures.md`](./writing-prose/references/procedures.md) | Steps someone must follow exactly, in Simplified Technical English after ASD-STE100 |
 | [`writing-prose/references/briefings.md`](./writing-prose/references/briefings.md) | Pull request bodies, commit messages, issues, thread replies, and task reports |
 | [`writing-prose/references/okf.md`](./writing-prose/references/okf.md) | Frontmatter, types, links, and reserved filenames for documents in a repository's `docs/`, which form an Open Knowledge Format (OKF) v0.2 bundle |
 | [`writing-prose/references/revising.md`](./writing-prose/references/revising.md) | Revising a shared document, superseding versions, moving content in, and changelogs |
