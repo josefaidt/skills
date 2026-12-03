@@ -25,13 +25,14 @@ These have one right answer. Fix them in the document and rerun the review.
 - **Observable.** Each statement describes what a user, a client, or a test sees: a value, a state, a message, a limit. Rewrite one that names a table, a module, a library, or an algorithm in terms of what it does, and move the mechanism to Design.
 - **Specific.** Replace words a test cannot check, such as "quickly", "appropriate", "securely", or "user-friendly", with the value they stand for. When the value is not known, that is a maintainer decision, below.
 - **Names.** Each statement uses the glossary's term for each concept, and one term per concept across the document.
+- **Sources.** When a statement rests on a specification or a library, read the whole part that decides it, and say which part was not read.
 
 ## Checks that go to the maintainer
 
 These need a call the author cannot make. Add each to the Open questions section with the author's recommendation, or to the report below, rather than settling it in the text.
 
 - **Values the author chose.** Every number, limit, default, duration, and message the maintainer did not state, such as a 30-minute expiry. List each one with its ID, so the maintainer approves it knowingly instead of by not objecting.
-- **Missing edges.** For each capability, ask what happens on invalid input, on a second attempt, on concurrent use, at a limit, and when a dependency fails. An edge with no statement and no obvious answer is a question.
+- **Missing edges.** For each capability, ask what happens on invalid input, on a second attempt, on concurrent use, at a limit, and when a dependency fails. For anything shown, ask how long it stays. For anything saved about a past attempt, ask what makes it out of date. An edge with no statement and no obvious answer is a question.
 - **Conflicts.** Two statements that cannot both hold, or a statement that contradicts another RFC or PRD.
 - **Scope against motivation.** A capability the Motivation does not call for is scope to confirm or cut. A problem the Motivation names that no capability addresses is a gap.
 

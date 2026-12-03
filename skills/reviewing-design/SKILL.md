@@ -28,6 +28,9 @@ Map every traced behavior to the part of the design that delivers it. Use the de
 - A `MUST` or P0 behavior with no part of the design behind it is a gap. So is a `SHOULD` or P1 behavior the design neither delivers nor defers with a reason.
 - A part of the design that serves no behavior is scope nobody asked for. It is either a missing behavior, which goes to the user, or work to cut.
 - A behavior the design meets only partly, such as handling the happy path but not the expiry case the statement names, is a gap.
+- For each step that waits, the design says what a second trigger does during the wait.
+- For each state the design saves, the design says what makes it out of date and what happens then.
+- A claim about a platform, a library, or a service says how it was checked. An unchecked claim names what the design does if it is false, and no guide states it as fact.
 
 ### Behavior the requirements do not settle
 

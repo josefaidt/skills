@@ -21,7 +21,7 @@ Every step is an outward change to the user's repository, so show the user the s
 
 Check `git ls-remote --heads origin main`. When it prints nothing, `main` exists only locally, and every pull request has nothing to target. Push it with `git push origin main` once the user agrees, since it publishes whatever local `main` holds.
 
-Then make `main` the default branch: `gh api -X PATCH repos/<owner>/<repo> -f default_branch=main`. GitHub reads `Closes #N` only on a pull request into the default branch, so with any other default, every merge leaves its issue open. A repository whose first push was a feature branch has that branch as its default, which is easy to miss.
+Then make `main` the default branch: `gh api -X PATCH repos/<owner>/<repo> -f default_branch=main`. GitHub reads `Closes #N` only on a pull request into the default branch, so with any other default, every merge leaves its issue open. A repository whose first push was a feature branch has that branch as its default, which is easy to miss. A clone made before the change keeps the old branch as `origin/HEAD`, so run `git remote set-head origin --auto` in it.
 
 ### 2. How pull requests merge
 

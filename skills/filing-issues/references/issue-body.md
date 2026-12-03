@@ -40,6 +40,7 @@ Known gotchas:
 2. **Checks before merge.** Every item is one a session confirms before merge. A check that needs the owner's hands, such as a run in the real app with a real account, goes in a `status:needs-human` issue the task blocks.
 3. **Seams.** A task that leaves a stub for a later task names the stub and the task that fills it, so the later brief finds it.
 4. **Absence tests.** Ask for a test that something is absent only when a statement states the absence. Otherwise a search confirms it.
+5. **Shared docs.** Ask for no edit to a doc the coordinator owns. The session reports the change instead.
 
 ## What to leave out
 

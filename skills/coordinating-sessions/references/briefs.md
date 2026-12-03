@@ -17,10 +17,11 @@ When `addressing-issues` is not installed, write its steps into the brief: sync 
 1. **The work, from current `main`.** The files the cited design sections reach today, each file a `Done when` item reaches, and every file that names a file the task moves or renames, found with `git grep -n <name>` over the whole tree. Read each before sending, since an issue's list goes stale.
 2. **What merged since the issue was filed**, by pull request, when it changes what the task builds on. Name the stub an earlier task left for this one, such as a function that returns a placeholder.
 3. **Seams for later tasks.** When this task leaves something for a later one, say what to leave and where, so the later brief can name it.
-4. **Shared files.** When another running session changes the same file, give each section to one session, name the order they merge in, and say which one rebases. Module lists and import blocks conflict trivially, so name them too.
+4. **Shared files.** Run `git worktree list` and check each worktree's status, since a session that has not committed shows nothing on its branch. When another running session changes the same file, give each section to one session, name the order they merge in, and say which one rebases. Module lists and import blocks conflict trivially, so name them too.
 5. **Security rules that already hold**, such as which hosts may skip certificate checks, when the task touches network or authentication code, so a new path keeps them.
 6. **What the owner asked**, quoted, when it changes the task.
 7. **The model and effort's limits.** For a Haiku task, say that a task bigger than its brief is a stop, not a reason to push on.
+8. **What the session can't check.** Ask a session only for checks it can make from logs, requests, and process state. List the rest for the owner.
 
 Name the file that declares a type or field the task relies on, rather than restating its shape. Check each concrete value the brief adds, such as a path, a symbol, or a number, against `origin/main` before sending it, and say when a value is the coordinator's choice rather than a document's.
 
