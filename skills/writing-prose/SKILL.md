@@ -1,11 +1,21 @@
 ---
 name: writing-prose
-description: Writing standards for prose and documents, covering any writing that is not code. Core rules, sentences, unambiguous Global English, paragraphs, headings, and punctuation, then the structure for each kind of document, from tutorials, how-tos, reference, and explanation to PRDs, proposals, and briefings such as pull request bodies, commit messages, and issue replies. Use whenever you write or revise prose a person will read, whether the user asked for it or it is part of other work, such as a document, PRD, README, issue or pull request body, comment reply, or the report that ends a task.
+description: Writing standards for anything that is not code, whoever reads it. Core rules that keep every fact while making it plain, sentences, unambiguous Global English, paragraphs, headings, and punctuation, then the structure for each kind of writing, from replies, explanations, and review findings to skills and agent instructions, procedures in Simplified Technical English (ASD-STE100), developer docs, RFCs, PRDs, business documents, proposals, and briefings such as pull request bodies, commit messages, and issues. Use whenever you write or revise prose that a person or an agent will read, whether the user asked for it or it is part of other work, such as a document, README, skill, AGENTS.md, runbook, issue, or the report that ends a task, and when asked to explain something plainly or in controlled language.
 ---
 
 # Writing prose
 
-Write so a tired reader understands on the first read, in the voice of a person who knows the subject. Each section below builds on the one before it. The core rules hold everywhere, the next layers sharpen sentences and paragraphs, and the kind of document adds its own structure on top.
+Write so a tired reader understands on the first read, in the voice of a person who knows the subject. Each section below builds on the one before it. The core rules hold everywhere, the next layers sharpen sentences and paragraphs, and the kind of writing adds its own structure on top.
+
+## Meaning first
+
+Simplify the sentence around a fact, and never the fact. When a plain sentence and a correct sentence differ, write the correct one.
+
+- Keep every number, limit, exception, and warning the reader needs to be right.
+- Copy code, commands, file paths, error text, and API names exactly.
+- Keep a precise term when the everyday word means something else, and define it once.
+- Keep the severity, so a serious problem still reads as serious.
+- Never invent a number, a result, or a step. Ask, or mark the gap.
 
 ## Core rules
 
@@ -52,14 +62,17 @@ Many readers read in a second language or through a translator. Leave no sentenc
 - **Punctuation.** Em dashes and semicolons are rare and deliberate. Oxford comma always. A period goes inside quotes only when quoting a full sentence.
 - **Code and links.** Code font for commands, flags, files, variables, and literal values; plain text for concepts and product names. Link text says where the link goes.
 
-## Kinds of document
+## Kinds of writing
 
-Pick the kind before writing, and keep one document to one kind. Split and link rather than mixing them.
+Pick the kind before writing, and keep one document to one kind. Split and link rather than mixing them. A style the user or the repository asks for wins over these.
 
 | Kind | Reader wants | Load |
 | :-- | :-- | :-- |
 | Tutorial, how-to, reference, explanation | To learn, to reach a goal, to look up a fact, or to understand why | [references/developer-docs.md](references/developer-docs.md) |
-| Briefing | To act on a pull request, commit, issue, reply, or task report in under a minute | [references/briefings.md](references/briefings.md) |
+| Reply | An answer, an explanation, a review finding, or a research summary, in a conversation | [references/replies.md](references/replies.md) |
+| Agent instructions | To do a task from a skill, `AGENTS.md`, prompt, or brief, with no other context | [references/agent-instructions.md](references/agent-instructions.md) |
+| Procedure | To follow steps exactly, where a misread step does harm, or any text in Simplified Technical English | [references/procedures.md](references/procedures.md) |
+| Briefing | To act on a pull request, commit, issue, thread reply, or task report in under a minute | [references/briefings.md](references/briefings.md) |
 | PRD | What a feature must do, for whom, and how to tell it is done | [references/prd.md](references/prd.md) |
 | Design document | How the product will deliver one PRD, traced to its acceptance criteria | [references/design-doc.md](references/design-doc.md) |
 | RFC | Why a feature exists, its behavior as MUST and SHOULD statements, and its design, in one file one person approves | [references/rfc.md](references/rfc.md) |
@@ -89,4 +102,4 @@ These read as polished but mark text as generated. Each has a fuller entry in [r
 2. **Review.** Read for redundancy between sections, whether each section advances the point, tone, and rhythm. Check any budget the document's reference file sets, and that anything a revision added is set up and followed through everywhere it touches.
 3. **Delegate only as a backstop.** A reviewer catches only what its prompt names, so name the tell classes when the user asks for one.
 
-Skip both for a typo fix, a date change, or text the user has already approved.
+Skip both for a reply in a conversation, a typo fix, a date change, or text the user has already approved.

@@ -11,12 +11,17 @@ Skills follow the [Agent Skills](https://code.claude.com/docs/en/skills) format:
   marketplace.json          the plugins: each group of skills, three pinned upstream plugins, and all
 plugins/
   all/                      the plugin that installs every other plugin as a dependency
+styles/
+  simplified-english.md     the output style the writing plugin ships
 skills/
-  writing-prose/            layered prose rules, plus structure for each kind of document
+  writing-prose/            layered prose rules, plus structure for each kind of writing
     SKILL.md
     references/
       prd.md
       business-doc.md
+      replies.md
+      agent-instructions.md
+      procedures.md
       anti-patterns.md
       markdown-gfm.md
   writing-code/             when a comment earns its place, in any language
@@ -74,7 +79,7 @@ The repo is a Claude Code plugin marketplace, `josefaidt-skills`, defined in [`.
 
 | Plugin | Skills |
 | :-- | :-- |
-| `writing` | `writing-prose`, `writing-code` |
+| `writing` | `writing-prose`, `writing-code`, and the `Simplified English` output style for every reply |
 | `answering` | `answering-with-sources` |
 | `typescript` | `writing-typescript`, `styling-ui`, `new-typescript-package`, `monorepo`, `new-monorepo` |
 | `design` | `domain-modeling` |

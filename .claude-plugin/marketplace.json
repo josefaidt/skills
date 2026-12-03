@@ -8,10 +8,11 @@
   "plugins": [
     {
       "name": "writing",
-      "description": "Writing standards for prose and internal documents, with PRD and business-doc structures, and language-agnostic guidance for code, such as when a comment earns its place",
+      "description": "Writing standards for replies, agent instructions, procedures, and documents such as RFCs, PRDs, and business docs, an output style that applies them to every reply, and language-agnostic guidance for code, such as when a comment earns its place",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/writing-prose", "./skills/writing-code"]
+      "skills": ["./skills/writing-prose", "./skills/writing-code"],
+      "outputStyles": ["./styles/simplified-english.md"]
     },
     {
       "name": "answering",
