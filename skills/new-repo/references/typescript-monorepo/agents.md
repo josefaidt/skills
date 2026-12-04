@@ -4,9 +4,9 @@ Examples for the agent configuration step. Make each script in `.claude/hooks/` 
 
 ## `AGENTS.md`
 
-Replace the placeholder under "What this is" with one paragraph saying what the project is and who it is for, and keep the Skills table matching the skills the repository installs. `CLAUDE.md` is a symlink to this file.
+Replace the placeholder under "What this is" with one paragraph saying what the project is and who it is for, and keep the Skills table matching the skills the project uses. `CLAUDE.md` is a symlink to this file.
 
-````markdown
+```markdown
 # AGENTS.md
 
 Guidance for coding agents working in this repository. `CLAUDE.md` is a symlink to this file, so Claude Code, Codex, and anything else reading `AGENTS.md` all get the same instructions. Edit this file, never the symlink.
@@ -20,17 +20,6 @@ This file holds what every session needs before it picks a skill, plus pointers.
 <One paragraph: what the project is and who it is for.>
 
 ## Skills
-
-The skills come from [josefaidt/skills](https://github.com/josefaidt/skills) and a few other repositories through the skills CLI. Each person installs them once for every project and every agent, such as Claude Code and Codex:
-
-```sh
-npx skills add josefaidt/skills -g -s '*'
-npx skills add pbakaus/impeccable -g -s impeccable
-npx skills add emilkowalski/skills -g -s '*'
-npx skills add fabricioctelles/skills -g -s okf-open-knowledge-format
-```
-
-`.claude/settings.json` turns on the `writing` plugin from the `josefaidt-skills` marketplace, which supplies only the Simplified English output style.
 
 Load the matching skill before starting the work it covers.
 
@@ -93,11 +82,11 @@ Write each paragraph and list item in any markdown as one unbroken line, even in
 ## Commits and pull requests
 
 Commit messages and pull request titles follow Conventional Commits, `type(scope): summary`, and the `commit-msg` hook checks them with commitlint. When a branch needs commits from `main`, rebase it onto `origin/main` and push with `git push --force-with-lease`. Do not merge `main` into it.
-````
+```
 
 ## `.claude/settings.json`
 
-The allow list covers the commands an agent runs on every task, and the deny list keeps dotenv files out of its context. The hooks wire in the four scripts below. The last two keys declare the `josefaidt-skills` marketplace and turn on its `writing` plugin, for the output style. They stay after `hooks`, where `claude plugin install` writes them, so an install leaves the file unchanged.
+The allow list covers the commands an agent runs on every task, and the deny list keeps dotenv files out of its context. The hooks wire in the four scripts below.
 
 ```json
 {
@@ -182,17 +171,6 @@ The allow list covers the commands an agent runs on every task, and the deny lis
         ]
       }
     ]
-  },
-  "enabledPlugins": {
-    "writing@josefaidt-skills": true
-  },
-  "extraKnownMarketplaces": {
-    "josefaidt-skills": {
-      "source": {
-        "source": "github",
-        "repo": "josefaidt/skills"
-      }
-    }
   }
 }
 ```
