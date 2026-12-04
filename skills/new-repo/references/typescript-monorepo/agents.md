@@ -28,7 +28,13 @@ claude plugin marketplace add josefaidt/skills
 claude plugin install all@josefaidt-skills --scope project
 ```
 
-`all` installs every plugin in the marketplace, including the upstream `impeccable`, `emil-kowalski`, and `okf` plugins.
+`all` installs every plugin in the marketplace. Skills from other repositories come from the skills CLI, installed once for every project:
+
+```sh
+npx skills add pbakaus/impeccable -g -s impeccable
+npx skills add emilkowalski/skills -g -s '*'
+npx skills add fabricioctelles/skills -g -s okf-open-knowledge-format
+```
 
 Load the matching skill before starting the work it covers.
 
@@ -52,9 +58,9 @@ Load the matching skill before starting the work it covers.
 | `issues:coordinating-sessions` | Before starting or proposing a session, or when a request holds an issue, feature, or bug fix that ships alone, fits a short brief, and doesn't hold up the main thread |
 | `deploys:deploying-with-alchemy` | Changing how the repository deploys to Cloudflare with Alchemy |
 | `learn-mcp-apps:learn-mcp-apps` | Building or debugging an MCP App |
-| `okf:okf-open-knowledge-format` | Validating the docs bundle, or converting existing docs to OKF |
-| `impeccable:impeccable` | Designing, polishing, or critiquing UI |
-| `emil-kowalski:*`, such as `emil-kowalski:animate` | Adding or reviewing animation, gestures, or interface polish |
+| `okf-open-knowledge-format` | Validating the docs bundle, or converting existing docs to OKF |
+| `impeccable` | Designing, polishing, or critiquing UI |
+| Emil Kowalski's skills, such as `animate` and `emil-design-eng` | Adding or reviewing animation, gestures, or interface polish |
 
 `/agents:reflect` runs only when the user types its name, and routes what a session taught to the files and checks future agents read. `setup:new-repo` sets up or checks a repository.
 
@@ -194,10 +200,7 @@ The allow list covers the commands an agent runs on every task, and the deny lis
     "learn-mcp-apps@josefaidt-skills": true,
     "issues@josefaidt-skills": true,
     "deploys@josefaidt-skills": true,
-    "setup@josefaidt-skills": true,
-    "impeccable@josefaidt-skills": true,
-    "emil-kowalski@josefaidt-skills": true,
-    "okf@josefaidt-skills": true
+    "setup@josefaidt-skills": true
   },
   "extraKnownMarketplaces": {
     "josefaidt-skills": {

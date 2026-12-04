@@ -8,7 +8,7 @@ Skills follow the [Agent Skills](https://code.claude.com/docs/en/skills) format:
 
 ```
 .claude-plugin/
-  marketplace.json          the plugins: each group of skills, three pinned upstream plugins, and all
+  marketplace.json          the plugins: each group of skills, and all
 plugins/
   all/                      the plugin that installs every other plugin as a dependency
 skills/                     the folder every plugin of this repository is read from
@@ -95,14 +95,17 @@ The repo is a Claude Code plugin marketplace, `josefaidt-skills`, defined in [`.
 | `issues` | `working-with-issues`, `opening-pull-requests`, `coordinating-sessions` |
 | `setup` | `new-repo` |
 | `deploys` | `deploying-with-alchemy` |
-| `impeccable` | Paul Bakaus's [Impeccable](https://github.com/pbakaus/impeccable) skill, from `plugin/skills/impeccable`, without the hooks and agents its own plugin adds |
-| `emil-kowalski` | Emil Kowalski's [skills](https://github.com/emilkowalski/skills) for animation, gestures, and interface taste |
-| `okf` | Fabricio Telles's [`okf-open-knowledge-format`](https://github.com/fabricioctelles/skills/tree/main/skills/okf-open-knowledge-format), for the docs bundle the docs skills write |
 | `all` | None of its own. It depends on every plugin above, so one install brings them all |
 
-The three upstream plugins are read from their own repositories at a pinned commit, the `sha` in each entry's `source`. Upstream changes reach you only when that `sha` moves, which matters because a plugin can run code. To take an upstream update, read its diff since the pinned commit, then set the `sha` to the new commit.
+Skills from other repositories aren't plugins here. Install them for every agent on your computer with the [skills CLI](https://github.com/vercel-labs/skills):
 
-The `impeccable` entry reads only the skill folder, so it registers none of the hooks that Impeccable's own plugin does. Those hooks run Impeccable's design checker, a binary the skill downloads from GitHub into `~/.impeccable/` unless `IMPECCABLE_HOME` points elsewhere, after every `Edit` or `Write` in every project and again at the end of each turn. Without them, the skill asks the agent to run the checker once at the end of a UI change instead. For the hooks, install Impeccable's own plugin with `claude plugin marketplace add pbakaus/impeccable` and `claude plugin install impeccable@impeccable`.
+```sh
+npx skills add pbakaus/impeccable -g -s impeccable
+npx skills add emilkowalski/skills -g -s '*'
+npx skills add fabricioctelles/skills -g -s okf-open-knowledge-format
+```
+
+`npx skills update -g` takes their upstream changes. Impeccable installed this way registers none of the hooks its own plugin adds, which run its design checker after every edit. For the hooks, install Impeccable's own plugin with `claude plugin marketplace add pbakaus/impeccable` and `claude plugin install impeccable@impeccable`.
 
 Install everything with one command:
 
@@ -176,7 +179,7 @@ Tool versions are pinned in the root `package.json` catalog. Reference them from
 
 ## Versions
 
-Each plugin here, apart from the pinned upstream ones, has its own version. A pull request never changes one, and `bun run check-version origin/main` fails in CI when it does. After CI passes on `main`, two jobs release what changed:
+Each plugin here has its own version. A pull request never changes one, and `bun run check-version origin/main` fails in CI when it does. After CI passes on `main`, two jobs release what changed:
 
 1. `Plan release` finds each plugin whose skills, output style, or marketplace entry changed since its last tag, such as `writing-v2.0.3`. It reads the next version from the titles of the commits that changed it. A title with `!`, or a `BREAKING CHANGE:` footer, raises the major version. A `feat` title raises the minor version. Any other title raises the patch version.
 2. `Release` commits those versions to `main` and tags each plugin. It skips the release when `main` has moved on, because the newer commit's run releases both.
