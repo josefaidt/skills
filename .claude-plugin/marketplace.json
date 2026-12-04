@@ -79,7 +79,7 @@
     },
     {
       "name": "setup",
-      "version": "3.0.0",
+      "version": "2.1.0",
       "description": "Setting up a repository, or checking one: TypeScript monorepo tooling, GitHub settings with required CI and labels, and how features are specified",
       "source": "./skills",
       "strict": false,
