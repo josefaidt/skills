@@ -125,7 +125,7 @@ Or install one plugin at a time from inside Claude Code:
 /plugin install deploys --marketplace josefaidt/skills
 ```
 
-A plugin's skills take its name as a prefix, so `new-repo` runs as `/setup:new-repo`. The plugins in this repository share one version. Claude Code updates an installed plugin only when that version goes up.
+A plugin's skills take its name as a prefix, so `new-repo` runs as `/setup:new-repo`. Each plugin in this repository has its own version. Claude Code updates an installed plugin only when its version goes up.
 
 To name the skills a project uses, declare the marketplace and its plugins in the project's `.claude/settings.json`:
 
@@ -176,15 +176,16 @@ Tool versions are pinned in the root `package.json` catalog. Reference them from
 
 ## Versions
 
-Every plugin here, apart from the pinned upstream ones, has the same version. Raise it in each pull request that changes `skills/`, `plugins/`, or the marketplace, since a change without a bump reaches nobody:
+Each plugin here, apart from the pinned upstream ones, has its own version. A pull request never changes one, and `bun run check-version origin/main` fails in CI when it does. After CI passes on `main`, two jobs release what changed:
 
-```sh
-bun run bump major # a skill or plugin is renamed or removed, or an agent must work differently
-bun run bump minor # a skill is added, or does more
-bun run bump patch # a fix or clearer wording
-```
+1. `Plan release` finds each plugin whose skills, output style, or marketplace entry changed since its last tag, such as `writing-v2.0.3`. It reads the next version from the titles of the commits that changed it. A title with `!`, or a `BREAKING CHANGE:` footer, raises the major version. A `feat` title raises the minor version. Any other title raises the patch version.
+2. `Release` commits those versions to `main` and tags each plugin. It skips the release when `main` has moved on, because the newer commit's run releases both.
 
-`bun run check-version origin/main` fails when the bump is missing, and CI runs it. Once CI passes on `main`, the `Tag` job tags the version, such as `v2.0.0`. `v1.0.0` marks the last commit before versions were recorded.
+So the pull request title decides the version, since a squash merge uses it as the commit title. To see what the next release would be, run `bun run plan-release`.
+
+`v1.0.0` marks the last commit before versions were recorded. `v2.0.0` to `v2.0.2` are the versions every plugin shared before each had its own.
+
+The `Release` job pushes to `main` past its required check, which the built-in `GITHUB_TOKEN` cannot do. It uses a repository secret, `RELEASE_TOKEN`: a fine-grained personal access token from an admin of this repository, with access to this repository only and the Contents permission set to read and write. When the token expires, the job fails and says so. Nothing is lost: once the secret is replaced, the next run releases every change since each plugin's tag.
 
 ## Adding a skill
 
