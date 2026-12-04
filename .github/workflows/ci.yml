@@ -60,8 +60,8 @@ jobs:
       - name: Plan
         id: plan
         run: echo "plan=$(bun run --silent plan-release)" >> "$GITHUB_OUTPUT"
-  # Commits the planned versions to main and tags each plugin. RELEASE_TOKEN can push to main past
-  # its required check, so this job runs no action, package, or file from the checkout.
+  # Commits the planned versions to main and tags each plugin. RELEASE_DEPLOY_KEY can push to main
+  # past its required check, so this job runs no action, package, or file from the repository.
   release:
     name: Release
     if: needs.plan.outputs.plan != '{}'
@@ -71,28 +71,34 @@ jobs:
     steps:
       - name: Commit and tag the versions
         env:
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          DEPLOY_KEY: ${{ secrets.RELEASE_DEPLOY_KEY }}
           PLAN: ${{ needs.plan.outputs.plan }}
         run: |
           set -euo pipefail
-          if [ -z "$GH_TOKEN" ]; then
-            echo "Add a RELEASE_TOKEN secret that can push to main. The README says how." >&2
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "Add a RELEASE_DEPLOY_KEY secret that can push to main. The README says how." >&2
             exit 1
           fi
-          repo="repos/$GITHUB_REPOSITORY"
+          key="$RUNNER_TEMP/release-key"
+          (umask 077 && printf '%s\n' "$DEPLOY_KEY" > "$key")
+          # GitHub's published host key, so the push cannot go to anything else
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$RUNNER_TEMP/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
+          git init -q "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/release"
+          git remote add origin "git@github.com:$GITHUB_REPOSITORY.git"
+          git fetch -q --depth 1 origin main
           # A newer run plans from the newer commit and releases this one's changes with its own
-          head=$(gh api "$repo/git/ref/heads/main" --jq .object.sha)
+          head=$(git rev-parse FETCH_HEAD)
           if [ "$head" != "$GITHUB_SHA" ]; then
             echo "main is now at $head, and that commit's run releases this one too"
             exit 0
           fi
+          git checkout -q FETCH_HEAD
           marketplace=.claude-plugin/marketplace.json
           bundle=plugins/all/.claude-plugin/plugin.json
-          for path in "$marketplace" "$bundle"; do
-            mkdir -p "$(dirname "$path")"
-            gh api -H "Accept: application/vnd.github.raw" "$repo/contents/$path?ref=$GITHUB_SHA" > "$path"
-          done
           released=()
+          tags=()
           while read -r name version; do
             if ! [[ "$name" =~ ^[a-z0-9-]+$ && "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
               echo "not a plugin and version: $name $version" >&2
@@ -104,22 +110,15 @@ jobs:
               NAME=$name VERSION=$version perl -0777 -pi -e 's/("name": "\Q$ENV{NAME}\E",\s*"version": ")[^"]*/$1$ENV{VERSION}/ or die "no version for $ENV{NAME} in $ARGV\n"' "$marketplace"
             fi
             released+=("$name $version")
+            tags+=("refs/tags/$name-v$version")
           done < <(jq -r 'to_entries[] | "\(.key) \(.value)"' <<< "$PLAN")
           message="chore(release): $(IFS=,; echo "${released[*]}" | sed 's/,/, /g')"
-          base_tree=$(gh api "$repo/git/commits/$GITHUB_SHA" --jq .tree.sha)
-          tree=$(jq -n --arg base "$base_tree" --arg m "$marketplace" --arg b "$bundle" \
-            --rawfile mc "$marketplace" --rawfile bc "$bundle" \
-            '{base_tree: $base, tree: [
-              {path: $m, mode: "100644", type: "blob", content: $mc},
-              {path: $b, mode: "100644", type: "blob", content: $bc}]}' |
-            gh api "$repo/git/trees" --input - --jq .sha)
-          commit=$(jq -n --arg msg "$message" --arg tree "$tree" --arg parent "$GITHUB_SHA" \
-            '{message: $msg, tree: $tree, parents: [$parent]}' |
-            gh api "$repo/git/commits" --input - --jq .sha)
-          # Not forced, so this fails rather than drop a commit that landed since the check above
-          gh api -X PATCH "$repo/git/refs/heads/main" -f sha="$commit" -F force=false > /dev/null
-          for entry in "${released[@]}"; do
-            read -r name version <<< "$entry"
-            gh api "$repo/git/refs" -f ref="refs/tags/$name-v$version" -f sha="$commit" > /dev/null
-            echo "released $name $version"
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "$message" -- "$marketplace" "$bundle"
+          for tag in "${tags[@]}"; do
+            git tag "${tag#refs/tags/}"
           done
+          # Not forced, so this fails rather than drop a commit that landed since the fetch above
+          git push --atomic origin HEAD:refs/heads/main "${tags[@]}"
+          printf 'released %s\n' "${released[@]}"
