@@ -1,13 +1,6 @@
----
-name: new-typescript-monorepo
-description: Set up a Bun and TypeScript monorepo, or bring a repository onto the same tooling, one piece at a time with a working example of each file. Runs only when the user types its name.
-argument-hint: "[directory] [--scope <scope>]"
-disable-model-invocation: true
----
+# TypeScript monorepo
 
-# New TypeScript monorepo
-
-This skill walks through setting up a TypeScript monorepo on Bun workspaces: the tooling that keeps every package formatted, linted, type checked, and tested, and the agent configuration that runs those checks on each turn. Each step says what its files do and points at a working example in `references/`. Write each file from its example, adapted to the repository, rather than pasting it whole: use the repository's names, the current version of each tool, and only what the repository will use. A step the user does not want, such as the Claude Code hooks in a repository no agent works in, can be left out, and the steps after it still hold.
+This step walks through setting up a TypeScript monorepo on Bun workspaces: the tooling that keeps every package formatted, linted, type checked, and tested, and the agent configuration that runs those checks on each turn. Each step says what its files do and points at a working example in `typescript-monorepo/`. Write each file from its example, adapted to the repository, rather than pasting it whole: use the repository's names, the current version of each tool, and only what the repository will use. A step the user does not want, such as the Claude Code hooks in a repository no agent works in, can be left out, and the steps after it still hold.
 
 ## The stack
 
@@ -32,7 +25,7 @@ This skill walks through setting up a TypeScript monorepo on Bun workspaces: the
 ## Before you start
 
 - Run `bun --version` and `git --version`. The setup needs Bun 1.4 or later for `bun check`. When Bun is missing or older, ask the user before installing it with `brew install oven-sh/bun/bun` or the installer on bun.sh, or upgrading it with `bun upgrade`.
-- Settle the names with the user: the directory, which the first argument names and which defaults to the current one, the root package name, which defaults to the directory name, and the scope, the `@<scope>/` prefix every workspace package takes, which defaults to the root package name.
+- Settle the names with the user: the directory, which defaults to the current one, the root package name, which defaults to the directory name, and the scope, the `@<scope>/` prefix every workspace package takes, which defaults to the root package name.
 - When the directory already holds a `package.json`, read "Adopting an existing repository" first.
 - Run every command from the repository root, and commit only when the user asks.
 
@@ -42,19 +35,19 @@ This skill walks through setting up a TypeScript monorepo on Bun workspaces: the
 
 Run `git init -b main` when the directory holds no repository. Stop and ask when it sits inside another repository's working tree, since the git hooks path belongs to a repository root. Create `apps/` and `packages/`.
 
-Write `package.json`, `bunfig.toml`, `.bun-version`, and `.gitignore` from `references/root-files.md`. The root `package.json` lists `apps/*` and `packages/*` as workspaces and holds the catalog, the version range of each dependency that more than one package uses. `bunfig.toml` installs with the isolated linker, so a package imports only what its own `package.json` declares, writes exact versions, and holds back any release younger than three days.
+Write `package.json`, `bunfig.toml`, `.bun-version`, and `.gitignore` from [typescript-monorepo/root-files.md](typescript-monorepo/root-files.md). The root `package.json` lists `apps/*` and `packages/*` as workspaces and holds the catalog, the version range of each dependency that more than one package uses. `bunfig.toml` installs with the isolated linker, so a package imports only what its own `package.json` declares, writes exact versions, and holds back any release younger than three days.
 
 Run `bun install`. It writes `bun.lock` and runs the `prepare` script, which points `core.hooksPath` at `.git-hooks/`. Then run `bun outdated` and raise each catalog range that lags its latest release.
 
 ### 2. TypeScript
 
-Write `tsconfig.base.json` from `references/root-files.md`.
+Write `tsconfig.base.json` from [typescript-monorepo/root-files.md](typescript-monorepo/root-files.md).
 
 The base config is the strict baseline every package extends, and it names no ambient types, so each package lists its own runtime's. Its `customConditions` entry, `@<scope>/source`, lets a package with a build step point the type checker and the tests at its TypeScript source while an app loads `dist/`. `bun check` is the type checker: each package's `typecheck` script runs it, and the root script runs every package's.
 
 ### 3. Formatting and lint
 
-Write `.oxfmtrc.jsonc` and `.oxlintrc.jsonc` from `references/format-and-lint.md`. Then run `bun run fmt`, and again after each later step, so every file takes this repository's formatting rather than the example's.
+Write `.oxfmtrc.jsonc` and `.oxlintrc.jsonc` from [typescript-monorepo/format-and-lint.md](typescript-monorepo/format-and-lint.md). Then run `bun run fmt`, and again after each later step, so every file takes this repository's formatting rather than the example's.
 
 oxfmt formats code, sorts imports and `package.json` keys, and never wraps prose, so each paragraph of markdown stays on one line and a diff shows the sentence that changed. It also sorts Tailwind classes, through one `overrides` entry for each workspace that renders UI, added with the workspace.
 
@@ -69,7 +62,7 @@ oxlint runs type-aware through `oxlint-tsgolint`, which reads each package's `ts
 
 ### 4. Commits and git hooks
 
-Write `.commitlintrc.json` and the three hooks in `.git-hooks/` from `references/git-hooks.md`, and make the hooks executable.
+Write `.commitlintrc.json` and the three hooks in `.git-hooks/` from [typescript-monorepo/git-hooks.md](typescript-monorepo/git-hooks.md), and make the hooks executable.
 
 - `pre-commit` checks the formatting and lint of what is staged, so a file with unstaged edits is checked as it will be committed.
 - `commit-msg` runs commitlint, which holds each message to Conventional Commits.
@@ -77,11 +70,11 @@ Write `.commitlintrc.json` and the three hooks in `.git-hooks/` from `references
 
 ### 5. The setup script
 
-Write `scripts/setup.sh` from `references/scripts.md`, and make it executable. It bootstraps a checkout in one command: dependencies, each missing `.env.local` from its `.env.example`, and the packages with a build step. Every step is idempotent, so the README and the session hook both run it, and re-running it repairs a half-set-up checkout.
+Write `scripts/setup.sh` from [typescript-monorepo/scripts.md](typescript-monorepo/scripts.md), and make it executable. It bootstraps a checkout in one command: dependencies, each missing `.env.local` from its `.env.example`, and the packages with a build step. Every step is idempotent, so the README and the session hook both run it, and re-running it repairs a half-set-up checkout.
 
 ### 6. Agent configuration
 
-Write `AGENTS.md`, `.claude/settings.json`, the four scripts in `.claude/hooks/`, and `.worktreeinclude` from `references/agents.md`. Make the hook scripts executable, and run `ln -s AGENTS.md CLAUDE.md` so Claude Code and Codex read the same file.
+Write `AGENTS.md`, `.claude/settings.json`, the four scripts in `.claude/hooks/`, and `.worktreeinclude` from [typescript-monorepo/agents.md](typescript-monorepo/agents.md). Make the hook scripts executable, and run `ln -s AGENTS.md CLAUDE.md` so Claude Code and Codex read the same file.
 
 In `AGENTS.md`, describe the project in one paragraph saying what it is and who it is for, from the user's request or by asking them. Write a `README.md` for people too: what the project is, the prerequisites, `bun run setup`, the root commands, and the layout.
 
@@ -98,7 +91,7 @@ The hooks run the checks so an agent never spends a tool call on them:
 
 ### 7. CI
 
-Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from `references/ci.md`. One job runs every check, and each step runs even after an earlier one fails, so a push reports every failure at once. Nothing requires the job until branch protection on `main` does, and until then auto-merge merges without it. Tell the user so when you report, and offer to set up the GitHub side next.
+Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from [typescript-monorepo/ci.md](typescript-monorepo/ci.md). One job runs every check, and each step runs even after an earlier one fails, so a push reports every failure at once. Nothing requires the job until branch protection on `main` does, and until then auto-merge merges without it. Tell the user so when you report, and offer to set up the GitHub side next.
 
 ### 8. Skills
 

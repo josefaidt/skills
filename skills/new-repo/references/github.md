@@ -1,19 +1,12 @@
----
-name: new-github-repo
-description: "Set up or check a GitHub repository: the default branch, merge settings, required CI, labels, a milestone, and the AGENTS.md section the issue skills read. Runs only when the user types its name."
-argument-hint: "[owner/repo]"
-disable-model-invocation: true
----
+# GitHub repository
 
-# New GitHub repository
-
-This skill sets up the GitHub side of a repository: where `main` lives, how pull requests merge, the labels that sort and route issues, and the section of `AGENTS.md` that tells an agent how this repository runs its issues and sessions. Each step checks before it changes, so running it on a repository that is already set up changes nothing and reports that.
+This step sets up the GitHub side of a repository: where `main` lives, how pull requests merge, the labels that sort and route issues, and the section of `AGENTS.md` that tells an agent how this repository runs its issues and sessions. Each step checks before it changes, so running it on a repository that is already set up changes nothing and reports that.
 
 Every step is an outward change to the user's repository, so show the user the steps you will run and what each changes, and wait for their word before the first one. Their word covers the steps you listed and nothing later.
 
 ## Before you start
 
-1. Resolve the repository: the argument, or `gh repo view --json nameWithOwner --jq .nameWithOwner` in the current checkout. Stop if `gh auth status` fails or the user can't administer it, as `gh api repos/<owner>/<repo> --jq .permissions.admin` shows.
+1. Resolve the repository: the one the user named, or `gh repo view --json nameWithOwner --jq .nameWithOwner` in the current checkout. Stop if `gh auth status` fails or the user can't administer it, as `gh api repos/<owner>/<repo> --jq .permissions.admin` shows.
 2. Read what exists: `gh api repos/<owner>/<repo>`, `gh label list --repo <owner>/<repo> --limit 200`, `gh api 'repos/<owner>/<repo>/milestones?state=all'`, and `git ls-remote --heads origin`. Report what differs from each step below before changing anything.
 
 ## Steps
@@ -60,7 +53,7 @@ JSON
 
 ### 4. Labels
 
-Create the label set in [references/labels.md](references/labels.md) with `gh label create --force`, which updates a label that already exists instead of failing. Leave every other label alone, and list any that overlap a label in the set, such as `bug` beside `kind:bug`, for the user to merge or delete.
+Create the label set in [labels.md](labels.md) with `gh label create --force`, which updates a label that already exists instead of failing. Leave every other label alone, and list any that overlap a label in the set, such as `bug` beside `kind:bug`, for the user to merge or delete.
 
 The labels do three jobs: `kind:` says what an issue is, `priority:` orders it, and `size:` says how much reasoning it leaves its session, which picks the model a coordinator starts it on. `status:needs-human` marks work an agent must not pick up. Add `area:` labels only for the busiest folders, one per folder, from what `git log --stat` shows changes most, and ask the user before adding more than a few.
 
@@ -75,7 +68,7 @@ Write this section into `AGENTS.md`, filling each value from the repository. Iss
 ```markdown
 ## Issues and sessions
 
-- Repository: `<owner>/<repo>`. Issues use the labels in `new-github-repo`: `kind:`, `priority:`, `size:`, `status:needs-human`, and `area:<folder>` for <folders>.
+- Repository: `<owner>/<repo>`. Issues use the labels `kind:`, `priority:`, `size:`, `status:needs-human`, and `area:<folder>` for <folders>.
 - Checks, in order: `<name>`: `<command>`, one per check a pull request must pass, such as `fmt`: `cargo fmt --check`.
 - CI: the `<job name>` job in `.github/workflows/ci.yml` runs these checks on each pull request and push to `main`, and branch protection requires it. A failure on `main` is fixed before anything else merges.
 - Merging: every pull request merges by squash auto-merge, which its session turns on once the review is done and the pull request is ready. <Any exception, such as a breaking change that waits for the owner.>

@@ -16,14 +16,13 @@ const MAX_DESCRIPTION = 250
 const MAX_LINES = 200
 
 /*
-  Files that may name another skill: the router to the setup skills, the templates for a
-  repository's AGENTS.md, an example row of a table whose column holds skill names, and a message
-  that runs a skill which only its typed name can start.
+  Files that may name another skill: the templates for a repository's AGENTS.md, an example row of a
+  table whose column holds skill names, and a message that runs a skill which only its typed name
+  can start.
 */
 const NAMES_SKILLS = [
-  "skills/new-repo/SKILL.md",
-  "skills/new-typescript-monorepo/references/agents.md",
-  "skills/setup-docs-workflow/references/scaffold.md",
+  "skills/new-repo/references/typescript-monorepo/agents.md",
+  "skills/new-repo/references/docs-workflow/scaffold.md",
   "skills/coding-standards/references/format.md",
   "skills/coordinating-sessions/references/reflections.md",
 ] as const

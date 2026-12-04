@@ -80,15 +80,10 @@
     },
     {
       "name": "setup",
-      "description": "One way in to setting up a repository or checking one: TypeScript monorepo tooling, GitHub settings with required CI and labels, and how features are specified",
+      "description": "Setting up a repository, or checking one: TypeScript monorepo tooling, GitHub settings with required CI and labels, and how features are specified",
       "source": "./",
       "strict": false,
-      "skills": [
-        "./skills/new-repo",
-        "./skills/new-typescript-monorepo",
-        "./skills/new-github-repo",
-        "./skills/setup-docs-workflow"
-      ]
+      "skills": ["./skills/new-repo"]
     },
     {
       "name": "deploys",

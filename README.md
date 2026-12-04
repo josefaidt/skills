@@ -42,14 +42,11 @@ skills/
     SKILL.md
     references/
       bun.md
-  new-repo/                 the one way in to setting up or checking a repository
-  new-typescript-monorepo/  monorepo setup walkthrough: tooling, hooks, CI, and skills
+  new-repo/                 setting up or checking a repository: tooling, GitHub, and the docs workflow
     SKILL.md
     references/
-  domain-modeling/          glossary and ADRs
-  setup-docs-workflow/      pick and set up the RFC or PRD workflow, with its guard and coverage scripts
-    SKILL.md
     scripts/
+  domain-modeling/          glossary and ADRs
   planning-features/        a feature from an idea to tasks
   coding-standards/         the rule table a reviewer enforces, and how rules are promoted and retired
   reviewing-behavior/       pre-check of the behavior the maintainer approves
@@ -58,7 +55,6 @@ skills/
   reflect/                  route what a session taught to the file that should hold it
   where-we-at/              what changed, what waits on you, and what comes next
   milestone-report/         the report that closes a milestone
-  new-github-repo/          GitHub settings, the labels that route work to a model, and the AGENTS.md section
   working-with-issues/      addressing, filing, sizing, and organizing issues
     SKILL.md
     references/
@@ -79,7 +75,7 @@ skills/
 
 See [`skills/README.md`](./skills/README.md) for what each skill covers.
 
-Each skill directory stands alone. A skill never requires or names another, apart from `new-repo`, so any other can be copied out on its own.
+Each skill directory stands alone. A skill never requires another, so any one of them can be copied out on its own.
 
 ## Installing
 
@@ -97,7 +93,7 @@ The repo is a Claude Code plugin marketplace, `josefaidt-skills`, defined in [`.
 | `agents` | `reflect`, `where-we-at`, `milestone-report` |
 | `learn-mcp-apps` | `learn-mcp-apps` |
 | `issues` | `working-with-issues`, `opening-pull-requests`, `coordinating-sessions` |
-| `setup` | `new-repo`, `new-typescript-monorepo`, `new-github-repo`, `setup-docs-workflow` |
+| `setup` | `new-repo` |
 | `deploys` | `deploying-with-alchemy` |
 | `impeccable` | Paul Bakaus's [Impeccable](https://github.com/pbakaus/impeccable) skill, from `plugin/skills/impeccable`, without the hooks and agents its own plugin adds |
 | `emil-kowalski` | Emil Kowalski's [skills](https://github.com/emilkowalski/skills) for animation, gestures, and interface taste |
@@ -184,6 +180,6 @@ Tool versions are pinned in the root `package.json` catalog. Reference them from
 2. Write a description of at most 250 characters: what the skill does in a phrase, then when to load it, in words the user would say. Leave out what it covers. Claude Code drops whole descriptions when its list of skills runs out of room, so a long one can hide another skill.
 3. Keep `SKILL.md` under 200 lines. State each rule's intent in a line or a table row rather than every case behind it, and put anything the skill needs only sometimes in `references/`, linked from `SKILL.md`, so the agent loads it on demand instead of up front.
 4. Add `user-invocable: false` for skills an agent should load on its own, `disable-model-invocation: true` for skills used once per repository, which then run only when the user types their name, and `argument-hint` for skills a user invokes with arguments.
-5. Keep the skill atomic: it works with no other skill installed, and names none. Say what to do, such as "review the design", and let that skill's description load it. A rule two skills share belongs in one of them, or the two skills belong together as one. A repository's `AGENTS.md` is where skills are named together, so a template for that file may name them. The other exceptions are listed at the top of `scripts/check-skills.ts`, such as `new-repo`, since all it does is pick a setup skill. `check-skills` enforces this.
+5. Keep the skill atomic: it works with no other skill installed, and names none. Say what to do, such as "review the design", and let that skill's description load it. A rule two skills share belongs in one of them, or the two skills belong together as one. A repository's `AGENTS.md` is where skills are named together, so a template for that file may name them. `check-skills` enforces this, and lists the few exceptions at the top of `scripts/check-skills.ts`.
 6. Add a row to [`skills/README.md`](./skills/README.md).
 7. Add the skill's path to one plugin's `skills` list in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), or add a plugin for a new group, and the row to the plugin table above. A new plugin also goes in the `dependencies` of [`plugins/all/.claude-plugin/plugin.json`](./plugins/all/.claude-plugin/plugin.json). Then run `claude plugin validate .`, which checks the manifest's shape, and `bun run check-skills`, which checks that each skill path exists.

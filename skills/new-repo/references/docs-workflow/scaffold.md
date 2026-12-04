@@ -1,6 +1,6 @@
 # Scaffold
 
-The files `setup-docs-workflow` writes, for each workflow. Adapt the paths to the ones settled with the user, and replace `<maintainer>` with the maintainer's GitHub handle.
+The files the docs workflow step writes, for each workflow. Adapt the paths to the ones settled with the user, and replace `<maintainer>` with the maintainer's GitHub handle.
 
 The `AGENTS.md` sections and CI steps below call the scripts as `bun run docs:guard` and `bun run docs:coverage`, which need the `package.json` scripts further down. A repository with no root `package.json`, such as a Rust project, gets no `package.json` from this skill. In that case write the commands as `bun scripts/behavior-guard.ts` and `bun scripts/criteria-coverage.ts` in the `AGENTS.md` section and the CI steps instead.
 

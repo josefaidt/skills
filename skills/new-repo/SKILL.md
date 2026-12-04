@@ -1,12 +1,12 @@
 ---
 name: new-repo
 description: Set up a new repository, or check that one is fully set up. Use when asked to create, bootstrap, or scaffold a repo, project, or monorepo, or to add CI, labels, or a docs workflow to one, or when a skill finds its setup missing.
-argument-hint: "[check]"
+argument-hint: "[check | typescript | github | docs]"
 ---
 
 # New repository
 
-This is the one way in to repository setup, so nobody has to remember the separate steps. It works out what a repository has, shows what is missing, and runs the steps the user picks.
+This skill works out what a repository has, shows what is missing, and runs the steps the user picks.
 
 ## Find what is set up
 
@@ -14,19 +14,19 @@ Read the repository and print this table with a status for each row: done, partl
 
 | Piece | How to tell | Set up by |
 | :-- | :-- | :-- |
-| Tooling, TypeScript | `package.json` with workspaces, a lint config, and a formatter config | [new-typescript-monorepo](../new-typescript-monorepo/SKILL.md) |
-| Tooling, Rust | `Cargo.toml`, and CI that runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test` | No skill yet. Set these up by hand, with the CI rules in [new-github-repo](../new-github-repo/SKILL.md) |
-| CI | A workflow that runs every check on each pull request and each push to `main` | The tooling step, or [new-github-repo](../new-github-repo/SKILL.md) |
-| **Required check** | `gh api repos/<owner>/<repo>/branches/main --jq .protection.required_status_checks.contexts`, or a ruleset from `gh api repos/<owner>/<repo>/rules/branches/main` | [new-github-repo](../new-github-repo/SKILL.md) |
-| Merge settings and labels | `gh api repos/<owner>/<repo>` and `gh label list` | [new-github-repo](../new-github-repo/SKILL.md) |
-| Issues and sessions | That section in `AGENTS.md` | [new-github-repo](../new-github-repo/SKILL.md) |
-| Feature docs | A `Requirements and design` section in `AGENTS.md` | [setup-docs-workflow](../setup-docs-workflow/SKILL.md) |
+| Tooling, TypeScript | `package.json` with workspaces, a lint config, and a formatter config | [references/typescript-monorepo.md](references/typescript-monorepo.md) |
+| Tooling, Rust | `Cargo.toml`, and CI that runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test` | No reference yet. Set these up by hand, with the CI rules in [references/github.md](references/github.md) |
+| CI | A workflow that runs every check on each pull request and each push to `main` | The tooling step, or [references/github.md](references/github.md) |
+| **Required check** | `gh api repos/<owner>/<repo>/branches/main --jq .protection.required_status_checks.contexts`, or a ruleset from `gh api repos/<owner>/<repo>/rules/branches/main` | [references/github.md](references/github.md) |
+| Merge settings and labels | `gh api repos/<owner>/<repo>` and `gh label list` | [references/github.md](references/github.md) |
+| Issues and sessions | That section in `AGENTS.md` | [references/github.md](references/github.md) |
+| Feature docs | A `Requirements and design` section in `AGENTS.md` | [references/docs-workflow.md](references/docs-workflow.md) |
 
 Leave out a row that does not apply, such as Rust in a repository with none.
 
 ## Run the steps
 
-Ask once which missing pieces the user wants, with all of them as your pick, then run them in the table's order. Read the `SKILL.md` of each step and follow it. When that file is not there, ask the user to type the step's name, such as `/setup:new-github-repo`. Each step shows what it will change outside the checkout and waits for the user's word, as its own file says.
+Ask once which missing pieces the user wants, with all of them as your pick, then run them in the table's order. Read the reference for each step and follow it. With `typescript`, `github`, or `docs`, run that step alone, and still end with whether `main` has a required check. Each step shows what it will change outside the checkout and waits for the user's word, as its own file says.
 
 **Never call the setup done while `main` has no required check.** Without one, auto-merge merges a pull request at once, before CI finishes. When the check can't be required yet, such as before CI's first run, or on a plan that has no branch protection, say so first in your report, with the one step that is left. A check can be required only after it has run once on GitHub.
 

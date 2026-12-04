@@ -25,15 +25,12 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 | [`working-with-issues`](./working-with-issues/) | Issues | Addressing an issue, and filing, sizing, and organizing issues a session with no memory can carry |
 | [`opening-pull-requests`](./opening-pull-requests/) | Issues | From a branch to a reviewed pull request that merges itself |
 | [`coordinating-sessions`](./coordinating-sessions/) | Issues | One coordinator running a milestone's sessions on the right models, wave after wave |
-| [`new-repo`](./new-repo/) | Setup | The one way in to setting up a repository, or checking one |
-| [`new-typescript-monorepo`](./new-typescript-monorepo/) | Setup | Walking through a Bun monorepo's tooling and agent hooks |
-| [`new-github-repo`](./new-github-repo/) | Setup | GitHub settings, required CI, labels that route work to a model, and the `AGENTS.md` section the issue skills read |
-| [`setup-docs-workflow`](./setup-docs-workflow/) | Setup | Setting up the RFC or PRD workflow, its guard, and coverage |
+| [`new-repo`](./new-repo/) | Setup | Setting up a repository, or checking one: tooling, GitHub settings and required CI, and the docs workflow |
 | [`deploying-with-alchemy`](./deploying-with-alchemy/) | Deploys | Cloudflare deploys with Alchemy: one shared state store, repository tags, guarded releases, and rebuilding lost state |
 
 ## Setup skills
 
-Setup happens once per repository, so its three long skills set `disable-model-invocation: true` and take no room in the list of skills an agent reads. [`new-repo`](./new-repo/) is the one an agent sees. It shows what a repository has and lacks, reads the skill for each missing piece, and never calls setup done while `main` has no required check. `/setup:new-repo check` does the same on an existing repository, and sorts each difference into what is broken, what is only out of date, and what the repository chose. Each skill also runs by name, as in `/setup:new-typescript-monorepo`. There is no Rust tooling skill yet.
+Setup happens once per repository, so [`new-repo`](./new-repo/) is one skill whose long steps live in `references/`, where they cost nothing until one runs. It shows what a repository has and lacks, reads the reference for each missing piece, and never calls setup done while `main` has no required check. `/setup:new-repo check` does the same on an existing repository, and sorts each difference into what is broken, what is only out of date, and what the repository chose. `/setup:new-repo github` runs one step. There is no Rust tooling step yet.
 
 `reflect`, in the `agents` plugin, also runs only by name.
 
@@ -74,7 +71,7 @@ The anti-pattern catalog draws on two open-source skills that document AI writin
 
 ## TypeScript skills
 
-Four skills cover working in a TypeScript workspace, layered by scope: source files and the UI they render, one package, and the whole repo. `new-typescript-monorepo` sets up the tooling they rest on.
+Four skills cover working in a TypeScript workspace, layered by scope: source files and the UI they render, one package, and the whole repo. `new-repo` sets up the tooling they rest on.
 
 | Skill | Covers |
 | :-- | :-- |
@@ -83,11 +80,11 @@ Four skills cover working in a TypeScript workspace, layered by scope: source fi
 | [`new-typescript-package`](./new-typescript-package/) | A new package or app: scaffolding `package.json`, `tsconfig.json`, the entrypoint or a runnable app's `bin/` executable, an optional rolldown build, and Tailwind CSS for a workspace that renders UI. |
 | [`monorepo`](./monorepo/) | The repo: the `apps` and `packages` split, reaching another workspace only through its export, shared version pinning, and isolated `node_modules`. |
 
-`writing-typescript` and `styling-ui` set `user-invocable: false`, so an agent loads them on its own when writing or reviewing TypeScript or styling UI. `new-typescript-package` keeps its build, app, and UI setup in `references/`. It takes arguments, `<name>` and an optional `apps` or `packages` target directory that defaults to `packages`. `new-typescript-monorepo` takes an optional target directory and `--scope`.
+`writing-typescript` and `styling-ui` set `user-invocable: false`, so an agent loads them on its own when writing or reviewing TypeScript or styling UI. `new-typescript-package` keeps its build, app, and UI setup in `references/`. It takes arguments, `<name>` and an optional `apps` or `packages` target directory that defaults to `packages`. `new-repo` takes `check`, or one step: `typescript`, `github`, or `docs`.
 
-Each stands alone, and the scope boundary decides ownership: `writing-typescript` owns what applies to source files and a package's internal layout, `styling-ui` owns how UI is styled and how a test finds an element, `new-typescript-package` owns the file set a new package starts with, `monorepo` owns everything above the package boundary, and `new-typescript-monorepo` owns the root files and tooling a repo starts with.
+Each stands alone, and the scope boundary decides ownership: `writing-typescript` owns what applies to source files and a package's internal layout, `styling-ui` owns how UI is styled and how a test finds an element, `new-typescript-package` owns the file set a new package starts with, `monorepo` owns everything above the package boundary, and `new-repo` owns the root files and tooling a repo starts with.
 
-`new-typescript-monorepo` walks through the setup one step at a time, and its reference files hold a working example of each root file for the agent to adapt, grouped by step. Change an example when the tooling it sets up changes, and check it by following the skill in an empty directory.
+`new-repo` walks through the setup one step at a time, and its reference files hold a working example of each root file for the agent to adapt, grouped by step. Change an example when the tooling it sets up changes, and check it by following the skill in an empty directory.
 
 ### References
 
@@ -105,7 +102,7 @@ Bun is the only one documented so far. Add a sibling file and a row to the skill
 
 ## Review skills
 
-Six skills let a single maintainer trust work they do not read line by line. [`setup-docs-workflow`](./setup-docs-workflow/) sets up how a repository specifies features, adopting or migrating any docs it already has: an RFC per feature by default, holding its motivation, its behavior as `MUST`, `SHOULD`, and `MAY` statements with IDs such as `RESET-3.2`, and its design, or a PRD with a separate design document when someone else approves the behavior. It records the workflow and each status's owner in `AGENTS.md`, and installs two scripts: `behavior-guard.ts` fails a pull request that changes approved behavior without the maintainer approving it again, and `criteria-coverage.ts` lists behavior no test names by ID, in a TypeScript or JavaScript test's title or a Rust test's snake_case function name, failing when a required behavior of an implemented feature has none.
+Five skills, and one step of `new-repo`, let a single maintainer trust work they do not read line by line. The docs workflow step of `new-repo` sets up how a repository specifies features, adopting or migrating any docs it already has: an RFC per feature by default, holding its motivation, its behavior as `MUST`, `SHOULD`, and `MAY` statements with IDs such as `RESET-3.2`, and its design, or a PRD with a separate design document when someone else approves the behavior. It records the workflow and each status's owner in `AGENTS.md`, and installs two scripts: `behavior-guard.ts` fails a pull request that changes approved behavior without the maintainer approving it again, and `criteria-coverage.ts` lists behavior no test names by ID, in a TypeScript or JavaScript test's title or a Rust test's snake_case function name, failing when a required behavior of an implemented feature has none.
 
 [`reviewing-behavior`](./reviewing-behavior/) pre-checks the half of an RFC or PRD the maintainer approves, fixing missing IDs and untestable or compound statements, and listing every value the author chose on the maintainer's behalf. [`reviewing-design`](./reviewing-design/) checks the design against that approved behavior and escalates only behavior gaps and hard-to-reverse decisions. [`coding-standards`](./coding-standards/) keeps `CODING_STANDARDS.md`, one table of the judgment calls a reviewer enforces, each with a stable ID such as `tenancy/scoped-queries`, a level, and a status. Every rule starts `advisory`, and the maintainer promotes it to `blocking` once its findings prove right, or retires it when they do not. [`reviewing-code`](./reviewing-code/) reviews a diff against that table, the language skills' rules, and the repository's `REVIEW.md`, citing a rule ID on every finding, and reports only rule violations, defects, and required behavior with no test.
 
@@ -119,7 +116,7 @@ The pipeline follows Cloudflare's [standards enforcement](https://blog.cloudflar
 
 [`where-we-at`](./where-we-at/) says what changed since the user's last message, lists each decision waiting on them with the agent's pick and its risk, and says what comes next. It loads when the user asks a question such as "where are we at?"
 
-[`milestone-report`](./milestone-report/) closes a milestone with the calls only the user can make: behavior the RFC or PRD does not settle, hard-to-reverse decisions, exceptions to blocking rules, rules ready to promote or retire with their finding counts, and required behavior with no test. It reads coverage from the `docs:coverage` script that `setup-docs-workflow` installs.
+[`milestone-report`](./milestone-report/) closes a milestone with the calls only the user can make: behavior the RFC or PRD does not settle, hard-to-reverse decisions, exceptions to blocking rules, rules ready to promote or retire with their finding counts, and required behavior with no test. It reads coverage from the `docs:coverage` script that `new-repo` installs.
 
 `reflect` takes its filters and its Accepted, Rejected, and Backlog report from the skill of the same name in [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT), and `where-we-at` is adapted from its `ketchup`. `writing-typescript` takes several of its type rules from pstack's `typescript-best-practices`, and `writing-code` adapts its comment rules from pstack's `no-comments`.
 
