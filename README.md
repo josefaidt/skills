@@ -61,7 +61,7 @@ skills/                     the folder every plugin of this repository is read f
   opening-pull-requests/    from a branch to a reviewed pull request that merges itself
     SKILL.md
     references/
-  coordinating-sessions/    one coordinator running a milestone's sessions, with a tasklist script
+  coordinating-sessions/    one coordinator handing work to child sessions, with a tasklist script
     SKILL.md
     references/
     scripts/

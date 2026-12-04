@@ -1,13 +1,38 @@
 ---
 name: coordinating-sessions
-description: Run a milestone's issues across several sessions as the one session the owner talks to. Use when asked to coordinate, orchestrate, start or spawn sessions for issues, start the next set, or work out what runs next and on which model.
+description: Hand work to child sessions. Use before starting or proposing a session, when a request holds an issue, feature, or bug fix that can ship alone, or when asked to coordinate, run a milestone, or say what runs next and on which model.
 ---
 
 # Coordinating sessions
 
 The coordinator is the one session the owner talks to, on Opus at the highest effort the harness offers. The owner sets direction and makes the calls only they can. The coordinator turns an effort into a sequence of tasks, starts a session for each on the model its size names, reads what each reports, keeps merges moving, and brings the owner only what is theirs. Task sessions write the code.
 
-Read the `Issues and sessions` section of `AGENTS.md` first. It names the repository, the checks, and the owner documents. When it is missing, offer to set the repository up, and wait for the owner's word, since every step below relies on it.
+## What becomes a child task
+
+A block of work, such as an issue, a feature, or a bug fix, leaves the main thread when all three of these hold:
+
+1. **It ships alone.** It ends in its own pull request, or in a finding nothing else is part of.
+2. **A short brief explains it.** A session that never saw this conversation could do it.
+3. **The main thread can go on without its result.**
+
+Anything else stays in the main thread, such as a question, a small edit, a review of the work in hand, the next step of the current change, or a fix the current change is waiting on. Reading or testing whose answer the main thread needs now goes to a subagent or stays.
+
+Check each request before starting on it, and each approved plan before its first step. A plan with two independent features is two child tasks.
+
+## One child task
+
+A child task needs no milestone and no issue. Take these steps instead of "Before the first wave", and when the task has an issue, use the opening prompt in [references/briefs.md](references/briefs.md).
+
+1. **Size it** as "Models" describes.
+2. **Write the brief.** Give the outcome and its check, the files from current `main`, the evidence so far with what is ruled out, what to leave alone, and who merges. Name any file another running session is changing.
+3. **Start it.** The owner's request for the work covers starting its session, through whatever approval the harness requires. Propose work you noticed yourself, and wait for the owner.
+4. **Check the result** as "Reading a report" describes, and merge only as the repository's rules and the owner allow.
+
+Give each independent task its own session, and each file one session at a time.
+
+## An effort of several issues
+
+An effort of several issues, such as a milestone, takes the whole of this skill. Read the `Issues and sessions` section of `AGENTS.md` first. It names the repository, the checks, and the owner documents. When it is missing, offer to set the repository up, and wait for the owner's word, since every step below relies on it.
 
 Load this skill again after a compaction, and when the harness says its plugin was updated. A coordinator session outlives both, and goes on working from the version it first read.
 
@@ -29,6 +54,8 @@ The skill's script runs in place from this skill's folder, never copied into the
 ## Models
 
 A task runs on the model its size label names. Size measures the reasoning the issue leaves its session, never its line count. A task that turns out bigger than its size stops and says so.
+
+A task with no size label gets the size the table gives it. Pass the model and the effort in the call that starts the session, since a call that leaves them out takes the coordinator's. Tell the owner both, with the reason, in one line. When the harness doesn't take them, such as for a fork, say what the session runs on.
 
 | Work | Model | Effort |
 | :-- | :-- | :-- |

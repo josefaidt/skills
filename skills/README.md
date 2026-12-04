@@ -24,7 +24,7 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 | [`learn-mcp-apps`](./learn-mcp-apps/) | Learn MCP Apps | Building and debugging MCP Apps, and what hosts actually do |
 | [`working-with-issues`](./working-with-issues/) | Issues | Addressing an issue, and filing, sizing, and organizing issues a session with no memory can carry |
 | [`opening-pull-requests`](./opening-pull-requests/) | Issues | From a branch to a reviewed pull request that merges itself |
-| [`coordinating-sessions`](./coordinating-sessions/) | Issues | One coordinator running a milestone's sessions on the right models, wave after wave |
+| [`coordinating-sessions`](./coordinating-sessions/) | Issues | One coordinator handing work to child sessions on the right models, from one bug fix to a milestone |
 | [`new-repo`](./new-repo/) | Setup | Setting up a repository, or checking one: tooling, GitHub settings and required CI, and the docs workflow |
 | [`deploying-with-alchemy`](./deploying-with-alchemy/) | Deploys | Cloudflare deploys with Alchemy: one shared state store, repository tags, guarded releases, and rebuilding lost state |
 
