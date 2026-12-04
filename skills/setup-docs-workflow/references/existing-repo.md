@@ -26,7 +26,7 @@ The scripts find documents by their content, not their path, so a document can s
 
 A document without a `key` is ignored, which is how a finished document stays out of the checks.
 
-The docs directory is also an Open Knowledge Format (OKF) bundle, so every document in it needs a `type`, a `title`, and a `description`, as `writing:writing-prose` describes. A document still being built gets them with the markers above. A shipped document in the bundle gets only these three keys, which change no behavior and no status, unless the user picks Start fresh below, which changes no existing file.
+The docs directory is also an Open Knowledge Format (OKF) bundle, so every document in it needs a `type`, a `title`, and a `description`. A document still being built gets them with the markers above. A shipped document in the bundle gets only these three keys, which change no behavior and no status, unless the user picks Start fresh below, which changes no existing file.
 
 ## Ask
 
@@ -35,7 +35,7 @@ Summarize the inventory in a few lines, then ask the user to pick one option, re
 | Option | What changes | Recommend when |
 | :-- | :-- | :-- |
 | Adopt in place | Documents keep their paths, names, and other sections. Each one still being built gains the markers above, its behavior is rewritten as ID'd statements, and its status is mapped. `AGENTS.md` points at the existing paths | The existing docs already separate behavior from design, and the user likes where they live |
-| Migrate | Documents still being built move to `docs/rfcs/` or `docs/prd/` with `git mv`, are restructured to the template in `writing:writing-prose`, and gain IDs. Shipped documents stay where they are, untouched | The existing docs mix behavior and design, or are scattered across places |
+| Migrate | Documents still being built move to `docs/rfcs/` or `docs/prd/` with `git mv`, are restructured into the workflow's sections, and gain IDs. Shipped documents stay where they are, untouched | The existing docs mix behavior and design, or are scattered across places |
 | Start fresh | Nothing existing changes. New features use the chosen workflow, and `AGENTS.md` says where the old documents live and that they are frozen | The existing docs are mostly about shipped features, or the user wants no churn |
 
 Ask the questions the inventory leaves open in the same message, such as which status an existing "approved" or "in progress" maps to, and which documents count as still being built. When the repository's approval habit differs from a merged pull request, say how the workflow would change it.

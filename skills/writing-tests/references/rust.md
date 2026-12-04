@@ -23,7 +23,7 @@ The ID opens the function name in snake_case. A second behavior goes in the test
 fn reset_3_2_rejects_a_used_link() {}
 ```
 
-The coverage script that `setup-docs-workflow` installs reads functions marked `#[test]`, or by a path that ends in `::test`, such as `#[tokio::test]`. It counts a test marked `#[ignore]` too, so give an ignored test no ID.
+A coverage script such as `criteria-coverage.ts` reads functions marked `#[test]`, or by a path that ends in `::test`, such as `#[tokio::test]`. It counts a test marked `#[ignore]` too, so give an ignored test no ID.
 
 ## Shared state
 

@@ -1,6 +1,6 @@
 # A workspace that renders UI
 
-A package or app that renders UI, such as an MCP App View, an Astro site, or a web page, is styled with Tailwind CSS v4 utility classes in its markup, never with a hand-written stylesheet of selectors. Set Tailwind up while scaffolding, so the first component starts on utilities. `styling-ui` holds the rules for the markup and the entry file.
+A package or app that renders UI, such as an MCP App View, an Astro site, or a web page, is styled with Tailwind CSS v4 utility classes in its markup, never with a hand-written stylesheet of selectors. Set Tailwind up while scaffolding, so the first component starts on utilities.
 
 1. Add `"tailwindcss": "catalog:"` and `"@tailwindcss/vite": "catalog:"` to `devDependencies`. When the root catalog lacks them, add both there first, at the latest release, `^4.3.5` or later.
 2. Write the CSS entry file, `lib/styles.css`, one for each build that renders UI. It imports Tailwind with automatic source detection off, names each folder that holds markup with `@source`, and starts the theme with only the project's own colors and radii:

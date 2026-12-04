@@ -85,7 +85,7 @@ Four skills cover working in a TypeScript workspace, layered by scope: source fi
 
 `writing-typescript` and `styling-ui` set `user-invocable: false`, so an agent loads them on its own when writing or reviewing TypeScript or styling UI. `new-typescript-package` keeps its build, app, and UI setup in `references/`. It takes arguments, `<name>` and an optional `apps` or `packages` target directory that defaults to `packages`. `new-typescript-monorepo` takes an optional target directory and `--scope`.
 
-They cross-reference each other rather than repeating rules, and the scope boundary decides ownership: `writing-typescript` owns what applies to source files and a package's internal layout, `styling-ui` owns how UI is styled and how a test finds an element, `new-typescript-package` owns the file set a new package starts with, `monorepo` owns everything above the package boundary, and `new-typescript-monorepo` owns the root files and tooling a repo starts with.
+Each stands alone, and the scope boundary decides ownership: `writing-typescript` owns what applies to source files and a package's internal layout, `styling-ui` owns how UI is styled and how a test finds an element, `new-typescript-package` owns the file set a new package starts with, `monorepo` owns everything above the package boundary, and `new-typescript-monorepo` owns the root files and tooling a repo starts with.
 
 `new-typescript-monorepo` walks through the setup one step at a time, and its reference files hold a working example of each root file for the agent to adapt, grouped by step. Change an example when the tooling it sets up changes, and check it by following the skill in an empty directory.
 

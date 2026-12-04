@@ -1,18 +1,38 @@
-// Checks what `claude plugin validate` does not: that each skill fits the limits in the README, and
-// that the marketplace, the READMEs, and the links between files still name things that exist.
-//
-// Claude Code shortens the skill list when it runs out of room, and drops whole descriptions, so a
-// long description in one skill can hide another skill's.
+/*
+  Checks what `claude plugin validate` does not: that each skill fits the limits in the README and
+  stands alone, and that the marketplace, the READMEs, and the links between files still name things
+  that exist.
 
+  Claude Code shortens the skill list when it runs out of room, and drops whole descriptions, so a
+  long description in one skill can hide another skill's.
+*/
+import type { Dirent } from "node:fs"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
+import { YAML } from "bun"
+import { z } from "zod"
 
 const MAX_DESCRIPTION = 250
 const MAX_LINES = 200
 
-type Marketplace = {
-  plugins: { name: string; source: unknown; skills?: string[] }[]
-}
+/*
+  Files that may name another skill: the router to the setup skills, the templates for a
+  repository's AGENTS.md, an example row of a table whose column holds skill names, and a message
+  that runs a skill which only its typed name can start.
+*/
+const NAMES_SKILLS = [
+  "skills/new-repo/SKILL.md",
+  "skills/new-typescript-monorepo/references/agents.md",
+  "skills/setup-docs-workflow/references/scaffold.md",
+  "skills/coding-standards/references/format.md",
+  "skills/coordinating-sessions/references/reflections.md",
+] as const
+
+const Marketplace = z.object({
+  plugins: z.array(z.object({ name: z.string(), skills: z.array(z.string()).default([]) })),
+})
+const Bundle = z.object({ dependencies: z.array(z.string()) })
+const Frontmatter = z.object({ name: z.string(), description: z.string().min(1) })
 
 const root = join(import.meta.dirname, "..")
 const problems: string[] = []
@@ -21,15 +41,8 @@ function read(path: string): string {
   return readFileSync(join(root, path), "utf8")
 }
 
-function readField(frontmatter: string, field: string): string | undefined {
-  const raw = frontmatter.match(new RegExp(`^${field}: (.*)$`, "m"))?.[1]?.trim()
-  if (raw?.startsWith("'") && raw.endsWith("'")) {
-    return raw.slice(1, -1).replaceAll("''", "'")
-  }
-  if (raw?.startsWith('"') && raw.endsWith('"')) {
-    return raw.slice(1, -1).replaceAll('\\"', '"')
-  }
-  return raw
+function isFolder(entry: Dirent): boolean {
+  return entry.isDirectory()
 }
 
 function checkLinks(path: string): void {
@@ -55,44 +68,46 @@ function checkLinks(path: string): void {
   }
 }
 
-const marketplace = JSON.parse(read(".claude-plugin/marketplace.json")) as Marketplace
-const listed = marketplace.plugins.flatMap((plugin) => plugin.skills ?? [])
-const bundled = (
-  JSON.parse(read("plugins/all/.claude-plugin/plugin.json")) as { dependencies: string[] }
-).dependencies
+const { plugins } = Marketplace.parse(JSON.parse(read(".claude-plugin/marketplace.json")))
+const { dependencies } = Bundle.parse(JSON.parse(read("plugins/all/.claude-plugin/plugin.json")))
+const listed = plugins.flatMap((plugin) => plugin.skills)
 const rootReadme = read("README.md")
 const skillsReadme = read("skills/README.md")
 const names = readdirSync(join(root, "skills"), { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
+  .filter(isFolder)
   .map((entry) => entry.name)
+const documents = readdirSync(join(root, "skills"), { recursive: true, encoding: "utf8" })
+  .filter((file) => file.endsWith(".md"))
+  .map((file) => `skills/${file}`)
 
-for (const name of names) {
+function checkSkill(name: string): void {
   const path = `skills/${name}/SKILL.md`
   if (!existsSync(join(root, path))) {
     problems.push(`${path}: missing`)
-    continue
+    return
   }
   const text = read(path)
-  const frontmatter = text.match(/^---\n([\s\S]*?)\n---\n/)?.[1]
-  if (frontmatter === undefined) {
+  const source = text.match(/^---\n([\s\S]*?)\n---\n/)?.[1]
+  if (source === undefined) {
     problems.push(`${path}: no frontmatter`)
-    continue
+    return
   }
-  if (readField(frontmatter, "name") !== name) {
+  const parsed = Frontmatter.safeParse(YAML.parse(source))
+  if (!parsed.success) {
+    problems.push(`${path}: ${z.prettifyError(parsed.error)}`)
+    return
+  }
+  const frontmatter = parsed.data
+  if (frontmatter.name !== name) {
     problems.push(`${path}: the name must be ${name}, like its folder`)
   }
   // YAML reads " #" in an unquoted value as the start of a comment, and drops the rest
-  if (/^description: [^'"].* #/m.test(frontmatter)) {
+  if (/^description: [^'"].* #/m.test(source)) {
     problems.push(`${path}: quote the description, since " #" cuts an unquoted one short`)
   }
-  const description = readField(frontmatter, "description") ?? ""
-  if (description === "") {
-    problems.push(`${path}: no description`)
-  }
-  if (description.length > MAX_DESCRIPTION) {
-    problems.push(
-      `${path}: the description is ${description.length} characters, over ${MAX_DESCRIPTION}`,
-    )
+  const { length } = frontmatter.description
+  if (length > MAX_DESCRIPTION) {
+    problems.push(`${path}: the description is ${length} characters, over ${MAX_DESCRIPTION}`)
   }
   const lines = text.trimEnd().split("\n").length
   if (lines > MAX_LINES) {
@@ -110,26 +125,40 @@ for (const name of names) {
   }
 }
 
+function checkStandsAlone(path: string): void {
+  const own = path.split("/")[1]
+  if (path === "skills/README.md" || NAMES_SKILLS.some((file) => file === path)) {
+    return
+  }
+  for (const [index, line] of read(path).split("\n").entries()) {
+    for (const name of names) {
+      if (name !== own && new RegExp(`\`/?(?:[a-z-]+:)?${name}\\b(?!-)[^\`]*\``).test(line)) {
+        problems.push(`${path}:${index + 1}: names ${name}, and a skill must stand alone`)
+      }
+    }
+  }
+}
+
+for (const name of names) {
+  checkSkill(name)
+}
+
 for (const skill of listed) {
   if (!existsSync(join(root, skill, "SKILL.md"))) {
     problems.push(`.claude-plugin/marketplace.json: lists ${skill}, which does not exist`)
   }
 }
 
-for (const { name } of marketplace.plugins) {
-  if (name !== "all" && !bundled.includes(name)) {
+for (const { name } of plugins) {
+  if (name !== "all" && !dependencies.includes(name)) {
     problems.push(`plugins/all/.claude-plugin/plugin.json: does not depend on ${name}`)
   }
 }
 
-const documents = [
-  "README.md",
-  ...readdirSync(join(root, "skills"), { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith(".md"))
-    .map((file) => `skills/${file}`),
-]
+checkLinks("README.md")
 for (const path of documents) {
   checkLinks(path)
+  checkStandsAlone(path)
 }
 
 for (const problem of problems) {

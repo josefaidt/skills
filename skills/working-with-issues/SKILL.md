@@ -8,7 +8,7 @@ argument-hint: "[issue number | #N | issue URL]"
 
 An issue exists so a session with no memory of the project can carry it to a merged pull request without a call a person would want to review.
 
-Read the `Issues and sessions` section of `AGENTS.md` first. It names the repository, its labels, its checks, and its owner documents. When it is missing, load `new-repo`, or ask the user, rather than guessing a label. Then read the reference for what you are doing, before you do anything else:
+Read the `Issues and sessions` section of `AGENTS.md` first. It names the repository, its labels, its checks, and its owner documents. When it is missing, ask the user rather than guessing a label. Then read the reference for what you are doing, before you do anything else:
 
 | You are | Read |
 | :-- | :-- |
@@ -20,16 +20,15 @@ The rest of this file holds for all of them.
 
 ## Sizing
 
-Size measures the reasoning an issue leaves its session, never the files or lines it touches, and it picks the model and effort the session starts on. This table is the only place that maps a size to a model. When a newer model ships, change it here.
+Size measures the reasoning an issue leaves its session, never the files or lines it touches. A coordinator picks the session's model from it.
 
-| Label | Scope | Model | Effort |
-| :-- | :-- | :-- | :-- |
-| `size:sm` | The design settles every choice: a move, a rename, a store with a given shape, a setting with its default, a fix the finding spells out, a docs-only change | Haiku | `medium` |
-| `size:md` | The default. The design bounds the approach, and the session reasons through edge cases, ordering, concurrency, UI, tests, or callers that change | Sonnet | `high` |
-| `size:lg` | Crosses modules, or its shape depends on what the session finds, and still fits one reviewable pull request | Opus | `high` |
-| Any, or none | A design or its review, a recommendation for the owner, a new trust boundary such as authentication (which takes `size:lg`), a task that fails the bar below, or splitting work bigger than `size:lg` | Opus | `xhigh` |
+| Label | Scope |
+| :-- | :-- |
+| `size:sm` | The design settles every choice: a move, a rename, a store with a given shape, a setting with its default, a fix the finding spells out, a docs-only change |
+| `size:md` | The default. The design bounds the approach, and the session reasons through edge cases, ordering, concurrency, UI, tests, or callers that change |
+| `size:lg` | Crosses modules, or its shape depends on what the session finds, and still fits one reviewable pull request |
 
-`medium` is the floor for Haiku, since `low` skips the checks before a pull request. A session's effort can't exceed its coordinator's.
+A new trust boundary, such as authentication, takes `size:lg`.
 
 Size `md` unless the design settles every choice or the task is plainly large. A small model that needs a longer brief and more follow-ups costs more than the larger model it saved. Never size `lg` because a task feels important.
 
@@ -45,7 +44,7 @@ The session that picks up a task reads `AGENTS.md`, the skills, the issue and it
 4. a `Done when` of outcomes a reviewer confirms from the diff or by running the code
 5. a size of `size:lg` or smaller
 
-A task that fails the bar goes to Opus or a person, whatever its size.
+A task that fails the bar goes to the most capable model or a person, whatever its size.
 
 ## Follow-ups
 

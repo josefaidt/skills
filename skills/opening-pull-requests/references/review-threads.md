@@ -3,7 +3,7 @@
 Answer every thread, outdated ones included, once CI is green or a reviewer comments.
 
 1. Check the finding against the code first. A finding that misreads the code gets a reply saying why, not a change.
-2. Fix what holds. A correctness or security finding is fixed here. A lesser one is fixed when it is in scope, and otherwise sorted as `working-with-issues` sorts follow-ups.
+2. Fix what holds. A correctness or security finding is fixed here. A lesser one is fixed when it is in scope, and otherwise filed as an issue that the reply links.
 3. Treat each finding as a pattern. Search for every other place it appears, and fix them in the same push when the change is mechanical. Ask only when the sweep would outgrow the pull request.
 4. When a finding rests on a preference no rule records, propose the rule for `CODING_STANDARDS.md`, when the repository has one.
 5. Rerun the tests the fixes touch and push before you reply, so the commit a reply names exists.

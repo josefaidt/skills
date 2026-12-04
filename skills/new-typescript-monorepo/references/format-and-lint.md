@@ -35,7 +35,7 @@ Examples for the formatting and lint step.
 }
 ```
 
-When a workspace renders UI, `new-typescript-package` adds an entry to `overrides` that sorts its Tailwind classes. `stylesheet` points at the workspace's CSS entry file, relative to this config, so its own tokens sort with the built-in utilities:
+When a workspace renders UI, add an entry to `overrides` that sorts its Tailwind classes. `stylesheet` points at the workspace's CSS entry file, relative to this config, so its own tokens sort with the built-in utilities:
 
 ```jsonc
 {
@@ -81,7 +81,7 @@ Four categories carry the config, and the `rules` block lists only where it depa
     "unicorn/no-useless-undefined": "off",
     "vitest/no-conditional-in-test": "off",
 
-    // Style and restriction rules that enforce writing-typescript
+    // Style and restriction rules on how TypeScript is written
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
     // `{} as T` asserts a shape nothing checked

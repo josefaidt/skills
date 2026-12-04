@@ -17,7 +17,7 @@ Read `AGENTS.md` first. Its `Issues and sessions` section, when there is one, na
 4. **Commit and push.** Follow the repository's commit rules. When it has a commit hook, join the two with `git commit … && git push`, since a push after a refused commit sends the old tip. Never bypass a hook.
 5. **Open a draft** against the default branch with `gh pr create --draft`, so it can't merge before its review. Write the body to a scratch file and pass it with `--body-file`. Where the harness tracks pull requests, register it there and let the harness report CI. Never poll CI yourself.
 6. **Confirm the issue link.** `gh pr view <pr> --json closingIssuesReferences` lists each issue the body closes. An empty list means the keyword is missing, misspelled, or inside a code span.
-7. **Review it in this session.** Run the harness's code review against `origin/main`, such as `/code-review <pr>` in Claude Code, or load `reviewing-code` when it is installed. Read the whole diff before reporting a finding. When the review's output is cut short, read the file it was saved to. Fix each finding that holds, with a test where the fix changes behavior, or answer why it does not apply. Rerun the checks and push.
+7. **Review it in this session.** Run the harness's code review against `origin/main`, such as `/code-review <pr>` in Claude Code. When the repository has written standards, such as a `CODING_STANDARDS.md`, check the diff against those too. Read the whole diff before reporting a finding. When the review's output is cut short, read the file it was saved to. Fix each finding that holds, with a test where the fix changes behavior, or answer why it does not apply. Rerun the checks and push.
 8. **Mark it ready** with `gh pr ready <pr>`, as its own command.
 9. **Turn on auto-merge**, as the next section describes.
 10. **Report** the pull request's URL and head commit, the issue it closes, each check by name and what it concluded, what the review found and what changed, and anything you could not check. Say whether auto-merge is on.
@@ -26,7 +26,7 @@ Read `AGENTS.md` first. Its `Issues and sessions` section, when there is one, na
 
 Every pull request merges by auto-merge, and the session that opened it turns it on, whether or not a coordinator started that session. Never ask anyone to merge.
 
-1. Check that CI is required: `gh api repos/<owner>/<repo>/branches/<default branch> --jq .protection.required_status_checks.contexts`, and `gh api repos/<owner>/<repo>/rules/branches/<default branch>` for a ruleset with `required_status_checks`. When neither names a check, `--auto` merges at once with nothing tested, or GitHub refuses it. Leave the pull request ready instead, and tell the user that the repository needs a required check. Offer `new-repo`, which sets one up.
+1. Check that CI is required: `gh api repos/<owner>/<repo>/branches/<default branch> --jq .protection.required_status_checks.contexts`, and `gh api repos/<owner>/<repo>/rules/branches/<default branch>` for a ruleset with `required_status_checks`. When neither names a check, `--auto` merges at once with nothing tested, or GitHub refuses it. Leave the pull request ready instead, and tell the user that the repository needs a required check. Offer to set one up.
 2. Turn it on with `gh pr merge <pr> --auto --squash`, as its own command. When GitHub refuses because the required check has already passed, run it again without `--auto`. Pass `--delete-branch` only when the repository doesn't delete merged branches itself.
 3. Retarget each pull request stacked on this branch to the default branch before this one merges, since deleting the branch closes them. After the merge, rebase each with `git rebase --onto origin/main <old base> <branch>`.
 
@@ -44,7 +44,7 @@ A pull request that stays open with every check green is usually behind `main`, 
 
 The title becomes the squash commit's header, so it follows the repository's commit rules. Say what the change does in the imperative.
 
-The body is a briefing. Use the repository's template when it has one. Load `writing-prose` for the rest.
+The body is a briefing. Use the repository's template when it has one.
 
 1. `Closes #<n>` for each issue it finishes, with the keyword once per issue, and `Part of #<n>` for one it only partly addresses. Any form of close, fix, or resolve right before a number closes that issue, even in "does not fix #12", so write "leaves #12 open".
 2. Two or three sentences: the outcome for the person it serves, the approach, and the behavior IDs or decision it implements.

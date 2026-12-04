@@ -27,7 +27,7 @@ Exactly one on every issue.
 
 ## Size
 
-Exactly one on every task and decision that is not a parent. Size measures the reasoning an issue leaves its session, never the files it touches. The sizing table in `working-with-issues` maps each size to a model.
+Exactly one on every task and decision that is not a parent. Size measures the reasoning an issue leaves its session, never the files it touches. A coordinator picks a session's model from it.
 
 | Name | Color | Description |
 | :-- | :-- | :-- |

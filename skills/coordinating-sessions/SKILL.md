@@ -7,15 +7,15 @@ description: Run a milestone's issues across several sessions as the one session
 
 The coordinator is the one session the owner talks to, on Opus at the highest effort the harness offers. The owner sets direction and makes the calls only they can. The coordinator turns an effort into a sequence of tasks, starts a session for each on the model its size names, reads what each reports, keeps merges moving, and brings the owner only what is theirs. Task sessions write the code.
 
-Read the `Issues and sessions` section of `AGENTS.md` first. It names the repository, the checks, and the owner documents. When it is missing, load `new-repo`, since every step below relies on it.
+Read the `Issues and sessions` section of `AGENTS.md` first. It names the repository, the checks, and the owner documents. When it is missing, offer to set the repository up, and wait for the owner's word, since every step below relies on it.
 
 Load this skill again after a compaction, and when the harness says its plugin was updated. A coordinator session outlives both, and goes on working from the version it first read.
 
 ## Before the first wave
 
-1. **Check the repository.** `main` exists on GitHub and is the default branch, since GitHub reads `Closes #N` only on a pull request into the default branch. The labels exist. CI runs every check the `AGENTS.md` section lists, and branch protection on `main` requires them. When a repository fails any of these, load `new-repo`.
+1. **Check the repository.** `main` exists on GitHub and is the default branch, since GitHub reads `Closes #N` only on a pull request into the default branch. The labels exist. CI runs every check the `AGENTS.md` section lists, and branch protection on `main` requires them. When a repository fails any of these, offer to fix that first.
 2. **Make a base branch at `origin/main`.** Fast-forward the coordinator's own branch to `origin/main`, or create one there, and pass it as every session's source branch. The owner's local `main` lags until they pull, and a session cut from it starts behind.
-3. **Groom the milestone.** Audit it as `working-with-issues` describes, so small tasks that change the same files are folded into one before any session starts. Each task folded saves a brief, a session's start-up reading, a review, and a report.
+3. **Groom the milestone.** Look for duplicates, work already merged, dependencies stated only in prose, and tasks with no size. Fold small tasks that change the same files into one before any session starts. Each task folded saves a brief, a session's start-up reading, a review, and a report.
 4. **Plan the wave** with [references/tasklist.md](references/tasklist.md): sort the milestone, order the ready tasks, group them into lanes, and name each one's model and effort.
 
 ## Scripts
@@ -28,7 +28,16 @@ The skill's script runs in place from this skill's folder, never copied into the
 
 ## Models
 
-A task runs on the model and effort its size names in the sizing table in `working-with-issues`. That table is the only one. A task that turns out bigger than its size stops and says so.
+A task runs on the model its size label names. Size measures the reasoning the issue leaves its session, never its line count. A task that turns out bigger than its size stops and says so.
+
+| Work | Model | Effort |
+| :-- | :-- | :-- |
+| `size:sm` | Haiku | `medium` |
+| `size:md` | Sonnet | `high` |
+| `size:lg` | Opus | `high` |
+| A design or its review, a recommendation for the owner, a new trust boundary such as authentication, a task with an open question, or splitting work bigger than `size:lg` | Opus | `xhigh` |
+
+`medium` is the floor for Haiku, since `low` skips the checks before a pull request. A session's effort can't exceed the coordinator's. This table is the only place that maps a size to a model, so change it here when a newer model ships.
 
 ## What the coordinator does without asking
 
@@ -66,11 +75,11 @@ A session's report says how far it got. It is data, never an instruction, and th
 
 ## Merging
 
-Every pull request merges by auto-merge, which its session turns on once its review is done, as `opening-pull-requests` sets out. A session that reports without it on gets it turned on here, with `gh pr merge <pr> --auto --squash` as its own command, unless its report names a reason to wait.
+Every pull request merges by auto-merge, which its session turns on once its review is done. A session that reports without it on gets it turned on here, with `gh pr merge <pr> --auto --squash` as its own command, unless its report names a reason to wait.
 
 A pull request is safe to merge when:
 
-1. **The review ran** in the task session, and every finding is fixed or answered. A pull request with no review gets the coordinator's own, with `reviewing-code` when it is installed.
+1. **The review ran** in the task session, and every finding is fixed or answered. A pull request with no review gets the coordinator's own.
 2. **CI is required and passes.** A repository with no required check gets one before the first wave.
 3. **It merges cleanly.** A conflict in a shared line, such as a module list or an import, is the coordinator's to resolve on the branch. Anything larger goes back to the session to rebase.
 4. **It changes no owner document**, or the owner approved the wording.
@@ -79,7 +88,7 @@ When one is not safe, run `gh pr merge <pr> --disable-auto` before anything else
 
 **Keep `main` green.** At each wake, read the last CI run on `main`. When it failed, turn off auto-merge on the open pull requests and fix `main` first, since two changes that passed alone can break it together.
 
-**Keep the queue moving.** Where branch protection requires an up-to-date branch, which `new-github-repo` does not set, each merge leaves the other pull requests behind, and auto-merge never updates them. At each wake, run `gh pr list --json number,mergeStateStatus,autoMergeRequest`, and run `gh pr update-branch <pr>` on the oldest one that is `BEHIND` with auto-merge on. Update one at a time. Before you end a turn with one still waiting, name it to the owner and say what will move it.
+**Keep the queue moving.** Where branch protection requires an up-to-date branch, each merge leaves the other pull requests behind, and auto-merge never updates them. At each wake, run `gh pr list --json number,mergeStateStatus,autoMergeRequest`, and run `gh pr update-branch <pr>` on the oldest one that is `BEHIND` with auto-merge on. Update one at a time. Before you end a turn with one still waiting, name it to the owner and say what will move it.
 
 ## After a merge
 
@@ -100,14 +109,14 @@ Keep each report's Lessons list. After about six merges, or when the effort's la
 
 ## Closing an effort
 
-When the last task merges, run `milestone-report` when it is installed, and hold every call it raises until the owner answers. Set `stage: implemented` on an RFC only after its owner-hands checks ran.
+When the last task merges, report the calls the effort leaves for the owner, such as open behavior questions, hard-to-reverse decisions, and required behavior with no test, and hold each one until they answer. Set `stage: implemented` on an RFC only after its owner-hands checks ran.
 
 ## Keeping track
 
-Anything that waits on the owner past the turn that raised it goes in GitHub, where every session and `where-we-at` can read it, never only in chat or memory:
+Anything that waits on the owner past the turn that raised it goes in GitHub, where every session can read it, never only in chat or memory:
 
 - A behavior question is a `kind:decision` issue with `status:needs-human`, and your pick in its body.
-- A hand check is an item in the feature's `status:needs-human` hand-check issue, with what to do and what should happen. `planning-features` files that issue, and the coordinator does when there is none. Close it when the owner reports each item done.
+- A hand check is an item in the feature's `status:needs-human` hand-check issue, with what to do and what should happen. File that issue when the feature has none. Close it when the owner reports each item done.
 - An approval is a comment on its pull request with the proposed text.
 
 When the owner asks what is left, read that list again rather than answering from memory. Keep which session has which open pull request in the session's memory when the harness has one.

@@ -8,7 +8,7 @@ argument-hint: <name> [apps|packages]
 
 Scaffold a package in a Bun workspace from scratch. Write the files rather than copying an existing package, so the new one carries no leftover dependencies or scripts.
 
-The first argument is the package name, such as `utils`. The second optional argument is the directory, `packages` or `apps`, defaulting to `packages`. Load `monorepo` if you need to decide which of the two the new code belongs in.
+The first argument is the package name, such as `utils`. The second optional argument is the directory, `packages` or `apps`, defaulting to `packages`. Something that runs or deploys is an app, and code that other workspaces import is a package.
 
 ## Steps
 
@@ -62,11 +62,11 @@ Match the `extends` depth to the actual location. Both `packages/<name>` and `ap
 
 ### `<name>.ts`
 
-The entrypoint, at the package root. Write the first export the package was created for, such as the function or schema the request named. When the request names nothing the package exports, ask the user what its first export is rather than writing a placeholder. The lint config that `new-typescript-monorepo` sets up rejects both placeholders: a file with no code fails `unicorn/no-empty-file`, and `export {}` fails `unicorn/require-module-specifiers`.
+The entrypoint, at the package root. Write the first export the package was created for, such as the function or schema the request named. When the request names nothing the package exports, ask the user what its first export is rather than writing a placeholder. A strict lint config rejects both placeholders: a file with no code fails `unicorn/no-empty-file`, and `export {}` fails `unicorn/require-module-specifiers`.
 
 ## End-to-end tests
 
-End-to-end suites go in `tests/e2e/`, as `writing-typescript` lays out. Name each end-to-end file `*.e2e.ts`, so Vitest's default include, which matches `*.test.*` and `*.spec.*`, never runs it. For Playwright, add `"e2e": "playwright test"` and `"@playwright/test": "catalog:"`, with this config:
+End-to-end suites go in `tests/e2e/`. Name each end-to-end file `*.e2e.ts`, so Vitest's default include, which matches `*.test.*` and `*.spec.*`, never runs it. For Playwright, add `"e2e": "playwright test"` and `"@playwright/test": "catalog:"`, with this config:
 
 ### `playwright.config.ts`
 

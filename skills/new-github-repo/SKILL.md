@@ -39,7 +39,7 @@ A squash keeps one commit per pull request on `main`, which is what a reviewer a
 
 ### 3. CI and branch protection
 
-Every check a pull request must pass runs in CI, and branch protection on `main` requires it, so no agent or person has to remember to run the checks before a merge. Write `.github/workflows/ci.yml` with one job that runs every check on each pull request and each push to `main`. Give each step after the first `if: ${{ !cancelled() }}`, so it runs even after an earlier one fails and one run reports every failure. A repository that already has CI, such as the one `new-typescript-monorepo` writes, keeps it, once it runs every check.
+Every check a pull request must pass runs in CI, and branch protection on `main` requires it, so no agent or person has to remember to run the checks before a merge. Write `.github/workflows/ci.yml` with one job that runs every check on each pull request and each push to `main`. Give each step after the first `if: ${{ !cancelled() }}`, so it runs even after an earlier one fails and one run reports every failure. A repository that already has CI keeps it, once it runs every check.
 
 Pick the runner for what the build needs. GitHub-hosted Linux suits most repositories. A build that needs macOS on a private repository costs ten times as many minutes on a GitHub-hosted runner, so offer the user a self-hosted runner on their own Mac, which also keeps the build warm between runs. A self-hosted runner runs every pull request's code on that machine, so use one only for a private repository that runs no workflows from forks.
 

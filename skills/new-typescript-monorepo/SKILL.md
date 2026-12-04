@@ -9,8 +9,6 @@ disable-model-invocation: true
 
 This skill walks through setting up a TypeScript monorepo on Bun workspaces: the tooling that keeps every package formatted, linted, type checked, and tested, and the agent configuration that runs those checks on each turn. Each step says what its files do and points at a working example in `references/`. Write each file from its example, adapted to the repository, rather than pasting it whole: use the repository's names, the current version of each tool, and only what the repository will use. A step the user does not want, such as the Claude Code hooks in a repository no agent works in, can be left out, and the steps after it still hold.
 
-Four skills cover the repo once it exists: `monorepo` decides where code goes and how dependencies resolve, `new-typescript-package` adds each package or app, `writing-typescript` governs each source file, and `styling-ui` governs how UI is styled. Two more setup skills run after this one: `new-github-repo` sets up GitHub's side, including the branch protection that requires the CI job this skill writes, and `setup-docs-workflow` sets up how the repository specifies features and gets them approved. `new-repo` runs all three in order.
-
 ## The stack
 
 | Tool | Role | Configured in |
@@ -58,14 +56,14 @@ The base config is the strict baseline every package extends, and it names no am
 
 Write `.oxfmtrc.jsonc` and `.oxlintrc.jsonc` from `references/format-and-lint.md`. Then run `bun run fmt`, and again after each later step, so every file takes this repository's formatting rather than the example's.
 
-oxfmt formats code, sorts imports and `package.json` keys, and never wraps prose, so each paragraph of markdown stays on one line and a diff shows the sentence that changed. It also sorts Tailwind classes, through one `overrides` entry for each workspace that renders UI, which `new-typescript-package` adds with the workspace.
+oxfmt formats code, sorts imports and `package.json` keys, and never wraps prose, so each paragraph of markdown stays on one line and a diff shows the sentence that changed. It also sorts Tailwind classes, through one `overrides` entry for each workspace that renders UI, added with the workspace.
 
 oxlint runs type-aware through `oxlint-tsgolint`, which reads each package's `tsconfig.json`. Its categories do most of the configuration:
 
 - `correctness`, `suspicious`, `pedantic`, and `perf` are on as errors. oxlint turns on `correctness` alone by default, and the other three add the rules for strict development, including the type-aware `no-unsafe-*` family.
 - `style` and `restriction` stay off, since they hold conventions to choose between rather than defects, and so does `nursery`, which holds rules still in development.
 - The `rules` block switches off the pedantic and perf rules that flag ordinary code far more often than a defect, such as size limits, `require-await`, and `strict-boolean-expressions`. When another fires across code that is correct, switch it off the same way, with a comment saying why.
-- The `rules` block turns on the style and restriction rules that enforce `writing-typescript`, such as no `any`, kebab-case filenames, and no barrel files.
+- The `rules` block turns on the style and restriction rules on how TypeScript is written, such as no `any`, kebab-case filenames, and no barrel files.
 
 `eslint/no-undef` stays off, since the type checker already reports a name it cannot resolve, so the root config covers every package and none needs its own. When a package uses React, add `react` and `jsx-a11y` to `plugins` and switch off `react/react-in-jsx-scope`, which the automatic JSX runtime made obsolete.
 
@@ -85,7 +83,7 @@ Write `scripts/setup.sh` from `references/scripts.md`, and make it executable. I
 
 Write `AGENTS.md`, `.claude/settings.json`, the four scripts in `.claude/hooks/`, and `.worktreeinclude` from `references/agents.md`. Make the hook scripts executable, and run `ln -s AGENTS.md CLAUDE.md` so Claude Code and Codex read the same file.
 
-In `AGENTS.md`, describe the project in one paragraph saying what it is and who it is for, from the user's request or by asking them, and follow `writing-prose`. Write a `README.md` for people too: what the project is, the prerequisites, `bun run setup`, the root commands, and the layout.
+In `AGENTS.md`, describe the project in one paragraph saying what it is and who it is for, from the user's request or by asking them. Write a `README.md` for people too: what the project is, the prerequisites, `bun run setup`, the root commands, and the layout.
 
 The hooks run the checks so an agent never spends a tool call on them:
 
@@ -100,11 +98,11 @@ The hooks run the checks so an agent never spends a tool call on them:
 
 ### 7. CI
 
-Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from `references/ci.md`. One job runs every check, and each step runs even after an earlier one fails, so a push reports every failure at once. Nothing requires the job until `new-github-repo` protects `main`, and until then auto-merge merges without it. Tell the user so when you report, and offer `new-github-repo` next.
+Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from `references/ci.md`. One job runs every check, and each step runs even after an earlier one fails, so a push reports every failure at once. Nothing requires the job until branch protection on `main` does, and until then auto-merge merges without it. Tell the user so when you report, and offer to set up the GitHub side next.
 
 ### 8. Skills
 
-The skills come as Claude Code plugins from the `josefaidt-skills` marketplace. Its `all` plugin has no skills of its own and depends on every other plugin there: the skill groups, plus the upstream `impeccable`, `emil-kowalski`, and `okf` plugins pinned to a commit. The `.claude/settings.json` example declares the marketplace and enables `all` and each plugin it depends on, since installing `all` writes every one of them, and the `AGENTS.md` example lists their skills under their plugin names, such as `typescript:writing-typescript`. Settings don't install a plugin, so install them for the user with the commands in the `AGENTS.md` example:
+The skills come as Claude Code plugins from the `josefaidt-skills` marketplace. Its `all` plugin has no skills of its own and depends on every other plugin there: the skill groups, plus the upstream `impeccable`, `emil-kowalski`, and `okf` plugins pinned to a commit. The `.claude/settings.json` example declares the marketplace and enables `all` and each plugin it depends on, since installing `all` writes every one of them, and the `AGENTS.md` example lists their skills under their plugin names. Settings don't install a plugin, so install them for the user with the commands in the `AGENTS.md` example:
 
 ```sh
 claude plugin marketplace add josefaidt/skills
@@ -115,7 +113,7 @@ Leave a plugin out only with the user's say. Then install the wanted plugins one
 
 ### 9. The first package
 
-Add the first package with `new-typescript-package` when the user has named what they are building. When it renders UI, `new-typescript-package` also sets up Tailwind CSS in it, from the `tailwindcss` and `@tailwindcss/vite` catalog entries. The root scripts fan out with `--if-present`, so every check also passes before any package exists.
+Add the first package when the user has named what they are building. When it renders UI, set up Tailwind CSS in it, from the `tailwindcss` and `@tailwindcss/vite` catalog entries. The root scripts fan out with `--if-present`, so every check also passes before any package exists.
 
 ### 10. Verify
 
@@ -139,7 +137,7 @@ Walk the same steps, and merge each example into the file the repository already
 
 - `package.json`: add the catalog entries, scripts, and devDependencies the repo lacks, and keep its own. Move each dependency that two packages pin by version into the catalog.
 - `tsconfig.base.json`: add the compiler options the repo lacks. A stricter option surfaces type errors across the repo, so land it in its own commit and fix what it reports there.
-- `bunfig.toml`: switching to the isolated linker surfaces every phantom dependency at once, as `monorepo` describes. Give that its own commit too.
+- `bunfig.toml`: switching to the isolated linker surfaces at once every dependency that a package imports and does not declare. Give that its own commit too.
 - `.oxlintrc.jsonc`: turning on the categories can report hundreds of errors in code written without them. Turn them on one at a time, and switch off a rule that fires across correct code before fixing what remains.
 - `.gitignore`, `.oxfmtrc.jsonc`, `.claude/settings.json`, and `AGENTS.md`: add the lines and sections the repo lacks, and keep its own.
 
@@ -152,8 +150,8 @@ Each piece has one place to change, so the repo stays in step with itself.
 - **A TypeScript script in `scripts/`**: give `scripts/` a `tsconfig.json` that extends `../tsconfig.base.json` with `"types": ["bun"]`, and add `&& bun check -p scripts` to the root `typecheck` script.
 - **A new setup step**: add it to `scripts/setup.sh`, kept idempotent, and to the warm branch of `.claude/hooks/setup-workspace.sh` when a pull can make it stale, such as generated types.
 - **A rule that fits one package**: add an `overrides` entry to `.oxlintrc.jsonc` with that package's `files` glob, such as a framework's file naming.
-- **A workspace that renders UI**: style it with Tailwind CSS utility classes, never a hand-written stylesheet. `new-typescript-package` sets up its entry file, the Vite or Astro plugin, and its formatter override, and `styling-ui` holds the rules.
-- **A package that builds**: its `exports` map lists the `@<scope>/source` condition first, pointing at the TypeScript entrypoint, so the type checker and the tests read source while an app loads `dist/`. `new-typescript-package` covers it.
+- **A workspace that renders UI**: style it with Tailwind CSS utility classes, never a hand-written stylesheet. Give it one CSS entry file, the Vite or Astro plugin, and a formatter override.
+- **A package that builds**: its `exports` map lists the `@<scope>/source` condition first, pointing at the TypeScript entrypoint, so the type checker and the tests read source while an app loads `dist/`.
 - **A bundler that reads nothing outside its project root**, such as Next.js with Turbopack: set `globalStore = false` in `bunfig.toml` so packages install inside the repository.
 - **A file Claude Code worktrees need** but git ignores, such as an `.env.local`: add it to `.worktreeinclude`.
 - **Newer tool versions**: edit the range in the root catalog and run `bun install`. The `minimumReleaseAge` in `bunfig.toml` holds back any release younger than three days.

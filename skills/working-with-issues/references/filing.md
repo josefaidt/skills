@@ -1,6 +1,6 @@
 # Filing, editing, closing, and auditing issues
 
-Keep issues few, thin, and linked, so the owner's attention goes to decisions rather than triage. Sizing, the bar, and how to sort a finding are in `SKILL.md`. Load `writing-prose` before drafting a body, since an issue is a briefing. [issue-body.md](issue-body.md) has the body format and how to write a `Done when`, and [commands.md](commands.md) has the `gh` commands.
+Keep issues few, thin, and linked, so the owner's attention goes to decisions rather than triage. Sizing, the bar, and how to sort a finding are in `SKILL.md`. An issue is a briefing, so a body says the problem, the outcome that ends it, and how someone checks that. [issue-body.md](issue-body.md) has the body format and how to write a `Done when`, and [commands.md](commands.md) has the `gh` commands.
 
 ## Hierarchy
 

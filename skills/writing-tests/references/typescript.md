@@ -4,7 +4,7 @@ These rules assume Vitest. Use the repository's runner when it has another.
 
 ## Layout
 
-A module's unit tests sit beside it in `lib/`, as `writing-typescript` lays out. Integration and end-to-end suites go in `tests/` beside `package.json`, with end-to-end suites in `tests/e2e/`, named `*.e2e.ts` so Vitest's default include never runs them with the unit tests.
+A module's unit tests sit beside it in `lib/`. Integration and end-to-end suites go in `tests/` beside `package.json`, with end-to-end suites in `tests/e2e/`, named `*.e2e.ts` so Vitest's default include never runs them with the unit tests.
 
 Run the suite with the `package.json` script, such as `bun run test`. `bun test` starts Bun's own runner instead, which reads neither the Vitest config nor its projects.
 
@@ -19,7 +19,7 @@ it("RESET-3.2 rejects a used link", async () => {})
 it("RESET-3.1 RESET-3.2 expires a link after one use or 30 minutes", async () => {})
 ```
 
-Keep the format the repository already uses, such as a colon after the ID. The coverage script that `setup-docs-workflow` installs reads the ID from anywhere in a `*.test.*`, `*.spec.*`, or `*.e2e.*` file, so a comment or a skipped test counts too. Never leave an ID in either.
+Keep the format the repository already uses, such as a colon after the ID. A coverage script such as `criteria-coverage.ts` reads the ID from anywhere in a `*.test.*`, `*.spec.*`, or `*.e2e.*` file, so a comment or a skipped test counts too. Never leave an ID in either.
 
 ## Environments
 
