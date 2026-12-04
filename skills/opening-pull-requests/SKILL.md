@@ -26,7 +26,7 @@ Read `AGENTS.md` first. Its `Issues and sessions` section, when there is one, na
 
 Every pull request merges by auto-merge, once the repository has a CI check to wait for. `AGENTS.md` or the prompt that started the session can say otherwise, such as a repository where the coordinator turns it on.
 
-1. Check that CI is required: `gh api repos/<owner>/<repo>/branches/<default branch> --jq .protection.required_status_checks.contexts`, and `gh api repos/<owner>/<repo>/rules/branches/<default branch>` for a ruleset with `required_status_checks`. When neither names a check, `--auto` merges at once with nothing tested. Leave the pull request ready instead, and tell the user that the repository needs a required check. Offer `new-repo`, which sets one up.
+1. Check that CI is required: `gh api repos/<owner>/<repo>/branches/<default branch> --jq .protection.required_status_checks.contexts`, and `gh api repos/<owner>/<repo>/rules/branches/<default branch>` for a ruleset with `required_status_checks`. When neither names a check, `--auto` merges at once with nothing tested, or GitHub refuses it. Leave the pull request ready instead, and tell the user that the repository needs a required check. Offer `new-repo`, which sets one up.
 2. Turn it on with `gh pr merge <pr> --auto --squash`, as its own command. When GitHub refuses because the required check has already passed, run it again without `--auto`. Pass `--delete-branch` only when the repository doesn't delete merged branches itself.
 3. Retarget each pull request stacked on this branch to the default branch before this one merges, since deleting the branch closes them. After the merge, rebase each with `git rebase --onto origin/main <old base> <branch>`.
 
