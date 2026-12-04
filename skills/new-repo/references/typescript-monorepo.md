@@ -16,7 +16,7 @@ This step walks through setting up a TypeScript monorepo on Bun workspaces: the 
 | Git hooks | Format and lint check on staged files, and a reinstall after a rebase that changes a dependency | `.git-hooks/` |
 | Claude Code hooks | Setup on session start, format on each edit, and every static check before each turn ends | `.claude/` |
 | GitHub Actions | Every check on each pull request, in one job | `.github/` |
-| Claude Code plugins | Agent skills from the `josefaidt-skills` marketplace | `.claude/settings.json` |
+| Skills | The owner's skills from the skills CLI, and the `writing` plugin's output style | `AGENTS.md`, `.claude/settings.json` |
 
 ## Starting from the template
 
@@ -95,14 +95,7 @@ Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from [ty
 
 ### 8. Skills
 
-The skills come as Claude Code plugins from the `josefaidt-skills` marketplace. Its `all` plugin has no skills of its own and depends on every other plugin there. The `.claude/settings.json` example declares the marketplace and enables `all` and each plugin it depends on, since installing `all` writes every one of them, and the `AGENTS.md` example lists their skills under their plugin names. Settings don't install a plugin, so install them for the user with the commands in the `AGENTS.md` example:
-
-```sh
-claude plugin marketplace add josefaidt/skills
-claude plugin install all@josefaidt-skills --scope project
-```
-
-Leave a plugin out only with the user's say. Then install the wanted plugins one at a time instead of `all`, list only those in `enabledPlugins`, and drop the other plugins' rows from the Skills table, so `enabledPlugins`, the install commands, and the Skills table in `AGENTS.md` keep matching. When the user also works in Codex, which doesn't read Claude Code plugins, vendor the skills there with `bunx skills add josefaidt/skills`, as the skills repository's README describes.
+The skills install once for every project on the user's computer with the skills CLI, so the repository holds no copies of them. The `AGENTS.md` example gives the commands, and `.claude/settings.json` turns on only the `writing` plugin from the `josefaidt-skills` marketplace, for its output style. Ask before running the commands, since they change the user's global skills. Leave a skill out of the Skills table in `AGENTS.md` only with the user's say.
 
 ### 9. The first package
 

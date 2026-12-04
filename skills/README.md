@@ -1,6 +1,6 @@
 # Skills
 
-Reusable skill definitions for agents. Each skill lives in its own directory with a `SKILL.md` and any supporting reference files. The Group column names the Claude Code plugin each skill ships in, in lowercase, as the root README describes.
+Reusable skill definitions for agents. Each skill lives in its own directory with a `SKILL.md` and any supporting reference files. The Group column puts related skills together.
 
 | Skill | Group | Covers |
 | :-- | :-- | :-- |
@@ -30,9 +30,9 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 
 ## Setup skills
 
-Setup happens once per repository, so [`new-repo`](./new-repo/) is one skill whose long steps live in `references/`, where they cost nothing until one runs. It shows what a repository has and lacks, reads the reference for each missing piece, and never calls setup done while `main` has no required check. `/setup:new-repo check` does the same on an existing repository, and sorts each difference into what is broken, what is only out of date, and what the repository chose. `/setup:new-repo github` runs one step. There is no Rust tooling step yet.
+Setup happens once per repository, so [`new-repo`](./new-repo/) is one skill whose long steps live in `references/`, where they cost nothing until one runs. It shows what a repository has and lacks, reads the reference for each missing piece, and never calls setup done while `main` has no required check. `/new-repo check` does the same on an existing repository, and sorts each difference into what is broken, what is only out of date, and what the repository chose. `/new-repo github` runs one step. There is no Rust tooling step yet.
 
-`reflect`, in the `agents` plugin, also runs only by name.
+`reflect` also runs only by name.
 
 ## Writing skills
 
@@ -40,7 +40,7 @@ Three skills cover writing. [`writing-prose`](./writing-prose/) holds the rules 
 
 Document structure lives in reference files, so a task only pays for the shape it needs. Asking for a PRD loads the PRD structure, a pull request body loads the briefing structure, and a docs page loads the developer-docs structure, and none loads the others.
 
-A skill loads only when the agent decides that it fits, so it cannot shape every reply. The `writing` plugin's output style, [`skills/styles/simplified-english.md`](./styles/simplified-english.md), does that with a short version of the core and reply rules. After installing the plugin, set `"outputStyle": "writing:Simplified English"` in a Claude Code settings file. It does not reach most subagents, and the skills CLI does not install it.
+A skill loads only when the agent decides that it fits, so it cannot shape every reply. The `writing` plugin's output style, [`plugins/writing/styles/simplified-english.md`](../plugins/writing/styles/simplified-english.md), does that with a short version of the core and reply rules. After installing the plugin, set `"outputStyle": "writing:Simplified English"` in a Claude Code settings file. It does not reach most subagents, and the skills CLI does not install it.
 
 ### References
 

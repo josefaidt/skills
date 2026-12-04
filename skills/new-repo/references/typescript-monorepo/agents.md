@@ -21,50 +21,44 @@ This file holds what every session needs before it picks a skill, plus pointers.
 
 ## Skills
 
-The skills are Claude Code plugins from the `josefaidt-skills` marketplace in [josefaidt/skills](https://github.com/josefaidt/skills), which `.claude/settings.json` declares along with the plugins this repository uses. Settings don't install a plugin, so each person installs them once:
+The skills come from [josefaidt/skills](https://github.com/josefaidt/skills) and a few other repositories through the skills CLI. Each person installs them once for every project and every agent, such as Claude Code and Codex:
 
 ```sh
-claude plugin marketplace add josefaidt/skills
-claude plugin install all@josefaidt-skills --scope project
-```
-
-`all` installs every plugin in the marketplace. Skills from other repositories come from the skills CLI, installed once for every project:
-
-```sh
+npx skills add josefaidt/skills -g -s '*'
 npx skills add pbakaus/impeccable -g -s impeccable
 npx skills add emilkowalski/skills -g -s '*'
 npx skills add fabricioctelles/skills -g -s okf-open-knowledge-format
 ```
 
+`.claude/settings.json` turns on the `writing` plugin from the `josefaidt-skills` marketplace, which supplies only the Simplified English output style.
+
 Load the matching skill before starting the work it covers.
 
 | Skill | Load when |
 | :-- | :-- |
-| `typescript:writing-typescript` | Writing or reviewing any TypeScript |
-| `typescript:new-typescript-package` | Adding a workspace package or app |
-| `typescript:monorepo` | Deciding where code belongs, or adding or upgrading a dependency |
-| `typescript:styling-ui` | Styling any UI, or writing a test that finds an element |
-| `writing:writing-prose` | Writing any prose, such as a README, a skill, an issue, or a pull request body |
-| `writing:writing-tests` | Writing, fixing, or reviewing a test |
-| `design:domain-modeling` | Naming or renaming a domain concept, or editing `GLOSSARY.md` or an ADR |
-| `review:planning-features` | Planning a feature, from an idea through its RFC and design to its tasks |
-| `review:coding-standards` | Adding, changing, or retiring a rule in `CODING_STANDARDS.md` |
-| `review:reviewing-behavior` | Checking an RFC's behavior or a PRD before the maintainer reads it |
-| `review:reviewing-code` | Reviewing a diff or pull request |
-| `review:reviewing-design` | Reviewing a design document before cutting tasks from it |
-| `answering:answering-with-sources` | Answering a question whose answer depends on docs, specs, or code |
-| `issues:working-with-issues` | Addressing, filing, editing, closing, or auditing an issue |
-| `issues:opening-pull-requests` | Opening a pull request, pushing to one, fixing its CI, answering its review, or resolving conflicts |
-| `issues:coordinating-sessions` | Before starting or proposing a session, or when a request holds an issue, feature, or bug fix that ships alone, fits a short brief, and doesn't hold up the main thread |
-| `deploys:deploying-with-alchemy` | Changing how the repository deploys to Cloudflare with Alchemy |
-| `learn-mcp-apps:learn-mcp-apps` | Building or debugging an MCP App |
+| `writing-typescript` | Writing or reviewing any TypeScript |
+| `new-typescript-package` | Adding a workspace package or app |
+| `monorepo` | Deciding where code belongs, or adding or upgrading a dependency |
+| `styling-ui` | Styling any UI, or writing a test that finds an element |
+| `writing-prose` | Writing any prose, such as a README, a skill, an issue, or a pull request body |
+| `writing-tests` | Writing, fixing, or reviewing a test |
+| `domain-modeling` | Naming or renaming a domain concept, or editing `GLOSSARY.md` or an ADR |
+| `planning-features` | Planning a feature, from an idea through its RFC and design to its tasks |
+| `coding-standards` | Adding, changing, or retiring a rule in `CODING_STANDARDS.md` |
+| `reviewing-behavior` | Checking an RFC's behavior or a PRD before the maintainer reads it |
+| `reviewing-code` | Reviewing a diff or pull request |
+| `reviewing-design` | Reviewing a design document before cutting tasks from it |
+| `answering-with-sources` | Answering a question whose answer depends on docs, specs, or code |
+| `working-with-issues` | Addressing, filing, editing, closing, or auditing an issue |
+| `opening-pull-requests` | Opening a pull request, pushing to one, fixing its CI, answering its review, or resolving conflicts |
+| `coordinating-sessions` | Before starting or proposing a session, or when a request holds an issue, feature, or bug fix that ships alone, fits a short brief, and doesn't hold up the main thread |
+| `deploying-with-alchemy` | Changing how the repository deploys to Cloudflare with Alchemy |
+| `learn-mcp-apps` | Building or debugging an MCP App |
 | `okf-open-knowledge-format` | Validating the docs bundle, or converting existing docs to OKF |
 | `impeccable` | Designing, polishing, or critiquing UI |
 | Emil Kowalski's skills, such as `animate` and `emil-design-eng` | Adding or reviewing animation, gestures, or interface polish |
 
-`/agents:reflect` runs only when the user types its name, and routes what a session taught to the files and checks future agents read. `setup:new-repo` sets up or checks a repository.
-
-Codex and other agents don't read Claude Code plugins. To use the skills there, copy them in with `bunx skills add josefaidt/skills`, as the skills repository's README describes.
+`/reflect` runs only when the user types its name, and routes what a session taught to the files and checks future agents read. `new-repo` sets up or checks a repository.
 
 ## Local setup
 
@@ -103,7 +97,7 @@ Commit messages and pull request titles follow Conventional Commits, `type(scope
 
 ## `.claude/settings.json`
 
-The allow list covers the commands an agent runs on every task, and the deny list keeps dotenv files out of its context. The hooks wire in the four scripts below. The last two keys declare the `josefaidt-skills` marketplace and the plugins the repository uses, and they stay after `hooks`, where `claude plugin install` writes them, so an install leaves the file unchanged. `enabledPlugins` lists `all` and every plugin it depends on in the order the install writes them.
+The allow list covers the commands an agent runs on every task, and the deny list keeps dotenv files out of its context. The hooks wire in the four scripts below. The last two keys declare the `josefaidt-skills` marketplace and turn on its `writing` plugin, for the output style. They stay after `hooks`, where `claude plugin install` writes them, so an install leaves the file unchanged.
 
 ```json
 {
@@ -190,17 +184,7 @@ The allow list covers the commands an agent runs on every task, and the deny lis
     ]
   },
   "enabledPlugins": {
-    "all@josefaidt-skills": true,
-    "writing@josefaidt-skills": true,
-    "answering@josefaidt-skills": true,
-    "typescript@josefaidt-skills": true,
-    "design@josefaidt-skills": true,
-    "review@josefaidt-skills": true,
-    "agents@josefaidt-skills": true,
-    "learn-mcp-apps@josefaidt-skills": true,
-    "issues@josefaidt-skills": true,
-    "deploys@josefaidt-skills": true,
-    "setup@josefaidt-skills": true
+    "writing@josefaidt-skills": true
   },
   "extraKnownMarketplaces": {
     "josefaidt-skills": {
