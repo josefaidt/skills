@@ -3,10 +3,11 @@ on:
   pull_request:
   push:
     branches: [main]
-# A new push cancels the run for the commit it replaces
+# A new push to a pull request cancels the run it replaces. Runs on main wait their turn, so two
+# releases never plan at once.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
+  group: ${{ github.event_name == 'push' && 'release' || format('ci-{0}', github.event.pull_request.number) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
@@ -14,8 +15,6 @@ jobs:
     name: CI
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    outputs:
-      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -35,36 +34,92 @@ jobs:
       - name: Skills
         if: ${{ !cancelled() }}
         run: bun run check-skills
-      - name: Version
-        if: ${{ !cancelled() }}
+      - name: Versions unchanged
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         env:
-          BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || github.event.before }}
+          BASE: origin/${{ github.base_ref }}
         run: bun run check-version "$BASE"
-      - name: Print the version
-        id: version
-        run: echo "version=$(bun scripts/version.ts print)" >> "$GITHUB_OUTPUT"
-  # Tags each new version once CI passes on main, so a release can be read or installed later. This
-  # job can write to the repository, so it runs no action, package, or file from the checkout.
-  tag:
-    name: Tag
+  # Works out which plugins changed since their tags, and their next versions, from the commit
+  # titles. It runs packages from the registry, so it gets no write access.
+  plan:
+    name: Plan release
     if: github.event_name == 'push'
     needs: ci
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    permissions:
-      contents: write
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
     steps:
-      - name: Tag the version
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun ci
+      - name: Plan
+        id: plan
+        run: echo "plan=$(bun run --silent plan-release)" >> "$GITHUB_OUTPUT"
+  # Commits the planned versions to main and tags each plugin. RELEASE_TOKEN can push to main past
+  # its required check, so this job runs no action, package, or file from the checkout.
+  release:
+    name: Release
+    if: needs.plan.outputs.plan != '{}'
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Commit and tag the versions
         env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.ci.outputs.version }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          PLAN: ${{ needs.plan.outputs.plan }}
         run: |
-          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "not a version: $VERSION" >&2
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "Add a RELEASE_TOKEN secret that can push to main. The README says how." >&2
             exit 1
           fi
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" > /dev/null 2>&1; then
-            echo "v$VERSION exists"
-          else
-            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$GITHUB_SHA"
+          repo="repos/$GITHUB_REPOSITORY"
+          # A newer run plans from the newer commit and releases this one's changes with its own
+          head=$(gh api "$repo/git/ref/heads/main" --jq .object.sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "main is now at $head, and that commit's run releases this one too"
+            exit 0
           fi
+          marketplace=.claude-plugin/marketplace.json
+          bundle=plugins/all/.claude-plugin/plugin.json
+          for path in "$marketplace" "$bundle"; do
+            mkdir -p "$(dirname "$path")"
+            gh api -H "Accept: application/vnd.github.raw" "$repo/contents/$path?ref=$GITHUB_SHA" > "$path"
+          done
+          released=()
+          while read -r name version; do
+            if ! [[ "$name" =~ ^[a-z0-9-]+$ && "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "not a plugin and version: $name $version" >&2
+              exit 1
+            fi
+            if [ "$name" = all ]; then
+              VERSION=$version perl -0777 -pi -e 's/("version": ")[^"]*/$1$ENV{VERSION}/ or die "no version in $ARGV\n"' "$bundle"
+            else
+              NAME=$name VERSION=$version perl -0777 -pi -e 's/("name": "\Q$ENV{NAME}\E",\s*"version": ")[^"]*/$1$ENV{VERSION}/ or die "no version for $ENV{NAME} in $ARGV\n"' "$marketplace"
+            fi
+            released+=("$name $version")
+          done < <(jq -r 'to_entries[] | "\(.key) \(.value)"' <<< "$PLAN")
+          message="chore(release): $(IFS=,; echo "${released[*]}" | sed 's/,/, /g')"
+          base_tree=$(gh api "$repo/git/commits/$GITHUB_SHA" --jq .tree.sha)
+          tree=$(jq -n --arg base "$base_tree" --arg m "$marketplace" --arg b "$bundle" \
+            --rawfile mc "$marketplace" --rawfile bc "$bundle" \
+            '{base_tree: $base, tree: [
+              {path: $m, mode: "100644", type: "blob", content: $mc},
+              {path: $b, mode: "100644", type: "blob", content: $bc}]}' |
+            gh api "$repo/git/trees" --input - --jq .sha)
+          commit=$(jq -n --arg msg "$message" --arg tree "$tree" --arg parent "$GITHUB_SHA" \
+            '{message: $msg, tree: $tree, parents: [$parent]}' |
+            gh api "$repo/git/commits" --input - --jq .sha)
+          # Not forced, so this fails rather than drop a commit that landed since the check above
+          gh api -X PATCH "$repo/git/refs/heads/main" -f sha="$commit" -F force=false > /dev/null
+          for entry in "${released[@]}"; do
+            read -r name version <<< "$entry"
+            gh api "$repo/git/refs" -f ref="refs/tags/$name-v$version" -f sha="$commit" > /dev/null
+            echo "released $name $version"
+          done
