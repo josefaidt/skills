@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: "Mine a coding session for durable lessons and route each to the file or check that should hold it: a skill, a coding or writing standard, an automated check, the glossary, a requirements or design document, a steering file, or memory. Run at the end of a session, while its corrections are still in context, with optional focus topics to examine in depth."
+description: Find the lessons in a session that will still hold later, and route each to the file or check that should hold it. Run it at the end of a session, with optional focus topics.
 argument-hint: "[session] [focus topics to examine in depth]"
 disable-model-invocation: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Keep a repository's CODING_STANDARDS.md, the one table of rules a code reviewer enforces, each with a stable ID, a level, and a status. Covers what earns a rule, the table and detail-file format, adopting a rule from a shared skill, and moving a rule from advisory to blocking to retired. Use when creating CODING_STANDARDS.md, adding, changing, promoting, or retiring a rule, deciding whether a correction becomes a rule or a lint check, or auditing a repository's checks.
+description: Keep CODING_STANDARDS.md, the table of rules a code reviewer enforces. Use when creating it, when adding, promoting, or retiring a rule, or when deciding whether a correction becomes a rule or a lint check.
 ---
 
 # Coding standards

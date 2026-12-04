@@ -7,10 +7,12 @@ A brief is the prompt that starts a task session. The issue holds the outcome an
 Start each session with this prompt, then the brief's notes after it.
 
 ```text
-Address #<n>. Load the `addressing-issues` skill and follow it through the report, including the review in the same session. A coordinator session started this one under the coordinating-sessions skill. Do not merge and do not turn on auto-merge. Leave owner documents and shared docs to the coordinator, and list what they need under Docs to change. After you report, push nothing more: if an automated review flags something, report the finding and the fix you propose instead.
+Address #<n>. Load the `working-with-issues` skill and follow its addressing procedure through the report, including `opening-pull-requests` and its review in the same session. A coordinator session started this one under the coordinating-sessions skill. <Turn on auto-merge once the review is done. | Leave auto-merge to the coordinator.> Leave owner documents and shared docs to the coordinator, and list what they need under Docs to change. After you report, push nothing more: if an automated review flags something, report the finding and the fix you propose instead.
 ```
 
-When `addressing-issues` is not installed, write its steps into the brief: sync with `origin/main`, read the issue and the design it links, do the work with a test named by each behavior's ID, run the checks, open a draft pull request, review it, mark it ready, and report.
+Keep the auto-merge sentence that the "Merging" line in `AGENTS.md` calls for, and delete the other.
+
+When `working-with-issues` is not installed, write its steps into the brief: sync with `origin/main`, read the issue and the design it links, do the work with a test named by each behavior's ID, run the checks, open a draft pull request, review it, mark it ready, and report.
 
 ## What the notes hold
 

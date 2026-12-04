@@ -1,6 +1,6 @@
 ---
 name: answering-with-sources
-description: Answer substantive, factual, or research questions grounded in cited sources. Use when a question's answer depends on documents, specs, code, tickets, or other retrievable material rather than general knowledge, when accuracy and provenance matter, or when the user asks you to research, look up, or verify something. Prefixes the answer with a "Sources consulted" list (each source with its location and a High/Medium/Low confidence level), cites specific sources over synthesizing from memory, and says so when uncertain rather than guessing.
+description: Find, check, and cite the sources behind an answer, with a confidence level for each. Use when asked to research, look up, verify, or cite something, or when an answer rests on docs, specs, or tickets.
 ---
 
 # Answering with sources

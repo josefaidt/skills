@@ -1,6 +1,6 @@
 ---
 name: new-typescript-package
-description: Scaffold a new TypeScript package or app in a Bun workspace, creating package.json, tsconfig.json, and the entrypoint, or a bin/ executable and start script for an app that runs a server or CLI, plus an optional rolldown build and Tailwind CSS for a workspace that renders UI, with bun check for type checking and Vitest for tests. Use when asked to create a new package or app in a monorepo.
+description: "Create a package or app in a Bun workspace: package.json, tsconfig, entrypoint or executable, and the build or Tailwind setup it needs. Use when adding a new package or app to a monorepo."
 argument-hint: <name> [apps|packages]
 ---
 
@@ -14,9 +14,9 @@ The first argument is the package name, such as `utils`. The second optional arg
 
 1. Read the root `package.json` for the workspace scope (the `name` prefix the other packages share, such as `@workspace`) and the catalog entries, and `tsconfig.base.json` for a `customConditions` entry such as `@workspace/source`.
 2. Determine the destination: `packages/<name>` or `apps/<name>`.
-3. For an app, decide whether it starts something, such as a server or a CLI. An app that does takes the files in "A runnable app" below in place of `<name>.ts`. An app with nothing to start takes the package files below without the `exports` field, since nothing takes a dependency on an app. The one exception is an app that deploys with the root infrastructure-as-code stack, such as a root `alchemy.run.ts`: it exports exactly one thing, `"./alchemy.stack": "./alchemy.stack.ts"`, described in "An app deployed by the root stack" below.
+3. For an app, decide whether it starts something, such as a server or a CLI. An app that does takes the files under "A runnable app" in [references/apps.md](references/apps.md) in place of `<name>.ts`. An app with nothing to start takes the package files below without the `exports` field, since nothing takes a dependency on an app. The one exception is an app that deploys with the root infrastructure-as-code stack, such as a root `alchemy.run.ts`: it exports exactly one thing, `"./alchemy.stack": "./alchemy.stack.ts"`, described in the same file.
 4. Decide the runtime the code runs on, such as Bun, Node, a browser, or a worker. It sets the ambient types in `tsconfig.json`.
-5. Create the files below, and when the new workspace renders UI, the Tailwind setup in "A workspace that renders UI".
+5. Create the files below, and follow a reference when it applies: [references/build.md](references/build.md) for a package that ships a compiled artifact, and [references/ui.md](references/ui.md) for a workspace that renders UI.
 
 ### `package.json`
 
@@ -62,106 +62,7 @@ Match the `extends` depth to the actual location. Both `packages/<name>` and `ap
 
 ### `<name>.ts`
 
-The entrypoint, at the package root. Write the first export the package was created for, such as the function or schema the request named. When the request names nothing the package exports, ask the user what its first export is rather than writing a placeholder. The lint config that `new-monorepo` sets up rejects both placeholders: a file with no code fails `unicorn/no-empty-file`, and `export {}` fails `unicorn/require-module-specifiers`.
-
-## A package with a build step
-
-Only a package that ships a compiled artifact, such as one published to a registry or loaded from `dist/` by an app, gets a build. A package consumed only inside the workspace exports raw `.ts` and needs none.
-
-Add the build script and dependency to `package.json`, and point the export at the output behind the source condition that `tsconfig.base.json` names in `customConditions`. The type checker and the tests resolve the condition to the TypeScript entrypoint, so they never wait on a build, while an app that does not set the condition loads `dist/`:
-
-```json
-{
-  "exports": {
-    ".": {
-      "@<scope>/source": "./<name>.ts",
-      "default": "./dist/<name>.js"
-    }
-  },
-  "files": ["dist"],
-  "scripts": {
-    "build": "rolldown -c",
-    "typecheck": "bun check"
-  },
-  "devDependencies": {
-    "rolldown": "catalog:"
-  }
-}
-```
-
-When the base config has no `customConditions` entry, export `./dist/<name>.js` alone, and run `bun run build` before anything that imports the package.
-
-### `rolldown.config.ts`
-
-```typescript
-import { defineConfig } from "rolldown"
-
-export default defineConfig({
-  input: "<name>.ts",
-  output: {
-    dir: "dist",
-    format: "esm",
-  },
-})
-```
-
-## A runnable app
-
-An app that starts something, such as a server or a CLI, ships an executable at `bin/<name>.ts` where a package ships its root entrypoint. Its `package.json` declares the executable in `bin`, runs it from a `start` script, and has no `exports` field unless the root stack deploys it, as "An app deployed by the root stack" describes.
-
-### `package.json`
-
-```json
-{
-  "name": "@<scope>/<name>",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "bin": {
-    "<name>": "./bin/<name>.ts"
-  },
-  "scripts": {
-    "start": "bun run bin/<name>.ts",
-    "typecheck": "bun check"
-  },
-  "devDependencies": {
-    "@types/bun": "catalog:",
-    "typescript": "catalog:"
-  }
-}
-```
-
-`bun run --filter @<scope>/<name> start` then starts the app from the repo root. Add the `test` script and Vitest the same way as for a package.
-
-### `tsconfig.json`
-
-Use the package `tsconfig.json` above as is. Its `./**/*.ts` include covers `bin/`, while a root-only pattern such as `*.ts` would leave the executable unchecked.
-
-### `bin/<name>.ts`
-
-The executable. Open it with a shebang so the `bin` link runs it under Bun, and follow it with the program's first real code, such as the call that starts the server or parses the CLI's arguments:
-
-```typescript
-#!/usr/bin/env bun
-```
-
-A file with only the shebang fails `unicorn/no-empty-file`, so the executable never ships as a placeholder. When the request does not say what the app runs, ask the user before writing it.
-
-Mark it executable with `chmod +x bin/<name>.ts`, so the file runs directly and git records the mode.
-
-## An app deployed by the root stack
-
-An app that deploys to the cloud through the repository's root infrastructure-as-code stack, such as a root `alchemy.run.ts`, exports exactly one thing, its `alchemy.stack.ts`, which declares that app's cloud resources. The export is a subpath named `"./alchemy.stack"`, never `"."`, so the app still has no root entrypoint. Add it to the app's `package.json`:
-
-```json
-{
-  "exports": {
-    "./alchemy.stack": "./alchemy.stack.ts"
-  }
-}
-```
-
-`alchemy.stack.ts` exports functions that take bindings and return Worker or website props, with every path anchored to the file, so the stack resolves them wherever it runs: a folder, such as an Astro site's `rootDir`, as `import.meta.dirname`, and a file, such as a Worker's `main`, as `new URL("./lib/worker.ts", import.meta.url).href`. Never build a folder from `import.meta.url`, which `unicorn/prefer-import-meta-properties` rejects. The root `package.json` lists the app as a `workspace:*` dependency, the one place anything depends on an app, and the root stack imports `@<scope>/<name>/alchemy.stack` from each app and wires them together. Every other app still declares no `exports`.
+The entrypoint, at the package root. Write the first export the package was created for, such as the function or schema the request named. When the request names nothing the package exports, ask the user what its first export is rather than writing a placeholder. The lint config that `new-typescript-monorepo` sets up rejects both placeholders: a file with no code fails `unicorn/no-empty-file`, and `export {}` fails `unicorn/require-module-specifiers`.
 
 ## End-to-end tests
 
@@ -177,50 +78,6 @@ export default defineConfig({
   testMatch: "**/*.e2e.ts",
 })
 ```
-
-## A workspace that renders UI
-
-A package or app that renders UI, such as an MCP App View, an Astro site, or a web page, is styled with Tailwind CSS v4 utility classes in its markup, never with a hand-written stylesheet of selectors. Set Tailwind up while scaffolding, so the first component starts on utilities. `styling-ui` holds the rules for the markup and the entry file.
-
-1. Add `"tailwindcss": "catalog:"` and `"@tailwindcss/vite": "catalog:"` to `devDependencies`. When the root catalog lacks them, add both there first, at the latest release, `^4.3.5` or later.
-2. Write the CSS entry file, `lib/styles.css`, one for each build that renders UI. It imports Tailwind with automatic source detection off, names each folder that holds markup with `@source`, and starts the theme with only the project's own colors and radii:
-
-   ```css
-   @import "tailwindcss" source(none);
-   @source "./";
-
-   @theme {
-     --color-*: initial;
-     --radius-*: initial;
-   }
-   ```
-
-3. Add the plugin to the bundler's config. For Vite, in `vite.config.ts`:
-
-   ```typescript
-   import tailwindcss from "@tailwindcss/vite"
-   import { defineConfig } from "vite"
-
-   export default defineConfig({
-     plugins: [tailwindcss()],
-   })
-   ```
-
-   For Astro, put `tailwindcss()` in `vite.plugins` in `astro.config.ts`, and never add the `@astrojs/tailwind` integration, which is for Tailwind v3. Add no `tailwind.config.js` and no PostCSS config.
-
-4. Load `lib/styles.css` once, where the page loads, through a `<link rel="stylesheet">`. A View's HTML links it by its path. An Astro layout imports it as `../styles.css?url` and links that URL, since a bare `import "./styles.css"` trips oxlint's `import/no-unassigned-import`. Add `"vite/client"` to `types` in `tsconfig.json`, or `"astro/client"` for Astro, which declares the `?url` import.
-5. Add an `overrides` entry for the new workspace to the root `.oxfmtrc.jsonc`, so the formatter sorts its classes and knows its tokens:
-
-   ```jsonc
-   {
-     "files": ["<apps|packages>/<name>/**"],
-     "options": {
-       "sortTailwindcss": { "stylesheet": "./<apps|packages>/<name>/lib/styles.css" },
-     },
-   }
-   ```
-
-A package that only exports components for an app to render takes none of these steps. Each app that renders it styles it, and names the package's folder with `@source` in its own entry file.
 
 ## After scaffolding
 

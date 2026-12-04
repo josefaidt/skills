@@ -27,13 +27,13 @@ Exactly one on every issue.
 
 ## Size
 
-Exactly one on every task and decision that is not a parent. Size measures the reasoning an issue leaves its session, never the files it touches, and it picks the model a coordinator starts.
+Exactly one on every task and decision that is not a parent. Size measures the reasoning an issue leaves its session, never the files it touches. The sizing table in `working-with-issues` maps each size to a model.
 
 | Name | Color | Description |
 | :-- | :-- | :-- |
-| `size:sm` | `f5e2a8` | Small: the design settles every choice. Runs on Haiku |
-| `size:md` | `e5bd4f` | Medium, the default: the design bounds the approach, the session handles edge cases. Runs on Sonnet |
-| `size:lg` | `b9860b` | Large: crosses modules or its shape depends on what the session finds, still one PR. Runs on Opus |
+| `size:sm` | `f5e2a8` | Small: the design settles every choice |
+| `size:md` | `e5bd4f` | Medium, the default: the design bounds the approach, the session handles edge cases |
+| `size:lg` | `b9860b` | Large: crosses modules or its shape depends on what the session finds, still one PR |
 
 ## Status
 

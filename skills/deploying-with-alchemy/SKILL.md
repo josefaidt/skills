@@ -1,6 +1,6 @@
 ---
 name: deploying-with-alchemy
-description: Deploy a repository's Cloudflare resources with Alchemy from CI, keep its state in the account's shared state store, and recover when that state is lost. Covers the one alchemy-state-store every repository in an account shares, the repository tag on every Worker and on the store, the release workflow that refuses to deploy a stage with no state, why a resource another repository's tag names is never deleted, and rebuilding a stage's state from its live resources. Use when setting up or changing how a repository deploys to Cloudflare with Alchemy, running a release, cleaning up resources in a Cloudflare account, or when a deploy reports its state store missing or plans to create resources that already exist.
+description: Deploy Cloudflare resources with Alchemy and shared state. Use when changing how a repository deploys, running a release, cleaning up a Cloudflare account, or when a deploy finds no state or plans to create what already exists.
 ---
 
 # Deploying with Alchemy

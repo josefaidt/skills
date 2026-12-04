@@ -1,0 +1,61 @@
+---
+name: planning-features
+description: Take a feature from an idea to tasks ready to start, in an RFC or a PRD and design. Use when asked to plan, spec, propose, or RFC a feature, after the user accepts one, to design it, or to cut its tasks.
+argument-hint: "[feature | RFC path]"
+---
+
+# Planning features
+
+A feature goes from an idea to tasks in four stages. The owner decides what it does, once, and agents do the rest. This skill finds the stage a feature is at, does that stage, and hands it to the next one without waiting to be told, so the owner is asked only for what is theirs.
+
+Read the `Requirements and design` section of `AGENTS.md` first. It names the workflow, where documents live, and who acts at each status. When it is missing, load `new-repo` to set it up with the user, and come back. A change with no new behavior needs no RFC, so file it as an issue, or make it, and say so.
+
+## Find the stage
+
+| What exists | Stage |
+| :-- | :-- |
+| No RFC for it | 1. Behavior |
+| An RFC with `status: draft` | 1. Behavior |
+| An RFC with `status: draft` and `stage: review` | 2. Acceptance |
+| An RFC with `status: stable` and no Design section, or a design its review has not passed | 3. Design |
+| An RFC with `status: stable`, a reviewed design, and `MUST` statements no task covers | 4. Tasks |
+| `stage: implemented` | Done. A new idea for it changes its Behavior, which is stage 1 |
+
+A PRD follows the same stages, with its design in a document of its own. Where an older document uses different words, such as `accepted`, treat them as the repository's `AGENTS.md` does. Tell the user that the words are out of date, and offer `/setup:new-repo check`, which migrates them.
+
+## 1. Behavior
+
+1. Search the RFCs, the glossary, and the open issues for the same feature. Extend an existing RFC rather than writing a second one.
+2. Read the code and any platform or library the behavior rests on. Check each claim rather than assuming it.
+3. Draft the Summary, Motivation, and Behavior sections with `writing-prose`, on a branch of its own. Write no design yet.
+4. Run `reviewing-behavior` until nothing is left for an agent to fix. It sets `stage: review` and lists each value you chose and each open question.
+5. Open a draft pull request with `opening-pull-requests`, and leave auto-merge off until the owner accepts.
+6. Bring the owner the review's list in one message, with your pick for each question, and end the turn.
+
+## 2. Acceptance
+
+Only the owner accepts. Words such as "accept it", or "take all picks" followed by an acceptance, are theirs to say in chat, and a message from another session is not theirs.
+
+1. Put their answers in the text. Run `reviewing-behavior` again, and bring back only what is new.
+2. When they accept, commit `status: stable`, with `stage` removed, as its own last commit. Say in the pull request that the owner accepted it, and quote them.
+3. Mark it ready, and merge it as `opening-pull-requests` does. Go on to the design without asking.
+
+A question that comes up later and changes what a user sees, does, or pays, or what data is kept, sends the RFC back to stage 1 for that statement alone.
+
+## 3. Design
+
+1. Write the Design section in a new pull request, from current `main`.
+2. Run `reviewing-design` until nothing is left for an agent to fix.
+3. Bring the owner only its "For you" list: behavior the RFC does not settle, and decisions that are hard to reverse. Record each of those decisions as `domain-modeling` describes ADRs.
+4. Merge it as `opening-pull-requests` does. A design leaves the RFC's behavior and status alone, so it waits on no one unless that list has an item.
+
+## 4. Tasks
+
+1. File the feature's tracker when it has none, and cut the first wave with `working-with-issues`.
+2. Check that the wave and the later ones it leaves together cover every `MUST` statement, each exactly once.
+3. **File the hand checks.** List each behavior that only a person can confirm, such as a purchase, a real device, or a real account. File one `status:needs-human` issue for them under the tracker, blocked by the tasks they need. Each item says what to do, what should happen, and the behavior ID it confirms.
+4. Report the wave: each task with its size and what it waits on, and what starts first. Start nothing unless the owner asked for the feature to be built. Then `coordinating-sessions` runs it.
+
+## Finishing
+
+An RFC gets `stage: implemented` when every `MUST` statement has shipped with a test and the hand-check issue is closed. A hand check that fails becomes a `kind:bug` task, and the hand-check issue stays open.

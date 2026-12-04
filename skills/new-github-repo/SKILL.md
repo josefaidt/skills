@@ -1,7 +1,8 @@
 ---
 name: new-github-repo
-description: Set up a GitHub repository so agents can file, size, and merge work in it, or bring an existing repository's settings and labels into line. Covers pushing `main` and making it the default branch, squash-only merges with auto-merge and branch deletion, CI that runs every check with branch protection requiring it, the `kind:`, `priority:`, `size:`, and `status:` labels that route work to a model, `area:` labels for busy folders, a first milestone, and the `Issues and sessions` section of `AGENTS.md` that issue and coordination skills read. Use when creating a GitHub repository, when a repository has no labels or milestones yet, before the first issue or the first coordinated milestone, or when pull requests merge without closing their issues.
+description: "Set up or check a GitHub repository: the default branch, merge settings, required CI, labels, a milestone, and the AGENTS.md section the issue skills read. Runs only when the user types its name."
 argument-hint: "[owner/repo]"
+disable-model-invocation: true
 ---
 
 # New GitHub repository
@@ -34,20 +35,20 @@ gh api -X PATCH repos/<owner>/<repo> \
   -f squash_merge_commit_title=COMMIT_OR_PR_TITLE -f squash_merge_commit_message=COMMIT_MESSAGES
 ```
 
-A squash keeps one commit per pull request on `main`, which is what a reviewer and `git log` read. Auto-merge can then be turned on for a pull request, but GitHub only accepts it while something is pending, such as a required check or review. With the branch protection the next step sets, auto-merge waits for the required checks.
+A squash keeps one commit per pull request on `main`, which is what a reviewer and `git log` read. Every pull request then merges by auto-merge, which waits for the checks the next step requires. Without a required check there is nothing to wait for, and `gh pr merge --auto` merges at once, so leave auto-merge unused until the next step is done.
 
 ### 3. CI and branch protection
 
-Every check a pull request must pass runs in CI, and branch protection on `main` requires it, so no agent or person has to remember to run the checks before a merge. Write `.github/workflows/ci.yml` with one job that runs every check on each pull request and each push to `main`. Give each step after the first `if: ${{ !cancelled() }}`, so it runs even after an earlier one fails and one run reports every failure. A repository that already has CI keeps it, once it runs every check.
+Every check a pull request must pass runs in CI, and branch protection on `main` requires it, so no agent or person has to remember to run the checks before a merge. Write `.github/workflows/ci.yml` with one job that runs every check on each pull request and each push to `main`. Give each step after the first `if: ${{ !cancelled() }}`, so it runs even after an earlier one fails and one run reports every failure. A repository that already has CI, such as the one `new-typescript-monorepo` writes, keeps it, once it runs every check.
 
 Pick the runner for what the build needs. GitHub-hosted Linux suits most repositories. A build that needs macOS on a private repository costs ten times as many minutes on a GitHub-hosted runner, so offer the user a self-hosted runner on their own Mac, which also keeps the build warm between runs. A self-hosted runner runs every pull request's code on that machine, so use one only for a private repository that runs no workflows from forks.
 
-Once the job has run once, require it on `main`, on a branch that is up to date with `main`:
+GitHub can require a job only after it has run once. Open the pull request that adds CI, let it run, then require it on `main`. This is what makes auto-merge safe, so never skip it quietly. When it can't be done yet, say so first in the report.
 
 ```sh
 gh api -X PUT repos/<owner>/<repo>/branches/main/protection --input - <<'JSON'
 {
-  "required_status_checks": { "strict": true, "checks": [{ "context": "<job name>" }] },
+  "required_status_checks": { "strict": false, "checks": [{ "context": "<job name>" }] },
   "enforce_admins": false,
   "required_pull_request_reviews": null,
   "restrictions": null
@@ -55,7 +56,7 @@ gh api -X PUT repos/<owner>/<repo>/branches/main/protection --input - <<'JSON'
 JSON
 ```
 
-`strict` makes GitHub refuse a merge until the branch has passed CI with the latest `main` in it, which catches two pull requests that pass alone but break together. `enforce_admins: false` lets the owner push or merge past a failing check, so ask the user whether they want that bypass. Branch protection on a private repository needs a paid GitHub plan, and GitHub answers 403 without one.
+`strict: false` lets a branch merge when CI passed on it, even when `main` has moved since. With `true`, each merge leaves every other pull request out of date, and auto-merge stalls because it never updates a branch. The cost of `false` is that two pull requests that each pass alone can break `main` together, so CI also runs on each push to `main`, and a failure there is fixed before anything else merges. `enforce_admins: false` lets the owner push or merge past a failing check, so ask the user whether they want that bypass. Branch protection on a private repository needs a paid GitHub plan, and GitHub answers 403 without one.
 
 ### 4. Labels
 
@@ -76,11 +77,12 @@ Write this section into `AGENTS.md`, filling each value from the repository. Iss
 
 - Repository: `<owner>/<repo>`. Issues use the labels in `new-github-repo`: `kind:`, `priority:`, `size:`, `status:needs-human`, and `area:<folder>` for <folders>.
 - Checks, in order: `<name>`: `<command>`, one per check a pull request must pass, such as `fmt`: `cargo fmt --check`.
-- CI: the `<job name>` job in `.github/workflows/ci.yml` runs these checks on each pull request and push to `main`, and branch protection requires it on a branch that is up to date with `main`.
+- CI: the `<job name>` job in `.github/workflows/ci.yml` runs these checks on each pull request and push to `main`, and branch protection requires it. A failure on `main` is fixed before anything else merges.
+- Merging: every pull request merges by squash auto-merge, which its session turns on once the review is done and the pull request is ready. <Any exception, such as a breaking change that waits for the owner.>
 - Owner documents, which change only with the owner's word: <VISION.md, an RFC's Behavior and status, ADRs, GLOSSARY.md>.
 - Assignee for issues in flight: <a bot account, or none, in which case an open pull request alone marks an issue in flight>.
 ```
 
 ## Report
 
-End with what changed and what was already right, step by step, and any label the user should merge or delete. Leave nothing half set: when a step fails partway, say which commands ran.
+Start with whether `main` requires a check, since auto-merge waits for nothing without one. Then say what changed and what was already right, step by step, and any label the user should merge or delete. Leave nothing half set: when a step fails partway, say which commands ran.

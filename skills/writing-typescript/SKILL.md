@@ -1,6 +1,6 @@
 ---
 name: writing-typescript
-description: Rules for writing TypeScript and laying out a package's files, so the compiler rejects bad states and every package reads the same way. Use when writing or reviewing any .ts or .tsx file, parsing external data or reading env and config, editing a package.json or tsconfig, or adding a package, script, test suite, or generated file.
+description: Rules for TypeScript source and a package's file layout. Use when writing or reviewing a .ts or .tsx file, parsing external data, reading env or config, or editing a tsconfig or package.json script.
 user-invocable: false
 ---
 

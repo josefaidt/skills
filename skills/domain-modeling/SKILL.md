@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model, the vocabulary its code and docs share and the hard-to-reverse decisions that shape it. Covers challenging terms against the glossary, sharpening vague language, testing concepts with edge-case scenarios, checking claims against the code, keeping a GLOSSARY.md at the root of each area and ADRs in its docs/adr/ directory, and deciding when a decision earns an ADR. Use when discussing codebase terminology, naming or renaming a domain concept, writing or editing a GLOSSARY.md or GLOSSARY_MAP.md, or recording or editing an ADR.
+description: Keep the terms a project's code and docs share, and its hard-to-reverse decisions. Use when naming or renaming a domain concept, editing GLOSSARY.md or GLOSSARY_MAP.md, or recording an ADR.
 ---
 
 # Domain modeling

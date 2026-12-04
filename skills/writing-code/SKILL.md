@@ -1,6 +1,6 @@
 ---
 name: writing-code
-description: Language-agnostic guidance for writing code a reader understands from the code itself, starting with when a comment earns its place and how to clear out the ones that do not. Use when writing or reviewing code in any language, when a diff adds comments, lint or type-checker suppressions, or TODOs, or when asked to clean up or remove comments.
+description: Code a reader understands without help, starting with when a comment earns its place. Use when writing or reviewing code in any language, or when a diff adds comments, suppressions, or TODOs.
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: reviewing-code
-description: Review a diff or pull request against the repository's CODING_STANDARDS.md, its REVIEW.md, and the language skills' rules, citing a rule ID on every finding, and report defects, untested required behavior, and claimed exceptions in a fixed format. Use when asked to review code, a branch, a diff, or a pull request, or when acting as the reviewer in an implement-then-review loop.
+description: Review a diff against the repository's written rules (CODING_STANDARDS.md, REVIEW.md, and the language skills) and for untested required behavior, citing a rule ID on each finding. Use when asked to review code, a branch, or a pull request.
 ---
 
 # Reviewing code

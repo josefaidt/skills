@@ -13,6 +13,7 @@
   "type": "module",
   "scripts": {
     "prepare": "git config core.hooksPath .git-hooks",
+    "check-skills": "bun scripts/check-skills.ts",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "lint": "oxlint --no-error-on-unmatched-pattern",

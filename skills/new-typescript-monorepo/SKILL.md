@@ -1,14 +1,15 @@
 ---
-name: new-monorepo
-description: Walk through setting up a Bun and TypeScript monorepo with apps/ and packages/, or bringing an existing repository onto the same tooling, one piece at a time with a working example of each file. Covers Bun workspaces and a version catalog, a strict tsconfig, oxfmt, type-aware oxlint on its strict categories, Vitest, Tailwind CSS for each workspace that renders UI, commitlint and git hooks, a setup script, Claude Code hooks that format each edit and check each turn, GitHub Actions, AGENTS.md, and the agent skills the repo works with. Use when asked to create, scaffold, or bootstrap a monorepo, workspace, or TypeScript project, or to add this tooling to an existing one.
+name: new-typescript-monorepo
+description: Set up a Bun and TypeScript monorepo, or bring a repository onto the same tooling, one piece at a time with a working example of each file. Runs only when the user types its name.
 argument-hint: "[directory] [--scope <scope>]"
+disable-model-invocation: true
 ---
 
-# New monorepo
+# New TypeScript monorepo
 
 This skill walks through setting up a TypeScript monorepo on Bun workspaces: the tooling that keeps every package formatted, linted, type checked, and tested, and the agent configuration that runs those checks on each turn. Each step says what its files do and points at a working example in `references/`. Write each file from its example, adapted to the repository, rather than pasting it whole: use the repository's names, the current version of each tool, and only what the repository will use. A step the user does not want, such as the Claude Code hooks in a repository no agent works in, can be left out, and the steps after it still hold.
 
-Four skills cover the repo once it exists: `monorepo` decides where code goes and how dependencies resolve, `new-typescript-package` adds each package or app, `writing-typescript` governs each source file, and `styling-ui` governs how UI is styled. `setup-docs-workflow` sets up how the repository specifies features and gets them approved.
+Four skills cover the repo once it exists: `monorepo` decides where code goes and how dependencies resolve, `new-typescript-package` adds each package or app, `writing-typescript` governs each source file, and `styling-ui` governs how UI is styled. Two more setup skills run after this one: `new-github-repo` sets up GitHub's side, including the branch protection that requires the CI job this skill writes, and `setup-docs-workflow` sets up how the repository specifies features and gets them approved. `new-repo` runs all three in order.
 
 ## The stack
 
@@ -99,7 +100,7 @@ The hooks run the checks so an agent never spends a tool call on them:
 
 ### 7. CI
 
-Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from `references/ci.md`. One job runs every check, and each step runs even after an earlier one fails, so a push reports every failure at once.
+Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from `references/ci.md`. One job runs every check, and each step runs even after an earlier one fails, so a push reports every failure at once. Nothing requires the job until `new-github-repo` protects `main`, and until then auto-merge merges without it. Tell the user so when you report, and offer `new-github-repo` next.
 
 ### 8. Skills
 
