@@ -14,6 +14,8 @@ jobs:
     name: CI
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -38,7 +40,11 @@ jobs:
         env:
           BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || github.event.before }}
         run: bun run check-version "$BASE"
-  # Tags each new version once CI passes on main, so a release can be read or installed later
+      - name: Print the version
+        id: version
+        run: echo "version=$(bun scripts/version.ts print)" >> "$GITHUB_OUTPUT"
+  # Tags each new version once CI passes on main, so a release can be read or installed later. This
+  # job can write to the repository, so it runs no action, package, or file from the checkout.
   tag:
     name: Tag
     if: github.event_name == 'push'
@@ -48,18 +54,17 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: .bun-version
-      - run: bun ci
       - name: Tag the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.ci.outputs.version }}
         run: |
-          tag="v$(bun scripts/version.ts print)"
-          if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
-            echo "$tag exists"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "not a version: $VERSION" >&2
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" > /dev/null 2>&1; then
+            echo "v$VERSION exists"
           else
-            git tag "$tag" && git push origin "$tag"
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$GITHUB_SHA"
           fi
