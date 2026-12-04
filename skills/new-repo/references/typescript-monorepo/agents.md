@@ -49,7 +49,7 @@ Load the matching skill before starting the work it covers.
 | `answering:answering-with-sources` | Answering a question whose answer depends on docs, specs, or code |
 | `issues:working-with-issues` | Addressing, filing, editing, closing, or auditing an issue |
 | `issues:opening-pull-requests` | Opening a pull request, pushing to one, fixing its CI, answering its review, or resolving conflicts |
-| `issues:coordinating-sessions` | Running a milestone's issues across several sessions |
+| `issues:coordinating-sessions` | Before starting or proposing a session, or when a request holds an issue, feature, or bug fix that ships alone, fits a short brief, and doesn't hold up the main thread |
 | `deploys:deploying-with-alchemy` | Changing how the repository deploys to Cloudflare with Alchemy |
 | `learn-mcp-apps:learn-mcp-apps` | Building or debugging an MCP App |
 | `okf:okf-open-knowledge-format` | Validating the docs bundle, or converting existing docs to OKF |
