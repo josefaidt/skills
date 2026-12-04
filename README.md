@@ -8,12 +8,12 @@ Skills follow the [Agent Skills](https://code.claude.com/docs/en/skills) format:
 
 ```
 .claude-plugin/
-  marketplace.json          the plugins: each group of skills, and all
+  marketplace.json          the writing plugin, which ships only the output style
 plugins/
-  all/                      the plugin that installs every other plugin as a dependency
-skills/                     the folder every plugin of this repository is read from
-  styles/
-    simplified-english.md   the output style the writing plugin ships
+  writing/
+    styles/
+      simplified-english.md the output style
+skills/                     every skill, which the skills CLI installs
   writing-prose/            layered prose rules, plus structure for each kind of writing
     SKILL.md
     references/
@@ -79,25 +79,19 @@ Each skill directory stands alone. A skill never requires another, so any one of
 
 ## Installing
 
-### Claude Code plugins
+### Skills
 
-The repo is a Claude Code plugin marketplace, `josefaidt-skills`, defined in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json). Each plugin bundles the skills of one group:
+Install every skill for every agent on your computer, such as Claude Code and Codex, with the [skills CLI](https://github.com/vercel-labs/skills):
 
-| Plugin | Skills |
-| :-- | :-- |
-| `writing` | `writing-prose`, `writing-code`, `writing-tests`, and the `Simplified English` output style for every reply |
-| `answering` | `answering-with-sources` |
-| `typescript` | `writing-typescript`, `styling-ui`, `new-typescript-package`, `monorepo` |
-| `design` | `domain-modeling` |
-| `review` | `planning-features`, `coding-standards`, `reviewing-behavior`, `reviewing-design`, `reviewing-code` |
-| `agents` | `reflect`, `where-we-at`, `milestone-report` |
-| `learn-mcp-apps` | `learn-mcp-apps` |
-| `issues` | `working-with-issues`, `opening-pull-requests`, `coordinating-sessions` |
-| `setup` | `new-repo` |
-| `deploys` | `deploying-with-alchemy` |
-| `all` | None of its own. It depends on every plugin above, so one install brings them all |
+```sh
+npx skills add josefaidt/skills -g -s '*'
+```
 
-Skills from other repositories aren't plugins here. Install them for every agent on your computer with the [skills CLI](https://github.com/vercel-labs/skills):
+`npx skills update -g` takes later changes. To install only some skills, name each one with `-s`, such as `-s writing-prose -s writing-typescript`. To pin skills inside one repository instead, leave out `-g`: the CLI copies each skill into `.agents/skills/`, links it into `.claude/skills/`, and pins its source in `skills-lock.json`.
+
+Claude Code loads a skill in `~/.claude/skills/` over a project skill with the same name. A repository that keeps its own version of one of these skills gives it another name, such as `keyhaw-opening-pull-requests`.
+
+Skills from other repositories install the same way:
 
 ```sh
 npx skills add pbakaus/impeccable -g -s impeccable
@@ -105,56 +99,18 @@ npx skills add emilkowalski/skills -g -s '*'
 npx skills add fabricioctelles/skills -g -s okf-open-knowledge-format
 ```
 
-`npx skills update -g` takes their upstream changes. Impeccable installed this way registers none of the hooks its own plugin adds, which run its design checker after every edit. For the hooks, install Impeccable's own plugin with `claude plugin marketplace add pbakaus/impeccable` and `claude plugin install impeccable@impeccable`.
+Impeccable installed this way registers none of the hooks its own plugin adds, which run its design checker after every edit. For the hooks, install Impeccable's own plugin with `claude plugin marketplace add pbakaus/impeccable` and `claude plugin install impeccable@impeccable`.
 
-Install everything with one command:
+### Output style
 
-```sh
-claude plugin install all@josefaidt-skills --marketplace josefaidt/skills
-```
-
-Or install one plugin at a time from inside Claude Code:
-
-```
-/plugin install writing --marketplace josefaidt/skills
-/plugin install answering --marketplace josefaidt/skills
-/plugin install typescript --marketplace josefaidt/skills
-/plugin install design --marketplace josefaidt/skills
-/plugin install review --marketplace josefaidt/skills
-/plugin install agents --marketplace josefaidt/skills
-/plugin install learn-mcp-apps --marketplace josefaidt/skills
-/plugin install issues --marketplace josefaidt/skills
-/plugin install setup --marketplace josefaidt/skills
-/plugin install deploys --marketplace josefaidt/skills
-```
-
-A plugin's skills take its name as a prefix, so `new-repo` runs as `/setup:new-repo`. Each plugin in this repository has its own version. Claude Code updates an installed plugin only when its version goes up.
-
-To name the skills a project uses, declare the marketplace and its plugins in the project's `.claude/settings.json`:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "josefaidt-skills": {
-      "source": { "source": "github", "repo": "josefaidt/skills" }
-    }
-  },
-  "enabledPlugins": {
-    "writing@josefaidt-skills": true,
-    "typescript@josefaidt-skills": true
-  }
-}
-```
-
-Once someone trusts the folder, Claude Code adds the marketplace, but each person still installs the plugins, such as with `claude plugin install typescript@josefaidt-skills --scope project`. Until they do, `/plugin` reports each one as enabled in project settings but not installed.
-
-### Copies in a repository
-
-For an agent other than Claude Code, such as Codex, or to pin a skill's text inside a repository, vendor the skills with the [skills CLI](https://github.com/vercel-labs/skills). It copies each one into `.agents/skills/`, links it into `.claude/skills/`, and pins its source in `skills-lock.json`:
+The repo is also a Claude Code plugin marketplace, `josefaidt-skills`, defined in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json). Its one plugin, `writing`, ships the `Simplified English` output style and no skills:
 
 ```sh
-bunx skills add josefaidt/skills --skill writing-prose --skill writing-typescript -a claude-code -a codex -y
+claude plugin marketplace add josefaidt/skills
+claude plugin install writing@josefaidt-skills
 ```
+
+Then set `"outputStyle": "writing:Simplified English"` in a Claude Code settings file. The plugin has no version, so Claude Code takes each new commit on `main` as an update.
 
 Skills with a `name` and `description` in frontmatter are discovered automatically either way. The agent reads the description to decide when a skill is relevant, so the description carries the trigger conditions.
 
@@ -168,7 +124,7 @@ bun run fmt       # format with oxfmt
 bun run fmt:check # verify formatting without writing
 bun run lint      # lint with oxlint
 bun run lint:fix  # lint and apply fixes
-bun run check-skills # check each skill's limits, manifest entries, and links
+bun run check-skills # check each skill's limits, the marketplace, and links
 ```
 
 CI runs the format check, the linter, and `check-skills` on each pull request and each push to `main`.
@@ -176,19 +132,6 @@ CI runs the format check, the linter, and `check-skills` on each pull request an
 `bun install` runs the `prepare` script, which points `core.hooksPath` at `.git-hooks`. The pre-commit hook formats staged files with the repository's own oxfmt, runs its `oxlint --fix` over staged JavaScript and TypeScript, and re-stages the results. It stops with a message when `bun install` has not run, and exits early when `CI` is set. Formatting follows `.oxfmtrc.jsonc`, the same rules as Keyhaw.
 
 Tool versions are pinned in the root `package.json` catalog. Reference them from a workspace package with `"oxlint": "catalog:"` rather than a literal version.
-
-## Versions
-
-Each plugin here has its own version. A pull request never changes one, and `bun run check-version origin/main` fails in CI when it does. After CI passes on `main`, two jobs release what changed:
-
-1. `Plan release` finds each plugin whose skills, output style, or marketplace entry changed since its last tag, such as `writing-v2.0.3`. It reads the next version from the titles of the commits that changed it. A title with `!`, or a `BREAKING CHANGE:` footer, raises the major version. A `feat` title raises the minor version. Any other title raises the patch version.
-2. `Release` commits those versions to `main` and tags each plugin. It skips the release when `main` has moved on, because the newer commit's run releases both.
-
-So the pull request title decides the version, since a squash merge uses it as the commit title. To see what the next release would be, run `bun run plan-release`.
-
-`v1.0.0` marks the last commit before versions were recorded. `v2.0.0` to `v2.0.2` are the versions every plugin shared before each had its own.
-
-The `Release` job pushes to `main` past its required check, which the built-in `GITHUB_TOKEN` cannot do. It pushes over SSH with a deploy key that has write access. The private key is the secret `RELEASE_DEPLOY_KEY` in the `release` environment, which only `main` can use, so a workflow changed on another branch cannot read it. The `main` ruleset lists deploy keys as able to bypass it. Without the secret, the job fails and says so. Nothing is lost: once the secret is added, the next run releases every change since each plugin's tag.
 
 ## Adding a skill
 
@@ -198,4 +141,4 @@ The `Release` job pushes to `main` past its required check, which the built-in `
 4. Add `user-invocable: false` for skills an agent should load on its own, `disable-model-invocation: true` for skills used once per repository, which then run only when the user types their name, and `argument-hint` for skills a user invokes with arguments.
 5. Keep the skill atomic: it works with no other skill installed, and names none. Say what to do, such as "review the design", and let that skill's description load it. A rule two skills share belongs in one of them, or the two skills belong together as one. A repository's `AGENTS.md` is where skills are named together, so a template for that file may name them. `check-skills` enforces this, and lists the few exceptions at the top of `scripts/check-skills.ts`.
 6. Add a row to [`skills/README.md`](./skills/README.md).
-7. Add the skill's path, `./<name>`, to one plugin's `skills` list in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), or add a plugin for a new group, and the row to the plugin table above. A new plugin has `"source": "./skills"`, since Claude Code runs a package install in a plugin's folder that holds a `package.json` and a lockfile, and the repository root holds both. It also goes in the `dependencies` of [`plugins/all/.claude-plugin/plugin.json`](./plugins/all/.claude-plugin/plugin.json). Then run `claude plugin validate .`, which checks the manifest's shape, and `bun run check-skills`, which checks that each skill path exists.
+7. Run `bun run check-skills`. No manifest lists the skills, since the skills CLI finds each `SKILL.md` on its own.

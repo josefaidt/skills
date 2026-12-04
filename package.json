@@ -14,8 +14,6 @@
   "scripts": {
     "prepare": "git config core.hooksPath .git-hooks",
     "check-skills": "bun scripts/check-skills.ts",
-    "check-version": "bun scripts/version.ts check",
-    "plan-release": "bun scripts/version.ts plan",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "lint": "oxlint --no-error-on-unmatched-pattern",

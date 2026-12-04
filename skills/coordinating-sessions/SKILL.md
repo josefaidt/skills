@@ -34,7 +34,7 @@ Give each independent task its own session, and each file one session at a time.
 
 An effort of several issues, such as a milestone, takes the whole of this skill. Read the `Issues and sessions` section of `AGENTS.md` first. It names the repository, the checks, and the owner documents. When it is missing, offer to set the repository up, and wait for the owner's word, since every step below relies on it.
 
-Load this skill again after a compaction, and when the harness says its plugin was updated. A coordinator session outlives both, and goes on working from the version it first read.
+Load this skill again after a compaction, and after its files change. A coordinator session outlives both, and goes on working from the version it first read.
 
 ## Before the first wave
 

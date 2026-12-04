@@ -12,15 +12,8 @@ import { dirname, join } from "node:path"
 import { YAML } from "bun"
 import { z } from "zod"
 
-/*
-  The folder every own plugin is read from, and the paths in the marketplace are relative to it. It is
-  not the repository root because Claude Code runs a package install in a plugin's folder when it
-  finds a package.json and a lockfile there, and this repository's lockfile has entries it cannot
-  read.
-*/
+/* The folder every skill lives in, where the skills CLI finds them. */
 const SOURCE = "skills"
-/* Folders in skills/ that are not skills: the writing plugin's output style. */
-const NOT_SKILLS = ["styles"] as const
 
 const MAX_DESCRIPTION = 250
 const MAX_LINES = 200
@@ -41,13 +34,11 @@ const Marketplace = z.object({
   plugins: z.array(
     z.object({
       name: z.string(),
-      source: z.unknown(),
-      skills: z.array(z.string()).default([]),
+      source: z.string(),
       outputStyles: z.array(z.string()).default([]),
     }),
   ),
 })
-const Bundle = z.object({ dependencies: z.array(z.string()) })
 const Frontmatter = z.object({ name: z.string(), description: z.string().min(1) })
 
 const root = join(import.meta.dirname, "..")
@@ -85,14 +76,10 @@ function checkLinks(path: string): void {
 }
 
 const { plugins } = Marketplace.parse(JSON.parse(read(".claude-plugin/marketplace.json")))
-const { dependencies } = Bundle.parse(JSON.parse(read("plugins/all/.claude-plugin/plugin.json")))
-const listed = plugins.flatMap((plugin) => plugin.skills)
-const rootReadme = read("README.md")
 const skillsReadme = read("skills/README.md")
 const names = readdirSync(join(root, SOURCE), { withFileTypes: true })
   .filter(isFolder)
   .map((entry) => entry.name)
-  .filter((name) => !NOT_SKILLS.some((folder) => folder === name))
 const documents = readdirSync(join(root, SOURCE), { recursive: true, encoding: "utf8" })
   .filter((file) => file.endsWith(".md") && names.some((name) => file.startsWith(`${name}/`)))
   .map((file) => `${SOURCE}/${file}`)
@@ -131,15 +118,8 @@ function checkSkill(name: string): void {
   if (lines > MAX_LINES) {
     problems.push(`${path}: ${lines} lines, over ${MAX_LINES}`)
   }
-  const uses = listed.filter((skill) => skill === `./${name}`).length
-  if (uses !== 1) {
-    problems.push(`${path}: in ${uses} plugins in marketplace.json, and it must be in one`)
-  }
   if (!skillsReadme.includes(`](./${name}/)`)) {
     problems.push(`${path}: no row in skills/README.md`)
-  }
-  if (!rootReadme.includes(`\`${name}\``)) {
-    problems.push(`${path}: not in the plugin table in README.md`)
   }
 }
 
@@ -161,23 +141,11 @@ for (const name of names) {
   checkSkill(name)
 }
 
-for (const skill of listed) {
-  if (!existsSync(join(root, SOURCE, skill, "SKILL.md"))) {
-    problems.push(`.claude-plugin/marketplace.json: lists ${skill}, which does not exist`)
-  }
-}
-
-for (const { name, source, skills, outputStyles } of plugins) {
-  if (skills.length > 0 && source !== `./${SOURCE}`) {
-    problems.push(`.claude-plugin/marketplace.json: ${name} must have "source": "./${SOURCE}"`)
-  }
+for (const { name, source, outputStyles } of plugins) {
   for (const style of outputStyles) {
-    if (!existsSync(join(root, SOURCE, style))) {
+    if (!existsSync(join(root, source, style))) {
       problems.push(`.claude-plugin/marketplace.json: ${name} lists ${style}, which does not exist`)
     }
-  }
-  if (name !== "all" && !dependencies.includes(name)) {
-    problems.push(`plugins/all/.claude-plugin/plugin.json: does not depend on ${name}`)
   }
 }
 

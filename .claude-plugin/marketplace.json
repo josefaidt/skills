@@ -1,102 +1,17 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "josefaidt-skills",
-  "description": "Agent skills for writing, sourced answers, TypeScript monorepos, domain modeling, code and design review, session retrospectives, issue-driven coordination of agent sessions, and MCP Apps, plus one plugin that installs them all",
+  "description": "The Simplified English output style. The skills themselves install with the skills CLI",
   "owner": {
     "name": "josefaidt"
   },
   "plugins": [
     {
       "name": "writing",
-      "version": "2.0.2",
-      "description": "Writing standards for replies, agent instructions, procedures, and documents such as RFCs, PRDs, and business docs, an output style that applies them to every reply, and language-agnostic guidance for code, such as when a comment earns its place, and for tests that fail when their behavior breaks",
-      "source": "./skills",
+      "description": "The Simplified English output style: plain replies in short sentences that keep every fact",
+      "source": "./plugins/writing",
       "strict": false,
-      "skills": ["./writing-prose", "./writing-code", "./writing-tests"],
       "outputStyles": ["./styles/simplified-english.md"]
-    },
-    {
-      "name": "answering",
-      "version": "2.0.2",
-      "description": "Answers to factual and research questions grounded in cited sources, with a confidence level on each claim",
-      "source": "./skills",
-      "strict": false,
-      "skills": ["./answering-with-sources"]
-    },
-    {
-      "name": "typescript",
-      "version": "2.0.2",
-      "description": "TypeScript conventions, styling UI with Tailwind CSS, monorepo structure, and scaffolding for new workspace packages",
-      "source": "./skills",
-      "strict": false,
-      "skills": ["./writing-typescript", "./styling-ui", "./new-typescript-package", "./monorepo"]
-    },
-    {
-      "name": "design",
-      "version": "2.0.2",
-      "description": "A project's domain model: the glossary its code and docs share, and ADRs for hard-to-reverse decisions",
-      "source": "./skills",
-      "strict": false,
-      "skills": ["./domain-modeling"]
-    },
-    {
-      "name": "review",
-      "version": "2.0.2",
-      "description": "How a repository specifies features and gets them approved, the path a feature takes from an idea to tasks, the coding standards a reviewer enforces with stable rule IDs, and reviews of behavior, designs, and diffs that cite them",
-      "source": "./skills",
-      "strict": false,
-      "skills": [
-        "./planning-features",
-        "./coding-standards",
-        "./reviewing-behavior",
-        "./reviewing-design",
-        "./reviewing-code"
-      ]
-    },
-    {
-      "name": "agents",
-      "version": "2.0.2",
-      "description": "Reflection that routes what a session taught to the file or check that should hold it, a plain-language recap of where the work is and what waits on you, and the report that closes a milestone",
-      "source": "./skills",
-      "strict": false,
-      "skills": ["./reflect", "./where-we-at", "./milestone-report"]
-    },
-    {
-      "name": "learn-mcp-apps",
-      "version": "2.0.2",
-      "description": "MCP Apps in practice: the protocol and SDK, design patterns for Views, observed host behavior, and canonical references",
-      "source": "./skills",
-      "strict": false,
-      "skills": ["./learn-mcp-apps"]
-    },
-    {
-      "name": "issues",
-      "version": "2.0.2",
-      "description": "GitHub issues sized for one session each, the procedures a session follows to do the work and open a pull request that merges itself, and a coordinator that runs a milestone's sessions",
-      "source": "./skills",
-      "strict": false,
-      "skills": ["./working-with-issues", "./opening-pull-requests", "./coordinating-sessions"]
-    },
-    {
-      "name": "setup",
-      "version": "2.1.0",
-      "description": "Setting up a repository, or checking one: TypeScript monorepo tooling, GitHub settings with required CI and labels, and how features are specified",
-      "source": "./skills",
-      "strict": false,
-      "skills": ["./new-repo"]
-    },
-    {
-      "name": "deploys",
-      "version": "2.0.2",
-      "description": "Deploying a repository's Cloudflare resources with Alchemy from CI, with one shared state store per account, a repository tag on everything each repository owns, a release workflow that refuses to deploy a stage with no state, and rebuilding lost state",
-      "source": "./skills",
-      "strict": false,
-      "skills": ["./deploying-with-alchemy"]
-    },
-    {
-      "name": "all",
-      "description": "Every plugin in this marketplace in one install",
-      "source": "./plugins/all"
     }
   ]
 }
