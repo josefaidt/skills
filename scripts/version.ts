@@ -22,7 +22,9 @@ type Manifests = { marketplace: string; bundle: string }
 
 const MARKETPLACE = ".claude-plugin/marketplace.json"
 const BUNDLE = "plugins/all/.claude-plugin/plugin.json"
-const SHIPPED = ["skills", "styles", "plugins", ".claude-plugin", ":!skills/README.md"] as const
+const SHIPPED = ["skills", "plugins", ".claude-plugin", ":!skills/README.md"] as const
+/* The folder this repository's own plugins are read from. */
+const SOURCE = "./skills"
 
 const Version = z.string().regex(/^\d+\.\d+\.\d+$/, "must be three numbers, such as 2.0.0")
 const Marketplace = z.object({
@@ -42,7 +44,7 @@ function fail(message: string): never {
 
 function readVersions(manifests: Manifests): { name: string; version: string | undefined }[] {
   const { plugins } = Marketplace.parse(JSON.parse(manifests.marketplace))
-  const own = plugins.filter((plugin) => plugin.source === "./")
+  const own = plugins.filter((plugin) => plugin.source === SOURCE)
   return [...own, { name: "all", ...Bundle.parse(JSON.parse(manifests.bundle)) }].map(
     ({ name, version }) => ({ name, version }),
   )
