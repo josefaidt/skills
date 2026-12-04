@@ -1,0 +1,3 @@
+# A change here can change what CI runs, including the job that holds the release key, so it waits
+# for the owner's review instead of merging itself.
+/.github/ @josefaidt
