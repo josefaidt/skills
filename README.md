@@ -187,7 +187,12 @@ So the pull request title decides the version, since a squash merge uses it as t
 
 The `Release` job pushes to `main` past its required check, which the built-in `GITHUB_TOKEN` cannot do. It pushes over SSH with a deploy key that has write access. The private key is the secret `RELEASE_DEPLOY_KEY` in the `release` environment, which only `main` can use, so a workflow changed on another branch cannot read it. The `main` ruleset lists deploy keys as able to bypass it. Without the secret, the job fails and says so. Nothing is lost: once the secret is added, the next run releases every change since each plugin's tag.
 
-A pull request that changes `.github/` waits for the owner's review instead of merging itself, because a changed workflow could read the release key. [`.github/CODEOWNERS`](./.github/CODEOWNERS) names the owner, and the `main` ruleset requires a code owner's review. GitHub does not let anyone approve their own pull request, so the owner merges one of these as an admin after reading it: `gh pr merge <number> --squash --admin`.
+A pull request that changes `.github/` waits for the owner instead of merging itself, because a changed workflow could read the release key. Two things hold it back:
+
+- The `Workflow guard` check fails on any pull request that changes `.github/`, or whose changed files it cannot list in full, and the `main` ruleset requires it. It runs from [`.github/workflows/guard.yml`](./.github/workflows/guard.yml) as that file is on `main`, so a pull request cannot change the guard to let itself through.
+- [`.github/CODEOWNERS`](./.github/CODEOWNERS) makes the owner the code owner of `.github/`, and the `main` ruleset requires a code owner's review. This holds pull requests from anyone else. It does not hold the owner's own, since GitHub never asks an author to review their own pull request.
+
+To merge one, the owner reads the change, then merges it as an admin: `gh pr merge <number> --squash --admin`.
 
 ## Adding a skill
 

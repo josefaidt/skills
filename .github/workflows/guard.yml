@@ -1,0 +1,48 @@
+name: Guard
+# pull_request_target runs this file as it is on main, so a pull request cannot edit the guard away.
+# It checks out no code and reads only the list of changed files.
+on:
+  pull_request_target:
+    # edited covers a change of base branch, which changes what the pull request would merge
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  guard:
+    name: Workflow guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Hold changes to .github/ for the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED: ${{ github.event.pull_request.changed_files }}
+        run: |
+          set -euo pipefail
+          # One line per file, with the old name of a renamed file after a tab. A failed call stops
+          # the guard here rather than letting the pull request through.
+          rows=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" \
+            --jq '.[] | "\(.filename)\t\(.previous_filename // "")"')
+          listed=0
+          if [ -n "$rows" ]; then
+            listed=$(wc -l <<< "$rows")
+          fi
+          # The API lists at most 3000 files, so a longer or incomplete list cannot be checked
+          if [ "$EXPECTED" -ge 3000 ] || [ "$listed" -ne "$EXPECTED" ]; then
+            echo "Listed $listed of $EXPECTED changed files, so this pull request cannot be checked." >&2
+            echo "The owner reviews it, then merges with: gh pr merge $NUMBER --squash --admin" >&2
+            exit 1
+          fi
+          changed=$(tr '\t' '\n' <<< "$rows" | grep '^\.github/' || true)
+          if [ -n "$changed" ]; then
+            echo "This pull request changes files in .github/:"
+            echo "$changed"
+            echo
+            echo "A change here could change what CI runs, including the job that holds the release key,"
+            echo "so it does not merge itself. This failure is expected. Do not try to fix it. The owner"
+            echo "reads the change, then merges it with: gh pr merge $NUMBER --squash --admin"
+            exit 1
+          fi
+          echo "No changes to .github/"
