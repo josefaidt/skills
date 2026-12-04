@@ -194,6 +194,7 @@ The allow list covers the commands an agent runs on every task, and the deny lis
     "learn-mcp-apps@josefaidt-skills": true,
     "issues@josefaidt-skills": true,
     "deploys@josefaidt-skills": true,
+    "setup@josefaidt-skills": true,
     "impeccable@josefaidt-skills": true,
     "emil-kowalski@josefaidt-skills": true,
     "okf@josefaidt-skills": true
