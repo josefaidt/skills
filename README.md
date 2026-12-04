@@ -185,7 +185,7 @@ So the pull request title decides the version, since a squash merge uses it as t
 
 `v1.0.0` marks the last commit before versions were recorded. `v2.0.0` to `v2.0.2` are the versions every plugin shared before each had its own.
 
-The `Release` job pushes to `main` past its required check, which the built-in `GITHUB_TOKEN` cannot do. It pushes over SSH with a deploy key that has write access. The private key is the repository secret `RELEASE_DEPLOY_KEY`. The `main` ruleset lists deploy keys as able to bypass it. Without the secret, the job fails and says so. Nothing is lost: once the secret is added, the next run releases every change since each plugin's tag.
+The `Release` job pushes to `main` past its required check, which the built-in `GITHUB_TOKEN` cannot do. It pushes over SSH with a deploy key that has write access. The private key is the secret `RELEASE_DEPLOY_KEY` in the `release` environment, which only `main` can use, so a workflow changed on another branch cannot read it. The `main` ruleset lists deploy keys as able to bypass it. Without the secret, the job fails and says so. Nothing is lost: once the secret is added, the next run releases every change since each plugin's tag.
 
 ## Adding a skill
 

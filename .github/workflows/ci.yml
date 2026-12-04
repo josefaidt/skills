@@ -16,11 +16,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           # The version check reads the branch's history
           fetch-depth: 0
-      - uses: oven-sh/setup-bun@v2
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: .bun-version
       - run: bun ci
@@ -50,10 +51,11 @@ jobs:
     outputs:
       plan: ${{ steps.plan.outputs.plan }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
-      - uses: oven-sh/setup-bun@v2
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: .bun-version
       - run: bun ci
@@ -61,11 +63,14 @@ jobs:
         id: plan
         run: echo "plan=$(bun run --silent plan-release)" >> "$GITHUB_OUTPUT"
   # Commits the planned versions to main and tags each plugin. RELEASE_DEPLOY_KEY can push to main
-  # past its required check, so this job runs no action, package, or file from the repository.
+  # past its required check, so this job runs no action, package, or file from the repository. The
+  # key lives in the release environment, which only main can use, so a workflow edited on another
+  # branch cannot read it.
   release:
     name: Release
     if: needs.plan.outputs.plan != '{}'
     needs: plan
+    environment: release
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
