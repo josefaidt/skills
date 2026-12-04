@@ -13,6 +13,9 @@
   "type": "module",
   "scripts": {
     "prepare": "git config core.hooksPath .git-hooks",
+    "bump": "bun scripts/version.ts bump",
+    "check-skills": "bun scripts/check-skills.ts",
+    "check-version": "bun scripts/version.ts check",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "lint": "oxlint --no-error-on-unmatched-pattern",
@@ -22,7 +25,8 @@
     "@types/bun": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "zod": "catalog:"
   },
   "packageManager": "bun@1.3.14"
 }

@@ -1,6 +1,6 @@
 ---
 name: writing-prose
-description: Writing standards for anything that is not code, whoever reads it. Core rules that keep every fact while making it plain, sentences, unambiguous Global English, paragraphs, headings, and punctuation, then the structure for each kind of writing, from replies, explanations, and review findings to skills and agent instructions, procedures in Simplified Technical English (ASD-STE100), developer docs, RFCs, PRDs, business documents, proposals, and briefings such as pull request bodies, commit messages, and issues. Use whenever you write or revise prose that a person or an agent will read, whether the user asked for it or it is part of other work, such as a document, README, skill, AGENTS.md, runbook, issue, or the report that ends a task, and when asked to explain something plainly or in controlled language.
+description: Rules for prose a person or an agent reads. Use when writing or revising a reply, report, README, skill, AGENTS.md, issue, pull request, commit message, RFC, PRD, proposal, runbook, or docs page, or explaining something plainly.
 ---
 
 # Writing prose

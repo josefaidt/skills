@@ -1,13 +1,11 @@
 ---
 name: monorepo
-description: Structure and maintain a JavaScript or TypeScript monorepo. Covers the apps and packages split and when code belongs in each, why nothing depends on an app, an app declares no exports apart from one subpath for the root infrastructure stack, and a runnable one uses bin/, reaching another workspace only through its export, never by path, promoting shared code to a package, pinning shared dependency versions in one place, and isolated node_modules to prevent phantom dependencies. Load the matching reference file for package-manager syntax. Use when structuring a monorepo, deciding where new code belongs, adding or upgrading a dependency across packages, or debugging a resolution failure.
+description: Where code belongs in a JavaScript or TypeScript monorepo, and how its workspaces depend on each other. Use when placing code in apps or packages, adding or upgrading a dependency, or debugging a resolution failure.
 ---
 
 # Monorepo
 
 Structure for a workspace repo: what lives where, how packages depend on each other, and how installs resolve. The rules here hold across package managers. Syntax lives in the reference files.
-
-For setting up a repository with this structure and its tooling, load `new-monorepo`. For scaffolding an individual package, load `new-typescript-package`. For file-level TypeScript rules, load `writing-typescript`.
 
 ## Reference files
 
@@ -33,7 +31,7 @@ Check the repo's lockfile and `packageManager` field before reaching for a refer
 
 `apps/*` holds deployable units. An app is something you run: a server, a CLI, a site, a worker. It sits at the top of the dependency graph, nothing takes a dependency on it, and it owns environment config, entrypoints, and deploy manifests.
 
-Nothing takes a dependency on an app, with one exception: the repository's root infrastructure-as-code stack, such as a root `alchemy.run.ts`. An app does not depend on another app, a package does not depend on an app, and an example does not depend on an app. Since nothing else depends on an app, an app exposes nothing for import, and its manifest declares no `exports`, with one exception. An app that deploys with the root stack exports exactly one thing, its `alchemy.stack.ts`, under the subpath `"./alchemy.stack"` and never under `"."`. The file declares that app's cloud resources, for instance as functions that take bindings and return Worker or website props, with every path anchored to the file through `import.meta.dirname` or `import.meta.url`. The root stack imports each app's `alchemy.stack`, lists the apps as `workspace:*` dependencies, and wires them together. An app that starts a process, such as a server or a CLI, names its executable in the manifest's `bin` field instead, keeps it at `bin/<name>.ts`, and adds a `start` script that runs it, which gives every runnable app in the repo the same start command. `new-typescript-package` scaffolds it.
+Nothing takes a dependency on an app, with one exception: the repository's root infrastructure-as-code stack, such as a root `alchemy.run.ts`. An app does not depend on another app, a package does not depend on an app, and an example does not depend on an app. Since nothing else depends on an app, an app exposes nothing for import, and its manifest declares no `exports`, with one exception. An app that deploys with the root stack exports exactly one thing, its `alchemy.stack.ts`, under the subpath `"./alchemy.stack"` and never under `"."`. The file declares that app's cloud resources, for instance as functions that take bindings and return Worker or website props, with every path anchored to the file through `import.meta.dirname` or `import.meta.url`. The root stack imports each app's `alchemy.stack`, lists the apps as `workspace:*` dependencies, and wires them together. An app that starts a process, such as a server or a CLI, names its executable in the manifest's `bin` field instead, keeps it at `bin/<name>.ts`, and adds a `start` script that runs it, which gives every runnable app in the repo the same start command.
 
 `packages/*` holds shared libraries. A package is something you import. It has an entrypoint other workspace members consume, no deploy target, and no knowledge of which app is calling it.
 
@@ -60,7 +58,7 @@ Declare them even though the files sit right there in the repo. The manifest is 
 
 A workspace never reads another workspace's files by path, whether in an import, a build script, or a config. A path such as `../../packages/<name>/lib/<module>.ts` ties the consumer to that package's internal layout, hides the dependency from the manifest, so filtered builds and the dependency graph miss it, and breaks without a type error the day the package moves the file. Declare the package as a dependency and go through its export.
 
-A package that ships a built asset, such as a service worker, builds the asset in its own `build` script and exports it from its entrypoint, such as the built file's path. The consumer's build copies the asset from there into its output, and never commits the copy, as `writing-typescript` describes for generated files. Root config that every workspace extends, such as `tsconfig.base.json`, belongs to no workspace, so a path to it is fine.
+A package that ships a built asset, such as a service worker, builds the asset in its own `build` script and exports it from its entrypoint, such as the built file's path. The consumer's build copies the asset from there into its output, and never commits the copy. Root config that every workspace extends, such as `tsconfig.base.json`, belongs to no workspace, so a path to it is fine.
 
 ## Shared dependency versions
 
@@ -90,6 +88,6 @@ A tool that scans `node_modules/` by walking directories rather than resolving t
 
 ## Shared TypeScript config
 
-`tsconfig.base.json` at the root holds the compiler options every package shares. Each member extends it and adds only what differs, usually `types` and `include`. See `writing-typescript` for the options themselves.
+`tsconfig.base.json` at the root holds the compiler options every package shares. Each member extends it and adds only what differs, usually `types` and `include`.
 
 Imports of workspace members resolve through the install symlinks, so they type-check against local source with no path aliases. Do not add `compilerOptions.paths` entries for workspace members. They duplicate what the linker already provides and drift the moment a package is renamed.

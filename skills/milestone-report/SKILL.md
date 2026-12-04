@@ -1,6 +1,6 @@
 ---
 name: milestone-report
-description: Write the report that closes a milestone, holding only what the user must think hard about. Covers product behavior waiting on approval, hard-to-reverse decisions, exceptions to blocking rules, rules ready to promote or retire with their finding counts, and required behavior with no test. Use when a milestone's pull requests have merged, when asked for a milestone report, or when asked what in a milestone needs the user's review.
+description: Report the calls a finished milestone leaves for the user, with the evidence for each. Use when a milestone's pull requests have merged, or when asked for a milestone report or what in a milestone needs review.
 ---
 
 # Milestone report
@@ -15,7 +15,7 @@ Keep this turn read-only, apart from running the coverage check below. Do not me
 2. **Design reviews.** Collect each "For you" item from the milestone's design reviews that the RFC, the PRD, or an ADR has not since settled, and each open question in an RFC at `stage: review`.
 3. **Code reviews.** Read the review comments on each pull request. Count the findings for each rule ID, and sort each finding as fixed (a later commit changed the flagged code, or the next review stopped reporting it), dismissed (the user replied `Dismissed: <rule ID>`), or merged unfixed. Collect every exception and every rule candidate.
 4. **Rules.** Read `CODING_STANDARDS.md` and its history for the milestone, so you know each rule's status, which rules are new, and when each last produced a finding.
-5. **Coverage.** Run `bun run docs:coverage`, or `bun scripts/criteria-coverage.ts` in a repository with no root `package.json`, to list the behaviors no test names, and the IDs tests name that no document defines. When the repository has neither, search the test files for each `MUST` statement's or P0 criterion's ID yourself, in a Rust test as the snake_case name prefix (`reset_3_2_`) or an `Also covers` doc comment, and suggest the `setup-docs-workflow` skill to install the check.
+5. **Coverage.** Run `bun run docs:coverage`, or `bun scripts/criteria-coverage.ts` in a repository with no root `package.json`, to list the behaviors no test names, and the IDs tests name that no document defines. When the repository has neither, search the test files for each `MUST` statement's or P0 criterion's ID yourself, in a Rust test as the snake_case name prefix (`reset_3_2_`) or an `Also covers` doc comment, and say that the repository has no coverage check.
 
 ## What goes in
 

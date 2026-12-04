@@ -1,6 +1,6 @@
 ---
 name: reviewing-code
-description: Review a diff or pull request against the repository's CODING_STANDARDS.md, its REVIEW.md, and the language skills' rules, citing a rule ID on every finding, and report defects, untested required behavior, and claimed exceptions in a fixed format. Use when asked to review code, a branch, a diff, or a pull request, or when acting as the reviewer in an implement-then-review loop.
+description: Review a diff against the repository's written rules (CODING_STANDARDS.md, REVIEW.md, and the language skills) and for untested required behavior, citing a rule ID on each finding. Use when asked to review code, a branch, or a pull request.
 ---
 
 # Reviewing code
@@ -21,7 +21,7 @@ Read `REVIEW.md` at the repository root when it exists, along with each `REVIEW.
 
 ## Rules
 
-Read `CODING_STANDARDS.md` at the repository root when it exists, then the rules of the language skills that match the changed files, such as `writing-typescript` for `.ts` files. The table wins where the two disagree, and it sets each rule's level and status. A skill rule the table does not list is `SHOULD` and `advisory`.
+Read `CODING_STANDARDS.md` at the repository root when it exists, then the rules of any installed language skill that matches the changed files. The table wins where the two disagree, and it sets each rule's level and status. A skill rule the table does not list is `SHOULD` and `advisory`.
 
 Skip a rule that a lint rule in the repository's config already enforces, and a rule whose status is `retired`. Open a rule's detail file only when its one-line text is not enough to judge the case in front of you.
 

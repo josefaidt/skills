@@ -1,6 +1,6 @@
 ---
 name: writing-typescript
-description: Rules for writing TypeScript and laying out a package's files, so the compiler rejects bad states and every package reads the same way. Use when writing or reviewing any .ts or .tsx file, parsing external data or reading env and config, editing a package.json or tsconfig, or adding a package, script, test suite, or generated file.
+description: Rules for TypeScript source and a package's file layout. Use when writing or reviewing a .ts or .tsx file, parsing external data, reading env or config, or editing a tsconfig or package.json script.
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
 
 Make the compiler reject what the code cannot handle, and make every package look the same so a reader finds things without searching.
 
-When the repository has a `CODING_STANDARDS.md`, read it first. Its rules win where they differ, and it sets how strictly a review enforces each rule here. This skill covers what it leaves out. Each rule's ID is `ts/` and its name in lowercase kebab case, with code font and punctuation dropped, such as `ts/no-any` and `ts/derive-dont-copy`, and a review cites that ID. Renaming a rule changes its ID, so rename one only when retiring the old ID is acceptable. To scaffold a package, load `new-typescript-package`, and for when a comment earns its place, `writing-code`. Examples for each rule are in [references/patterns.md](references/patterns.md).
+When the repository has a `CODING_STANDARDS.md`, read it first. Its rules win where they differ, and it sets how strictly a review enforces each rule here. This skill covers what it leaves out. Each rule's ID is `ts/` and its name in lowercase kebab case, with code font and punctuation dropped, such as `ts/no-any` and `ts/derive-dont-copy`, and a review cites that ID. Renaming a rule changes its ID, so rename one only when retiring the old ID is acceptable. Examples for each rule are in [references/patterns.md](references/patterns.md).
 
 ## Types
 
@@ -44,7 +44,7 @@ When the repository has a `CODING_STANDARDS.md`, read it first. Its rules win wh
 | Imports | `import type` for types. Order: types, `node:` and `bun:` built-ins, `react` and `react-dom`, other packages, relative. No blank lines between them, no file extensions, no barrel files. |
 | Types first | A module's top-level statements go in four tiers: type imports, runtime imports, types (type re-exports and type declarations, exported or not), then runtime code. A type export never sits among runtime exports. oxfmt sorts only imports, so the rest is the author's and the reviewer's to keep, until a shared lint config enforces it. |
 | JSDoc on exported types | Every exported type and each of its properties gets a multiline `/** */` saying what the name cannot: units, formats, defaults, invariants. |
-| Comment syntax | Whether to comment at all is `writing-code`'s call. `//` for one line. A longer comment is a plain `/* */` block, never stacked `//` lines and never `/**`, which is for API docs. A lint or compiler directive stays a `//` line with its reason on the line above. |
+| Comment syntax | `//` for one line. A longer comment is a plain `/* */` block, never stacked `//` lines and never `/**`, which is for API docs. A lint or compiler directive stays a `//` line with its reason on the line above. |
 
 ## Layout
 
@@ -57,5 +57,5 @@ When the repository has a `CODING_STANDARDS.md`, read it first. Its rules win wh
 | Suites in `tests/` | End-to-end and integration suites, and the helpers only they use, live in `tests/` beside `package.json`, with end-to-end suites in `tests/e2e/`. A suite with no module of its own never goes in `lib/`. |
 | Scripts in `scripts/` | Build, codegen, and one-off scripts go in `scripts/` and run through a `package.json` script. |
 | One export for scoped packages | A `@scope/name` package exports only `"."`. Wanting a subpath means the code belongs in the entrypoint or in its own package. |
-| Generated files | Never commit build output. The build or setup produces it into a gitignored directory, such as `dist/`. Commit a generated file only when its generator cannot run during setup or the build, and open that file with a comment naming the script that made it. A file another package generates comes through that package's export, never its path, as `monorepo` describes. |
+| Generated files | Never commit build output. The build or setup produces it into a gitignored directory, such as `dist/`. Commit a generated file only when its generator cannot run during setup or the build, and open that file with a comment naming the script that made it. A file another package generates comes through that package's export, never its path. |
 | tsconfig | Packages extend a base config that is strict with `moduleResolution: "bundler"`, `verbatimModuleSyntax`, and `"types": []`. Each package lists its ambient types and depends on their `@types/*` packages. |

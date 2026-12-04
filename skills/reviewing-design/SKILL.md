@@ -1,6 +1,6 @@
 ---
 name: reviewing-design
-description: Review a design against the behavior it must deliver, either an RFC's Design section against its Behavior section or a design document against its PRD, and against the repository's coding standards, before any task is cut from it. Checks that every MUST and SHOULD behavior traces to the design and nothing in the design traces to no behavior, catches design choices that change product behavior, and flags hard-to-reverse decisions for the user. Use when a design document is drafted or revised, before breaking it into tasks, or when asked to review a design, spec, or technical plan.
+description: Check a design against the behavior it must deliver and the coding standards. Use when a design is drafted or revised, before cutting tasks from it, or when asked to review a design or technical plan.
 ---
 
 # Reviewing a design

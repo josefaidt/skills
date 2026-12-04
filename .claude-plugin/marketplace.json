@@ -8,14 +8,16 @@
   "plugins": [
     {
       "name": "writing",
-      "description": "Writing standards for replies, agent instructions, procedures, and documents such as RFCs, PRDs, and business docs, an output style that applies them to every reply, and language-agnostic guidance for code, such as when a comment earns its place",
+      "version": "2.0.0",
+      "description": "Writing standards for replies, agent instructions, procedures, and documents such as RFCs, PRDs, and business docs, an output style that applies them to every reply, and language-agnostic guidance for code, such as when a comment earns its place, and for tests that fail when their behavior breaks",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/writing-prose", "./skills/writing-code"],
+      "skills": ["./skills/writing-prose", "./skills/writing-code", "./skills/writing-tests"],
       "outputStyles": ["./styles/simplified-english.md"]
     },
     {
       "name": "answering",
+      "version": "2.0.0",
       "description": "Answers to factual and research questions grounded in cited sources, with a confidence level on each claim",
       "source": "./",
       "strict": false,
@@ -23,19 +25,20 @@
     },
     {
       "name": "typescript",
-      "description": "TypeScript conventions, styling UI with Tailwind CSS, Bun monorepo structure and setup, and scaffolding for new workspace packages",
+      "version": "2.0.0",
+      "description": "TypeScript conventions, styling UI with Tailwind CSS, monorepo structure, and scaffolding for new workspace packages",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/writing-typescript",
         "./skills/styling-ui",
         "./skills/new-typescript-package",
-        "./skills/monorepo",
-        "./skills/new-monorepo"
+        "./skills/monorepo"
       ]
     },
     {
       "name": "design",
+      "version": "2.0.0",
       "description": "A project's domain model: the glossary its code and docs share, and ADRs for hard-to-reverse decisions",
       "source": "./",
       "strict": false,
@@ -43,11 +46,12 @@
     },
     {
       "name": "review",
-      "description": "How a repository specifies features and gets them approved, the coding standards a reviewer enforces with stable rule IDs, and reviews of behavior, designs, and diffs that cite them",
+      "version": "2.0.0",
+      "description": "How a repository specifies features and gets them approved, the path a feature takes from an idea to tasks, the coding standards a reviewer enforces with stable rule IDs, and reviews of behavior, designs, and diffs that cite them",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/setup-docs-workflow",
+        "./skills/planning-features",
         "./skills/coding-standards",
         "./skills/reviewing-behavior",
         "./skills/reviewing-design",
@@ -56,18 +60,15 @@
     },
     {
       "name": "agents",
-      "description": "Reflection that routes what a session taught to the file or check that should hold it, plain-language recaps of what an agent did and what waits on you, and the report that closes a milestone",
+      "version": "2.0.0",
+      "description": "Reflection that routes what a session taught to the file or check that should hold it, a plain-language recap of where the work is and what waits on you, and the report that closes a milestone",
       "source": "./",
       "strict": false,
-      "skills": [
-        "./skills/reflect",
-        "./skills/wait-what",
-        "./skills/catch-me-up",
-        "./skills/milestone-report"
-      ]
+      "skills": ["./skills/reflect", "./skills/where-we-at", "./skills/milestone-report"]
     },
     {
       "name": "learn-mcp-apps",
+      "version": "2.0.0",
       "description": "MCP Apps in practice: the protocol and SDK, design patterns for Views, observed host behavior, and canonical references",
       "source": "./",
       "strict": false,
@@ -75,18 +76,27 @@
     },
     {
       "name": "issues",
-      "description": "GitHub repository setup with labels that route work to a model, issues sized for one session each, the procedure a session follows to carry one to a reviewed pull request, and a coordinator that runs a milestone's sessions",
+      "version": "2.0.0",
+      "description": "GitHub issues sized for one session each, the procedures a session follows to do the work and open a pull request that merges itself, and a coordinator that runs a milestone's sessions",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/new-github-repo",
-        "./skills/filing-issues",
-        "./skills/addressing-issues",
+        "./skills/working-with-issues",
+        "./skills/opening-pull-requests",
         "./skills/coordinating-sessions"
       ]
     },
     {
+      "name": "setup",
+      "version": "2.0.0",
+      "description": "Setting up a repository, or checking one: TypeScript monorepo tooling, GitHub settings with required CI and labels, and how features are specified",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/new-repo"]
+    },
+    {
       "name": "deploys",
+      "version": "2.0.0",
       "description": "Deploying a repository's Cloudflare resources with Alchemy from CI, with one shared state store per account, a repository tag on everything each repository owns, a release workflow that refuses to deploy a stage with no state, and rebuilding lost state",
       "source": "./",
       "strict": false,

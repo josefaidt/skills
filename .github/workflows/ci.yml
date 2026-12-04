@@ -1,0 +1,70 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+# A new push cancels the run for the commit it replaces
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # The version check reads the branch's history
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun ci
+      # Each check runs even after an earlier one fails, so one run reports every failure
+      - name: Format check
+        if: ${{ !cancelled() }}
+        run: bun run fmt:check
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: bun run lint
+      - name: Skills
+        if: ${{ !cancelled() }}
+        run: bun run check-skills
+      - name: Version
+        if: ${{ !cancelled() }}
+        env:
+          BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: bun run check-version "$BASE"
+      - name: Print the version
+        id: version
+        run: echo "version=$(bun scripts/version.ts print)" >> "$GITHUB_OUTPUT"
+  # Tags each new version once CI passes on main, so a release can be read or installed later. This
+  # job can write to the repository, so it runs no action, package, or file from the checkout.
+  tag:
+    name: Tag
+    if: github.event_name == 'push'
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Tag the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.ci.outputs.version }}
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "not a version: $VERSION" >&2
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" > /dev/null 2>&1; then
+            echo "v$VERSION exists"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$GITHUB_SHA"
+          fi

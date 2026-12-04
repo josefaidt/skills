@@ -11,9 +11,9 @@ The tasklist turns a milestone's open issues into a worklist: what to start, in 
    - `needs-you` is a `status:needs-human` issue with no open blockers.
    - `blocked` waits on the issues in its `blockedBy` column. List what each waits on.
    - `tracker` and `parent` are containers, not work.
-3. Read the body of each ready task and check it against the bar in `filing-issues`. A task that fails goes to Opus at `xhigh`, and the note says why. Size any task that has no size label before going on, as `md` unless its design settles every choice or it is plainly large.
+3. Read the body of each ready task and check that it is ready to build: no open question, a link to each requirement and design section it builds, and a `Done when` that someone can confirm from the diff or by running the code. A task that fails goes to Opus at `xhigh`, and the note says why. Size any task that has no size label before going on, as `md` unless its design settles every choice or it is plainly large.
 4. Order the ready tasks by priority, then by how many issues each unblocks through chains in the blocked bucket, then smaller first.
-5. Group the ready tasks into lanes. Two tasks share a lane when they carry the same area label, or when both change the same files on `origin/main`, judged from the design sections each cites. Lanes run in parallel, and tasks inside a lane run one after another, unless a supervisor runs the lane. A blocked issue joins the lane of its blocker, after it. A small task that moves or deletes code goes before the tasks that would otherwise edit that code.
+5. Group the ready tasks into lanes. Two tasks share a lane when they carry the same area label, or when both change the same files on `origin/main`, judged from the design sections each cites. Lanes run in parallel, and tasks inside a lane run one after another. A blocked issue joins the lane of its blocker, after it. A small task that moves or deletes code goes before the tasks that would otherwise edit that code.
 6. Move `priority:3` tasks that unblock nothing into a tail list for spare capacity.
 7. Report in the format below.
 
@@ -25,7 +25,7 @@ The tasklist turns a milestone's open issues into a worklist: what to start, in 
 | Tokens | 1 | [#4](https://github.com/<owner>/<repo>/issues/4) Move token helpers into their own module | sm | Haiku | medium | Moves code #5 would otherwise edit |
 | Tokens | 2 | [#5](https://github.com/<owner>/<repo>/issues/5) Expire reset links after 30 minutes | md | Sonnet | high |  |
 | Limits | 1 | [#7](https://github.com/<owner>/<repo>/issues/7) Rate-limit reset requests | md | Sonnet | high | Concurrent requests per account |
-| Keys | 1 | [#11](https://github.com/<owner>/<repo>/issues/11) Sign reset tokens with rotating keys | lg | Opus | high | New trust boundary: signing keys |
+| Keys | 1 | [#11](https://github.com/<owner>/<repo>/issues/11) Sign reset tokens with rotating keys | lg | Opus | xhigh | New trust boundary: signing keys |
 ```
 
 Write every issue and pull request as a markdown link to its full URL. After the table, list **Needs you**, **Blocked, next up**, **In flight**, and **Tail**, then any `size:lg` task whose body covers more than one pull request, to split before it starts.

@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Keep a repository's CODING_STANDARDS.md, the one table of rules a code reviewer enforces, each with a stable ID, a level, and a status. Covers what earns a rule, the table and detail-file format, adopting a rule from a shared skill, and moving a rule from advisory to blocking to retired. Use when creating CODING_STANDARDS.md, adding, changing, promoting, or retiring a rule, deciding whether a correction becomes a rule or a lint check, or auditing a repository's checks.
+description: Keep CODING_STANDARDS.md, the table of rules a code reviewer enforces. Use when creating it, when adding, promoting, or retiring a rule, or when deciding whether a correction becomes a rule or a lint check.
 ---
 
 # Coding standards
@@ -19,7 +19,7 @@ A rule is a judgment call that a reviewer can make from a diff, such as "every q
 | A question about what the product does | The requirements document |
 | A preference with no failure behind it | Nowhere. Without a bug, a review comment, or a cost you can name, it is not a standard |
 | A rule only one file or module needs | A test or a type in that module, which fails where the rule breaks |
-| A rule every repository you own should share | The language skill, such as `writing-typescript`, and a row here only to raise its level |
+| A rule every repository you own should share | The language's shared skill, and a row here only to raise its level |
 
 Before adding a rule, search the table and the lint config for one that already covers it. When the agent broke an existing rule, the fix is how the reviewer missed it, not a second copy.
 
@@ -48,4 +48,4 @@ Only the user changes a status. An agent proposes the change with its evidence, 
 
 ## Rules from shared skills
 
-Language skills, such as `writing-typescript`, carry rules for every repository, each with its own ID. These count as `SHOULD` and `advisory` until this table says otherwise. Add a row for a skill rule only to change its level or status, with the skill named in the Detail column, and never restate its text. When the table and a skill disagree, the table wins.
+Language skills carry rules for every repository, each with its own ID. These count as `SHOULD` and `advisory` until this table says otherwise. Add a row for a skill rule only to change its level or status, with the skill named in the Detail column, and never restate its text. When the table and a skill disagree, the table wins.

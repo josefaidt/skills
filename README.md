@@ -28,6 +28,9 @@ skills/
     SKILL.md
     references/
       comments.md
+  writing-tests/            tests that can fail, with a reference for each language
+    SKILL.md
+    references/
   answering-with-sources/   sourced answers with confidence levels
   writing-typescript/       file-level TypeScript conventions
   styling-ui/               Tailwind CSS utilities instead of hand-written CSS
@@ -39,22 +42,25 @@ skills/
     SKILL.md
     references/
       bun.md
-  new-monorepo/             monorepo setup walkthrough: tooling, hooks, CI, and skills
+  new-repo/                 setting up or checking a repository: tooling, GitHub, and the docs workflow
     SKILL.md
     references/
-  domain-modeling/          glossary and ADRs
-  setup-docs-workflow/      pick and set up the RFC or PRD workflow, with its guard and coverage scripts
-    SKILL.md
     scripts/
+  domain-modeling/          glossary and ADRs
+  planning-features/        a feature from an idea to tasks
   coding-standards/         the rule table a reviewer enforces, and how rules are promoted and retired
   reviewing-behavior/       pre-check of the behavior the maintainer approves
   reviewing-code/           diff review that cites a rule ID on every finding
   reviewing-design/         design document review against its PRD
   reflect/                  route what a session taught to the file that should hold it
+  where-we-at/              what changed, what waits on you, and what comes next
   milestone-report/         the report that closes a milestone
-  new-github-repo/          GitHub settings, the labels that route work to a model, and the AGENTS.md section
-  filing-issues/            issues sized for one session, their bar, and their relationships
-  addressing-issues/        carrying one issue to a reviewed pull request
+  working-with-issues/      addressing, filing, sizing, and organizing issues
+    SKILL.md
+    references/
+  opening-pull-requests/    from a branch to a reviewed pull request that merges itself
+    SKILL.md
+    references/
   coordinating-sessions/    one coordinator running a milestone's sessions, with a tasklist script
     SKILL.md
     references/
@@ -69,7 +75,7 @@ skills/
 
 See [`skills/README.md`](./skills/README.md) for what each skill covers.
 
-Each skill directory stands alone. A skill never requires another skill to be installed, so any one of them can be copied out on its own.
+Each skill directory stands alone. A skill never requires another, so any one of them can be copied out on its own.
 
 ## Installing
 
@@ -79,14 +85,15 @@ The repo is a Claude Code plugin marketplace, `josefaidt-skills`, defined in [`.
 
 | Plugin | Skills |
 | :-- | :-- |
-| `writing` | `writing-prose`, `writing-code`, and the `Simplified English` output style for every reply |
+| `writing` | `writing-prose`, `writing-code`, `writing-tests`, and the `Simplified English` output style for every reply |
 | `answering` | `answering-with-sources` |
-| `typescript` | `writing-typescript`, `styling-ui`, `new-typescript-package`, `monorepo`, `new-monorepo` |
+| `typescript` | `writing-typescript`, `styling-ui`, `new-typescript-package`, `monorepo` |
 | `design` | `domain-modeling` |
-| `review` | `setup-docs-workflow`, `coding-standards`, `reviewing-behavior`, `reviewing-design`, `reviewing-code` |
-| `agents` | `reflect`, `wait-what`, `catch-me-up`, `milestone-report` |
+| `review` | `planning-features`, `coding-standards`, `reviewing-behavior`, `reviewing-design`, `reviewing-code` |
+| `agents` | `reflect`, `where-we-at`, `milestone-report` |
 | `learn-mcp-apps` | `learn-mcp-apps` |
-| `issues` | `new-github-repo`, `filing-issues`, `addressing-issues`, `coordinating-sessions` |
+| `issues` | `working-with-issues`, `opening-pull-requests`, `coordinating-sessions` |
+| `setup` | `new-repo` |
 | `deploys` | `deploying-with-alchemy` |
 | `impeccable` | Paul Bakaus's [Impeccable](https://github.com/pbakaus/impeccable) skill, from `plugin/skills/impeccable`, without the hooks and agents its own plugin adds |
 | `emil-kowalski` | Emil Kowalski's [skills](https://github.com/emilkowalski/skills) for animation, gestures, and interface taste |
@@ -114,10 +121,11 @@ Or install one plugin at a time from inside Claude Code:
 /plugin install agents --marketplace josefaidt/skills
 /plugin install learn-mcp-apps --marketplace josefaidt/skills
 /plugin install issues --marketplace josefaidt/skills
+/plugin install setup --marketplace josefaidt/skills
 /plugin install deploys --marketplace josefaidt/skills
 ```
 
-A plugin's skills take its name as a prefix, so `new-monorepo` runs as `/typescript:new-monorepo`. A plugin carries no version of its own, so its version is the commit it was read from, and every push to `main` is a new version.
+A plugin's skills take its name as a prefix, so `new-repo` runs as `/setup:new-repo`. The plugins in this repository share one version. Claude Code updates an installed plugin only when that version goes up.
 
 To name the skills a project uses, declare the marketplace and its plugins in the project's `.claude/settings.json`:
 
@@ -157,18 +165,33 @@ bun run fmt       # format with oxfmt
 bun run fmt:check # verify formatting without writing
 bun run lint      # lint with oxlint
 bun run lint:fix  # lint and apply fixes
+bun run check-skills # check each skill's limits, manifest entries, and links
 ```
+
+CI runs the format check, the linter, and `check-skills` on each pull request and each push to `main`.
 
 `bun install` runs the `prepare` script, which points `core.hooksPath` at `.git-hooks`. The pre-commit hook formats staged files with the repository's own oxfmt, runs its `oxlint --fix` over staged JavaScript and TypeScript, and re-stages the results. It stops with a message when `bun install` has not run, and exits early when `CI` is set. Formatting follows `.oxfmtrc.jsonc`, the same rules as Keyhaw.
 
 Tool versions are pinned in the root `package.json` catalog. Reference them from a workspace package with `"oxlint": "catalog:"` rather than a literal version.
 
+## Versions
+
+Every plugin here, apart from the pinned upstream ones, has the same version. Raise it in each pull request that changes `skills/`, `styles/`, `plugins/`, or the marketplace, since a change without a bump reaches nobody:
+
+```sh
+bun run bump major # a skill or plugin is renamed or removed, or an agent must work differently
+bun run bump minor # a skill is added, or does more
+bun run bump patch # a fix or clearer wording
+```
+
+`bun run check-version origin/main` fails when the bump is missing, and CI runs it. Once CI passes on `main`, the `Tag` job tags the version, such as `v2.0.0`. `v1.0.0` marks the last commit before versions were recorded.
+
 ## Adding a skill
 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. The `name` must match the directory.
-2. Write the description so it states when to load the skill, not just what it contains. Discovery depends on it.
+2. Write a description of at most 250 characters: what the skill does in a phrase, then when to load it, in words the user would say. Leave out what it covers. Claude Code drops whole descriptions when its list of skills runs out of room, so a long one can hide another skill.
 3. Keep `SKILL.md` under 200 lines. State each rule's intent in a line or a table row rather than every case behind it, and put anything the skill needs only sometimes in `references/`, linked from `SKILL.md`, so the agent loads it on demand instead of up front.
-4. Add `user-invocable: false` for skills an agent should load on its own, and `argument-hint` for skills a user invokes with arguments.
-5. Keep the skill self-contained. Do not write a prerequisite that tells the agent to load a file in a sibling skill directory, because the relative path breaks the moment someone installs one skill without the other. Rules two skills share belong in a reference file inside one of them, or the two skills belong together as one.
+4. Add `user-invocable: false` for skills an agent should load on its own, `disable-model-invocation: true` for skills used once per repository, which then run only when the user types their name, and `argument-hint` for skills a user invokes with arguments.
+5. Keep the skill atomic: it works with no other skill installed, and names none. Say what to do, such as "review the design", and let that skill's description load it. A rule two skills share belongs in one of them, or the two skills belong together as one. A repository's `AGENTS.md` is where skills are named together, so a template for that file may name them. `check-skills` enforces this, and lists the few exceptions at the top of `scripts/check-skills.ts`.
 6. Add a row to [`skills/README.md`](./skills/README.md).
-7. Add the skill's path to one plugin's `skills` list in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), or add a plugin for a new group, and the row to the plugin table above. A new plugin also goes in the `dependencies` of [`plugins/all/.claude-plugin/plugin.json`](./plugins/all/.claude-plugin/plugin.json). Then run `claude plugin validate .`, which checks the manifest's shape but not that each skill path exists, so check the path by hand.
+7. Add the skill's path to one plugin's `skills` list in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), or add a plugin for a new group, and the row to the plugin table above. A new plugin also goes in the `dependencies` of [`plugins/all/.claude-plugin/plugin.json`](./plugins/all/.claude-plugin/plugin.json). Then run `claude plugin validate .`, which checks the manifest's shape, and `bun run check-skills`, which checks that each skill path exists.

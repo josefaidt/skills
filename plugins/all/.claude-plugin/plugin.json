@@ -1,5 +1,6 @@
 {
   "name": "all",
+  "version": "2.0.0",
   "description": "Every plugin in this marketplace in one install: josefaidt's skill groups, Impeccable, Emil Kowalski's skills, and the Open Knowledge Format skill",
   "author": {
     "name": "josefaidt"
@@ -14,6 +15,7 @@
     "learn-mcp-apps",
     "issues",
     "deploys",
+    "setup",
     "impeccable",
     "emil-kowalski",
     "okf"

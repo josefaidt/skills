@@ -1,6 +1,6 @@
 ---
 name: styling-ui
-description: Rules for styling UI with Tailwind CSS v4 utility classes in the markup instead of hand-written stylesheets, covering the CSS entry file with its sources and @theme tokens, the few things CSS still writes by hand, wiring Tailwind in through @tailwindcss/vite for Vite or Astro, and tests that find elements without a styling class. Use when styling any UI, writing or reviewing a .css file or a class or className attribute, theming a View from a host's CSS variables, adding Tailwind to a workspace, porting hand-written CSS, or writing a test that selects an element.
+description: Style UI with Tailwind CSS v4 classes in the markup. Use when styling UI, editing a .css file or a class attribute, theming a View, adding Tailwind, or writing a test that selects an element.
 user-invocable: false
 ---
 
