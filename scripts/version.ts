@@ -4,8 +4,7 @@
   Claude Code updates an installed plugin only when its version goes up. A pull request never changes
   a version. Once CI passes on main, the Release job runs `plan`, commits the versions it prints, and
   tags each one as <plugin>-v<version>. Each plugin has its own version, and only a plugin whose
-  files changed since its tag gets a new one. Plugins read from an upstream repository are pinned to
-  a commit and carry no version here.
+  files changed since its tag gets a new one.
 
   Usage:
     bun scripts/version.ts plan              print {"<plugin>": "<next version>"} for each plugin to release

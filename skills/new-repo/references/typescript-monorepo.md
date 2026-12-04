@@ -95,7 +95,7 @@ Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from [ty
 
 ### 8. Skills
 
-The skills come as Claude Code plugins from the `josefaidt-skills` marketplace. Its `all` plugin has no skills of its own and depends on every other plugin there: the skill groups, plus the upstream `impeccable`, `emil-kowalski`, and `okf` plugins pinned to a commit. The `.claude/settings.json` example declares the marketplace and enables `all` and each plugin it depends on, since installing `all` writes every one of them, and the `AGENTS.md` example lists their skills under their plugin names. Settings don't install a plugin, so install them for the user with the commands in the `AGENTS.md` example:
+The skills come as Claude Code plugins from the `josefaidt-skills` marketplace. Its `all` plugin has no skills of its own and depends on every other plugin there. The `.claude/settings.json` example declares the marketplace and enables `all` and each plugin it depends on, since installing `all` writes every one of them, and the `AGENTS.md` example lists their skills under their plugin names. Settings don't install a plugin, so install them for the user with the commands in the `AGENTS.md` example:
 
 ```sh
 claude plugin marketplace add josefaidt/skills

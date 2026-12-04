@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "josefaidt-skills",
-  "description": "Agent skills for writing, sourced answers, TypeScript monorepos, domain modeling, code and design review, session retrospectives, issue-driven coordination of agent sessions, and MCP Apps, plus upstream design and docs skills and one plugin that installs them all",
+  "description": "Agent skills for writing, sourced answers, TypeScript monorepos, domain modeling, code and design review, session retrospectives, issue-driven coordination of agent sessions, and MCP Apps, plus one plugin that installs them all",
   "owner": {
     "name": "josefaidt"
   },
@@ -94,40 +94,8 @@
       "skills": ["./deploying-with-alchemy"]
     },
     {
-      "name": "impeccable",
-      "description": "Paul Bakaus's Impeccable skill, pinned and without its hooks: design fluency for frontend work, with commands such as /impeccable polish, audit, and critique",
-      "source": {
-        "source": "git-subdir",
-        "url": "pbakaus/impeccable",
-        "path": "plugin/skills/impeccable",
-        "sha": "89dd7ea1627fa5a68fc528212293fa9e46ee8972"
-      },
-      "homepage": "https://impeccable.style"
-    },
-    {
-      "name": "emil-kowalski",
-      "description": "Emil Kowalski's skills, pinned: animation, gestures, interface taste, and design engineering",
-      "source": {
-        "source": "github",
-        "repo": "emilkowalski/skills",
-        "sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95"
-      },
-      "homepage": "https://github.com/emilkowalski/skills"
-    },
-    {
-      "name": "okf",
-      "description": "Fabricio Telles's Open Knowledge Format skill, pinned: create, validate, and enrich OKF v0.2 bundles, the format the docs skills write",
-      "source": {
-        "source": "git-subdir",
-        "url": "fabricioctelles/skills",
-        "path": "skills/okf-open-knowledge-format",
-        "sha": "f8d0b31be311f064d1210c3995ac6946edb394f8"
-      },
-      "homepage": "https://github.com/fabricioctelles/skills"
-    },
-    {
       "name": "all",
-      "description": "Every plugin in this marketplace in one install: josefaidt's skill groups, Impeccable, Emil Kowalski's skills, and the Open Knowledge Format skill",
+      "description": "Every plugin in this marketplace in one install",
       "source": "./plugins/all"
     }
   ]
