@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+        with:
+          # The version check reads the branch's history
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: .bun-version
@@ -30,3 +33,33 @@ jobs:
       - name: Skills
         if: ${{ !cancelled() }}
         run: bun run check-skills
+      - name: Version
+        if: ${{ !cancelled() }}
+        env:
+          BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: bun run check-version "$BASE"
+  # Tags each new version once CI passes on main, so a release can be read or installed later
+  tag:
+    name: Tag
+    if: github.event_name == 'push'
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun ci
+      - name: Tag the version
+        run: |
+          tag="v$(bun scripts/version.ts print)"
+          if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
+            echo "$tag exists"
+          else
+            git tag "$tag" && git push origin "$tag"
+          fi

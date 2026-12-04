@@ -125,7 +125,7 @@ Or install one plugin at a time from inside Claude Code:
 /plugin install deploys --marketplace josefaidt/skills
 ```
 
-A plugin's skills take its name as a prefix, so `new-repo` runs as `/setup:new-repo`. A plugin carries no version of its own, so its version is the commit it was read from, and every push to `main` is a new version.
+A plugin's skills take its name as a prefix, so `new-repo` runs as `/setup:new-repo`. The plugins in this repository share one version. Claude Code updates an installed plugin only when that version goes up.
 
 To name the skills a project uses, declare the marketplace and its plugins in the project's `.claude/settings.json`:
 
@@ -173,6 +173,18 @@ CI runs the format check, the linter, and `check-skills` on each pull request an
 `bun install` runs the `prepare` script, which points `core.hooksPath` at `.git-hooks`. The pre-commit hook formats staged files with the repository's own oxfmt, runs its `oxlint --fix` over staged JavaScript and TypeScript, and re-stages the results. It stops with a message when `bun install` has not run, and exits early when `CI` is set. Formatting follows `.oxfmtrc.jsonc`, the same rules as Keyhaw.
 
 Tool versions are pinned in the root `package.json` catalog. Reference them from a workspace package with `"oxlint": "catalog:"` rather than a literal version.
+
+## Versions
+
+Every plugin here, apart from the pinned upstream ones, has the same version. Raise it in each pull request that changes `skills/`, `styles/`, `plugins/`, or the marketplace, since a change without a bump reaches nobody:
+
+```sh
+bun run bump major # a skill or plugin is renamed or removed, or an agent must work differently
+bun run bump minor # a skill is added, or does more
+bun run bump patch # a fix or clearer wording
+```
+
+`bun run check-version origin/main` fails when the bump is missing, and CI runs it. Once CI passes on `main`, the `Tag` job tags the version, such as `v2.0.0`. `v1.0.0` marks the last commit before versions were recorded.
 
 ## Adding a skill
 
