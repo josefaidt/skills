@@ -40,7 +40,7 @@ Three skills cover writing. [`writing-prose`](./writing-prose/) holds the rules 
 
 Document structure lives in reference files, so a task only pays for the shape it needs. Asking for a PRD loads the PRD structure, a pull request body loads the briefing structure, and a docs page loads the developer-docs structure, and none loads the others.
 
-A skill loads only when the agent decides that it fits, so it cannot shape every reply. The `writing` plugin's output style, [`styles/simplified-english.md`](../styles/simplified-english.md), does that with a short version of the core and reply rules. After installing the plugin, set `"outputStyle": "writing:Simplified English"` in a Claude Code settings file. It does not reach most subagents, and the skills CLI does not install it.
+A skill loads only when the agent decides that it fits, so it cannot shape every reply. The `writing` plugin's output style, [`skills/styles/simplified-english.md`](./styles/simplified-english.md), does that with a short version of the core and reply rules. After installing the plugin, set `"outputStyle": "writing:Simplified English"` in a Claude Code settings file. It does not reach most subagents, and the skills CLI does not install it.
 
 ### References
 

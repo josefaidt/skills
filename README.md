@@ -11,9 +11,9 @@ Skills follow the [Agent Skills](https://code.claude.com/docs/en/skills) format:
   marketplace.json          the plugins: each group of skills, three pinned upstream plugins, and all
 plugins/
   all/                      the plugin that installs every other plugin as a dependency
-styles/
-  simplified-english.md     the output style the writing plugin ships
-skills/
+skills/                     the folder every plugin of this repository is read from
+  styles/
+    simplified-english.md   the output style the writing plugin ships
   writing-prose/            layered prose rules, plus structure for each kind of writing
     SKILL.md
     references/
@@ -176,7 +176,7 @@ Tool versions are pinned in the root `package.json` catalog. Reference them from
 
 ## Versions
 
-Every plugin here, apart from the pinned upstream ones, has the same version. Raise it in each pull request that changes `skills/`, `styles/`, `plugins/`, or the marketplace, since a change without a bump reaches nobody:
+Every plugin here, apart from the pinned upstream ones, has the same version. Raise it in each pull request that changes `skills/`, `plugins/`, or the marketplace, since a change without a bump reaches nobody:
 
 ```sh
 bun run bump major # a skill or plugin is renamed or removed, or an agent must work differently
@@ -194,4 +194,4 @@ bun run bump patch # a fix or clearer wording
 4. Add `user-invocable: false` for skills an agent should load on its own, `disable-model-invocation: true` for skills used once per repository, which then run only when the user types their name, and `argument-hint` for skills a user invokes with arguments.
 5. Keep the skill atomic: it works with no other skill installed, and names none. Say what to do, such as "review the design", and let that skill's description load it. A rule two skills share belongs in one of them, or the two skills belong together as one. A repository's `AGENTS.md` is where skills are named together, so a template for that file may name them. `check-skills` enforces this, and lists the few exceptions at the top of `scripts/check-skills.ts`.
 6. Add a row to [`skills/README.md`](./skills/README.md).
-7. Add the skill's path to one plugin's `skills` list in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), or add a plugin for a new group, and the row to the plugin table above. A new plugin also goes in the `dependencies` of [`plugins/all/.claude-plugin/plugin.json`](./plugins/all/.claude-plugin/plugin.json). Then run `claude plugin validate .`, which checks the manifest's shape, and `bun run check-skills`, which checks that each skill path exists.
+7. Add the skill's path, `./<name>`, to one plugin's `skills` list in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), or add a plugin for a new group, and the row to the plugin table above. A new plugin has `"source": "./skills"`, since Claude Code runs a package install in a plugin's folder that holds a `package.json` and a lockfile, and the repository root holds both. It also goes in the `dependencies` of [`plugins/all/.claude-plugin/plugin.json`](./plugins/all/.claude-plugin/plugin.json). Then run `claude plugin validate .`, which checks the manifest's shape, and `bun run check-skills`, which checks that each skill path exists.
