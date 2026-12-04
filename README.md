@@ -89,7 +89,7 @@ npx skills add josefaidt/skills -g -s '*'
 
 `npx skills update -g` takes later changes. To install only some skills, name each one with `-s`, such as `-s writing-prose -s writing-typescript`. To pin skills inside one repository instead, leave out `-g`: the CLI copies each skill into `.agents/skills/`, links it into `.claude/skills/`, and pins its source in `skills-lock.json`.
 
-Claude Code loads a skill in `~/.claude/skills/` over a project skill with the same name. A repository that keeps its own version of one of these skills gives it another name, such as `keyhaw-opening-pull-requests`.
+Claude Code loads a skill in `~/.claude/skills/` over a project skill with the same name, so a project's own copy of one of these skills never loads.
 
 Skills from other repositories install the same way:
 

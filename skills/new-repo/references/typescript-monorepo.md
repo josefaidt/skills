@@ -16,7 +16,7 @@ This step walks through setting up a TypeScript monorepo on Bun workspaces: the 
 | Git hooks | Format and lint check on staged files, and a reinstall after a rebase that changes a dependency | `.git-hooks/` |
 | Claude Code hooks | Setup on session start, format on each edit, and every static check before each turn ends | `.claude/` |
 | GitHub Actions | Every check on each pull request, in one job | `.github/` |
-| Skills | The owner's skills from the skills CLI, and the `writing` plugin's output style | `AGENTS.md`, `.claude/settings.json` |
+| Skills | The table that says which skill to load for which work | `AGENTS.md` |
 
 ## Starting from the template
 
@@ -95,7 +95,7 @@ Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from [ty
 
 ### 8. Skills
 
-The skills install once for every project on the user's computer with the skills CLI, so the repository holds no copies of them. The `AGENTS.md` example gives the commands, and `.claude/settings.json` turns on only the `writing` plugin from the `josefaidt-skills` marketplace, for its output style. Ask before running the commands, since they change the user's global skills. Leave a skill out of the Skills table in `AGENTS.md` only with the user's say.
+The skills are installed once for every project on the user's computer, so the repository holds no copies of them. Neither `AGENTS.md` nor `.claude/settings.json` says how to install or update a skill, and the repository turns on no plugin. Leave a skill out of the Skills table in `AGENTS.md` only with the user's say.
 
 ### 9. The first package
 
