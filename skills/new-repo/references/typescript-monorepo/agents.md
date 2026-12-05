@@ -47,6 +47,8 @@ Load the matching skill before starting the work it covers.
 | `impeccable` | Designing, polishing, or critiquing UI |
 | Emil Kowalski's skills, such as `animate` and `emil-design-eng` | Adding or reviewing animation, gestures, or interface polish |
 
+The skills in `.agents/skills/` are vendored and pinned in `skills-lock.json`, so never edit a copy here.
+
 `/reflect` runs only when the user types its name, and routes what a session taught to the files and checks future agents read. `new-repo` sets up or checks a repository.
 
 ## Local setup

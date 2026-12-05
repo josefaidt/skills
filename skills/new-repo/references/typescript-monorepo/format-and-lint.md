@@ -31,7 +31,13 @@ Examples for the formatting and lint step.
       },
     },
   ],
-  "ignorePatterns": [".claude/worktrees/*", "**/dist/**"],
+  "ignorePatterns": [
+    ".claude/worktrees/*",
+    "**/dist/**",
+    // Skills vendored from other repositories and pinned in skills-lock.json keep upstream's style
+    ".agents/skills/**",
+    ".claude/skills/**",
+  ],
 }
 ```
 
@@ -107,8 +113,8 @@ Four categories carry the config, and the `rules` block lists only where it depa
   "ignorePatterns": [
     ".claude/worktrees/*",
     "**/dist/**",
-    // A skill's scripts sit outside every tsconfig, so type-aware rules would read every value in
-    // them as untyped
+    // Vendored skills keep upstream's style, and their scripts sit outside every tsconfig, so
+    // type-aware rules would read every value in them as untyped
     ".agents/skills/**",
     ".claude/skills/**",
   ],
