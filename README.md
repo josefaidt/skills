@@ -81,22 +81,22 @@ Each skill directory stands alone. A skill never requires another, so any one of
 
 ### Skills
 
-Install every skill for every agent on your computer, such as Claude Code and Codex, with the [skills CLI](https://github.com/vercel-labs/skills):
+Vendor the skills into a repository with the [skills CLI](https://github.com/vercel-labs/skills), run from its root:
 
 ```sh
-npx skills add josefaidt/skills -g -s '*'
+npx skills add josefaidt/skills -a claude-code codex -s '*'
 ```
 
-`npx skills update -g` takes later changes. To install only some skills, name each one with `-s`, such as `-s writing-prose -s writing-typescript`. To pin skills inside one repository instead, leave out `-g`: the CLI copies each skill into `.agents/skills/`, links it into `.claude/skills/`, and pins its source in `skills-lock.json`.
+The CLI copies each skill into `.agents/skills/`, links it into `.claude/skills/`, and pins its source in `skills-lock.json`. Commit them, so every session in the repository loads the same version, including one that sees only the repository, such as a Claude project. `npx skills update -p` takes later changes. To install only some skills, name each one with `-s`, such as `-s writing-prose writing-typescript`.
 
-Claude Code loads a skill in `~/.claude/skills/` over a project skill with the same name, so a project's own copy of one of these skills never loads.
+To install for every project on your computer instead, add `-g`. Claude Code loads a skill in `~/.claude/skills/` over a project skill with the same name, so a global copy hides the copy a repository vendors.
 
 Skills from other repositories install the same way:
 
 ```sh
-npx skills add pbakaus/impeccable -g -s impeccable
-npx skills add emilkowalski/skills -g -s '*'
-npx skills add fabricioctelles/skills -g -s okf-open-knowledge-format
+npx skills add pbakaus/impeccable -a claude-code codex -s impeccable
+npx skills add emilkowalski/skills -a claude-code codex -s '*'
+npx skills add fabricioctelles/skills -a claude-code codex -s okf-open-knowledge-format
 ```
 
 Impeccable installed this way registers none of the hooks its own plugin adds, which run its design checker after every edit. For the hooks, install Impeccable's own plugin with `claude plugin marketplace add pbakaus/impeccable` and `claude plugin install impeccable@impeccable`.

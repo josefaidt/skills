@@ -16,7 +16,7 @@ This step walks through setting up a TypeScript monorepo on Bun workspaces: the 
 | Git hooks | Format and lint check on staged files, and a reinstall after a rebase that changes a dependency | `.git-hooks/` |
 | Claude Code hooks | Setup on session start, format on each edit, and every static check before each turn ends | `.claude/` |
 | GitHub Actions | Every check on each pull request, in one job | `.github/` |
-| Skills | The table that says which skill to load for which work | `AGENTS.md` |
+| Skills | Vendored copies of the skills the project uses, pinned by source, and the table that says which to load for which work | `.agents/skills/`, `skills-lock.json`, `AGENTS.md` |
 
 ## Starting from the template
 
@@ -95,7 +95,17 @@ Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from [ty
 
 ### 8. Skills
 
-The skills are installed once for every project on the user's computer, so the repository holds no copies of them. Neither `AGENTS.md` nor `.claude/settings.json` says how to install or update a skill, and the repository turns on no plugin. Leave a skill out of the Skills table in `AGENTS.md` only with the user's say.
+Vendor the skills the project uses into the repository, so every session loads the same version, including one that sees only the repository, such as a Claude project. Ask the user which skills to include from each source, then run the skills CLI from the repository root once per source:
+
+```sh
+bunx skills add <owner>/<repo> -a claude-code codex -y -s <skill> <skill>
+```
+
+The CLI copies each skill into `.agents/skills/`, links it into `.claude/skills/`, and pins its source and hash in `skills-lock.json`. Naming `codex` with `claude-code` is what puts the copies in `.agents/skills/`, since with `claude-code` alone the CLI copies into `.claude/skills/` instead. Commit all three. The format and lint configs from step 3 ignore both folders, so each copy keeps its upstream style.
+
+Claude Code loads a skill in `~/.claude/skills/` over a project skill with the same name. When the user also has a skill installed globally that the repository vendors, tell them that the global copy wins on their computer.
+
+Neither `AGENTS.md` nor `.claude/settings.json` says how to install or update a skill, and the repository turns on no plugin. Leave a skill out of the Skills table in `AGENTS.md` only with the user's say.
 
 ### 9. The first package
 
