@@ -46,6 +46,11 @@ skills/                     every skill, which the skills CLI installs
     SKILL.md
     references/
     scripts/
+  building-with-effect/     Effect services, layers, runners, and the agent context an Effect project needs
+    SKILL.md
+    references/
+      agent-context.md
+      resources.md
   domain-modeling/          glossary and ADRs
   planning-features/        a feature from an idea to tasks
   coding-standards/         the rule table a reviewer enforces, and how rules are promoted and retired
