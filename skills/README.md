@@ -12,6 +12,7 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 | [`styling-ui`](./styling-ui/) | TypeScript | Styling UI with Tailwind CSS utilities instead of hand-written CSS |
 | [`new-typescript-package`](./new-typescript-package/) | TypeScript | Scaffolding a workspace package or app |
 | [`monorepo`](./monorepo/) | TypeScript | Workspace structure and dependency installs |
+| [`building-with-effect`](./building-with-effect/) | TypeScript | Effect projects: services and layers over AsyncLocalStorage, one runner per entrypoint, Effect's source vendored for agents, and module guides in `.guides/` |
 | [`domain-modeling`](./domain-modeling/) | Design | The glossary and ADRs a project's code and docs share |
 | [`planning-features`](./planning-features/) | Review | A feature from an idea through its RFC and design to tasks and hand checks |
 | [`coding-standards`](./coding-standards/) | Review | The rule table a reviewer enforces, and each rule's lifecycle |
