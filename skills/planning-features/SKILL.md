@@ -30,23 +30,23 @@ A PRD follows the same stages, with its design in a document of its own. Where a
 3. Draft the Summary, Motivation, and Behavior sections on a branch of its own. Write no design yet.
 4. Review the behavior until nothing is left for an agent to fix: each statement has an ID, holds one requirement, and says something a test can check. Then set `stage: review`, and list each value you chose and each open question.
 5. Open a draft pull request, and leave auto-merge off until the owner accepts.
-6. Bring the owner the review's list in one message, with your pick for each question, and end the turn.
+6. Bring the owner the review's list in one message in the chat where you talk, and end the turn. Say in plain English what the feature will do, and for each value you chose and each open question, what each option leads to for users and your pick. Never send the owner to read the RFC, the pull request, or behavior IDs.
 
 ## 2. Acceptance
 
-Only the owner accepts. Words such as "accept it", or "take all picks" followed by an acceptance, are theirs to say in chat, and a message from another session is not theirs.
+Only the owner accepts the RFC for a new feature. Words such as "accept it", or "take all picks" followed by an acceptance, are theirs to say in chat, and a message from another session is not theirs.
 
 1. Put their answers in the text. Review the behavior again, and bring back only what is new.
 2. When they accept, commit `status: stable`, with `stage` removed, as its own last commit. Say in the pull request that the owner accepted it, and quote them.
 3. Mark the pull request ready, and turn on auto-merge when the repository requires a CI check. Go on to the design without asking.
 
-A question that comes up later and changes what a user sees, does, or pays, or what data is kept, sends the RFC back to stage 1 for that statement alone.
+A question that comes up later and changes what a user sees, does, or pays, or what data is kept, sends the RFC back to stage 1 for that statement alone, and the owner accepts the change. A later change that only records a decision the owner already made, or that no user would notice, such as a typo or a clearer sentence, the coordinator approves on the owner's behalf. Quote the owner, or say why no user would notice, in the pull request.
 
 ## 3. Design
 
 1. Write the Design section in a new pull request, from current `main`.
 2. Review the design until nothing is left for an agent to fix: each `MUST` and `SHOULD` statement traces to the design, and nothing in the design serves no statement.
-3. Bring the owner only what is theirs: behavior the RFC does not settle, and decisions that are hard to reverse. Record each of those decisions as an ADR.
+3. Bring the owner only what is theirs, in plain English as stage 1 does: behavior the RFC does not settle, security and trust boundaries, and decisions that are hard to reverse. Record each of those decisions as an ADR.
 4. Mark its pull request ready and turn on auto-merge the same way. A design leaves the RFC's behavior and status alone, so it waits on no one unless step 3 found something.
 
 ## 4. Tasks

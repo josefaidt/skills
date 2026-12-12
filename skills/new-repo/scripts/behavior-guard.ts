@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 /*
-  Fails when a change would alter approved behavior without the maintainer approving it.
+  Fails when a change would alter approved behavior without an approval, from the maintainer or
+  from a coordinator on their behalf.
 
   For each RFC this branch changes, compared with where it branched from the base ref:
   - An RFC is accepted when its status is `stable`, with or without `stage: implemented`, and a
@@ -8,7 +9,7 @@
   - When the RFC was accepted and its Behavior section changed, the branch must end with the RFC
     pending, waiting on the maintainer, or accepted again through a commit that moves the status
     from `draft` to `stable` after the last commit that changed the Behavior section. That commit
-    is the maintainer's approval, so nothing may change the behavior after it.
+    is the approval, so nothing may change the behavior after it.
   - Pending means `status: draft` with `stage: review`.
   - When the branch ends with the RFC accepted, its Open questions section holds no question, since
     the maintainer cannot accept behavior that is still undecided.
@@ -203,12 +204,12 @@ const check = (change: Change, mergeBase: string): string[] => {
       )
       if (!approval) {
         problems.push(
-          `${path}: the Behavior section changed on an ${state(before)} RFC without an approval. Set its status to draft with stage: review, and the maintainer approves by committing status: stable and removing stage in a later commit.`,
+          `${path}: the Behavior section changed on an ${state(before)} RFC without an approval. Set its status to draft with stage: review, and the approver commits status: stable and removes stage in a later commit.`,
         )
       }
     } else if (!pending(head)) {
       problems.push(
-        `${path}: the Behavior section changed on an ${state(before)} RFC. Set its status to draft with stage: review so the maintainer approves the change.`,
+        `${path}: the Behavior section changed on an ${state(before)} RFC. Set its status to draft with stage: review so the change gets approved.`,
       )
     }
   }

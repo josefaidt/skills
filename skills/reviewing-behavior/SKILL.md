@@ -5,7 +5,7 @@ description: "Check an RFC's or PRD's behavior before the maintainer reads it. U
 
 # Reviewing behavior
 
-The maintainer approves what a feature does, and nothing else in the loop can. This review makes sure that when the maintainer reads an RFC's Motivation and Behavior sections, or a PRD's stories, the only question left is whether these are the right behaviors. Everything an agent can fix gets fixed first, and every decision the author made on the maintainer's behalf is put where the maintainer will see it.
+The maintainer approves what a new feature does, and every later change a user would notice. A coordinator may approve, on the maintainer's behalf, a later change that only records the maintainer's decision or that no user would notice, and says which in the pull request. This review makes sure that when the maintainer reads an RFC's Motivation and Behavior sections, or a PRD's stories, the only question left is whether these are the right behaviors. Everything an agent can fix gets fixed first, and every decision the author made on the maintainer's behalf is put where the maintainer will see it.
 
 Prose style is the author's own sweep under the writing guide, not this review's job.
 
@@ -38,10 +38,10 @@ These need a call the author cannot make. Add each to the Open questions section
 
 ## Report
 
-When the agent-fixable checks pass, set `stage: review` on an RFC, which stays `status: draft`, in the same pull request and post this, so the maintainer reads the decisions before the document:
+When the agent-fixable checks pass, set `stage: review` on an RFC, which stays `status: draft`, in the same pull request and post this as a comment on it, so every session reads the decisions before the document:
 
 ```markdown
-**Ready for you:** docs/rfcs/password-reset.md (`RESET`)
+**Ready for review:** docs/rfcs/password-reset.md (`RESET`)
 
 ### Values I chose
 
@@ -58,3 +58,5 @@ When the agent-fixable checks pass, set `stage: review` on an RFC, which stays `
 ```
 
 Leave out the fixes the agent made. The diff holds them. When nothing needs the maintainer beyond reading the behavior, say so in one line.
+
+The comment is the record, not the message to the maintainer. Bring the maintainer the same decisions in plain English in the chat where you talk: what the feature will do, what each option leads to for users, and your pick, with no IDs and no link to read first.

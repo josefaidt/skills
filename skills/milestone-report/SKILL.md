@@ -31,7 +31,7 @@ Leave out findings that were fixed, advisory findings that merged unfixed on a r
 
 ## Shape
 
-Use plain words and short sentences, as one person catching another up. Put a few words beside every rule or behavior ID, as in "`RESET-3.2` (a used link is rejected)".
+Use plain words and short sentences, as one person catching another up. Describe each rule or behavior in plain words, as in "a used reset link is rejected", and leave its ID out, since the user should never need to open a document to follow the report. Keep the IDs in the record you leave on GitHub.
 
 1. One sentence naming how many calls wait on the user, or saying none do.
 2. What shipped, in at most three lines, named the way the user knows each feature.

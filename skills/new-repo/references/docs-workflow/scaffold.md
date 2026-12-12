@@ -9,16 +9,16 @@ The `AGENTS.md` sections and CI steps below call the scripts as `bun run docs:gu
 ```markdown
 ## Requirements and design
 
-Each feature is an RFC in `docs/rfcs/<feature>.md`, holding its motivation, its behavior as `MUST`, `SHOULD`, and `MAY` statements with IDs such as `RESET-3.2`, and its design. Load `writing-prose` to write one. The maintainer approves the behavior, and agents own the design.
+Each feature is an RFC in `docs/rfcs/<feature>.md`, holding its motivation, its behavior as `MUST`, `SHOULD`, and `MAY` statements with IDs such as `RESET-3.2`, and its design. Load `writing-prose` to write one. The maintainer approves the behavior of a new feature and every change a user would notice. The coordinator approves, on the maintainer's behalf, a change that only records the maintainer's decision or that no user would notice, as `coordinating-sessions` sets out. Agents own the design.
 
 | Status | Who acts | What happens |
 | :-- | :-- | :-- |
 | `draft` | Agent | Writes the Summary, Motivation, and Behavior sections in a pull request, runs `reviewing-behavior` until it comes back clean, then sets `stage: review` |
-| `draft` with `stage: review` | Maintainer | Reads the review comment and the behavior. The RFC stays a draft until the maintainer approves it by committing `status: stable` and removing `stage` as the last change to the behavior, then merging |
+| `draft` with `stage: review` | Maintainer, or the coordinator for the changes above | Hears the decisions in plain English in chat. The RFC stays a draft until the approver commits `status: stable` and removes `stage` as the last change to the behavior, then merges |
 | `stable` | Agent | Writes the Design section in a new pull request, runs `reviewing-design` until it comes back clean, then cuts tasks from it with `working-with-issues` |
 | `stable` with `stage: implemented` | Agent | Set once every `MUST` statement has shipped with a test |
 
-- A change to the Behavior section of a `stable` RFC sets its status back to `draft` with `stage: review` in the same pull request, and the maintainer approves it there the same way. `bun run docs:guard` fails a pull request whose behavior changed after the last move from `draft` to `stable`. A dropped or replaced RFC is never deleted, and never retyped so it stops reading as an RFC. It gets `status: deprecated`, plus `superseded-by` when another RFC replaces it.
+- A change to the Behavior section of a `stable` RFC sets its status back to `draft` with `stage: review` in the same pull request, and it is approved there the same way. `bun run docs:guard` fails a pull request whose behavior changed after the last move from `draft` to `stable`. A dropped or replaced RFC is never deleted, and never retyped so it stops reading as an RFC. It gets `status: deprecated`, plus `superseded-by` when another RFC replaces it.
 - A test names each behavior it covers by ID. In TypeScript the ID opens the title, as in `test("RESET-3.2 rejects a used link", ...)`. In Rust it opens the function name in snake_case, as in `fn reset_3_2_rejects_a_used_link()`, and a test that covers a second behavior names it in a doc comment above the function, as in `/// Also covers RESET-3.3.` `bun run docs:coverage` lists every untested behavior, and fails when a `MUST` in an RFC with `stage: implemented` has no test. Code review blocks a pull request that claims a `MUST` with no test.
 - Every document in `docs/` is an [OKF v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format) concept: frontmatter with a `type` such as `RFC`, `PRD`, `Design Document`, or `ADR`, a `title`, and a one-sentence `description`, above the workflow's own keys. Never name a document `index.md` or `log.md`, which OKF reserves. `writing-prose` has the rules.
 - `planning-features` runs these steps for a feature, from whichever one it has reached. Code review loads `reviewing-code`. A milestone ends with `milestone-report`.
