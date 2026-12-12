@@ -22,7 +22,7 @@ The reflecting session saw one task. The coordinator sees the whole effort, so i
 | It contradicts nothing | Search the repository's steering file, contributing guide, standards, design documents, decision records, and skills for the same topic. A line that disagrees with any of them, or with a decision the owner made, is rewritten to agree or dropped |
 | It goes with the grain | It follows the conventions the repository already uses and the reasons recorded for them. A lesson that pulls toward a pattern the project rejected on purpose is dropped, however well it worked elsewhere |
 | It breaks nothing | Run a proposed check or lint rule against the whole tree, and a proposed hook once. A check that flags existing code ships with those fixes in the same change. Search the code for what a written rule forbids: scope the rule so it doesn't ban code that is right, and file a task for each place that breaks it |
-| It lands in the right place | A lesson one repository needs goes in that repository's docs. A change to a shared skill goes to the skill's source repository, with nothing private from this one. An owner document's text is the owner's |
+| It lands in the right place | A lesson one repository needs goes in that repository's docs. A change to a shared skill goes to the skill's source repository, with nothing private from this one. An owner document changes only as `SKILL.md` sets out under "Owner documents" |
 | It earns its place | Weigh what the miss cost and how often it will recur against what the change costs to keep. A line in a file every session loads costs every session |
 | The sessions agree | Merge the same lesson from several sessions into one proposal. When two sessions propose different fixes for one problem, pick one and say why |
 
@@ -30,14 +30,14 @@ Add the coordinator's own lessons, such as errors in its briefs that a session c
 
 ## 3. Bring the owner one batch
 
-Write one message. For each proposal, give:
+Write one message in the chat where the owner talks to the coordinator, in plain English. For each proposal, give:
 
 1. Take or skip, as your recommendation.
 2. The problem, and what it cost.
 3. The file, and the exact wording or check.
 4. What could go wrong, and what you checked to rule it out.
 
-Then list each proposal you or a session dropped, in a line each with its reason, including those where you overruled a session, so the owner can bring one back. Ask the decisions together in one question dialog.
+Then list each proposal you or a session dropped, in a line each with its reason, including those where you overruled a session, so the owner can bring one back. Ask for the decisions in the same message, so the owner can answer or talk them through there. Never replace the message with a card or link that only says where to look.
 
 ## 4. Apply what the owner approves
 

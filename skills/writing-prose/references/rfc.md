@@ -59,7 +59,7 @@ An RFC moves through six states. `status` holds the OKF value, and `stage` narro
 | Withdrawn | `deprecated` | none | Dropped before it shipped. The file stays, so its IDs are never reused |
 | Superseded | `deprecated` | none | Replaced. Add `superseded-by` with the new RFC's path |
 
-A change to the Behavior section of an accepted or implemented RFC sets it back to `status: draft` with `stage: review` in the same pull request, so the change reaches the maintainer. Fixing a typo is still a change. The maintainer approves it in that pull request by committing `status: stable` and removing `stage` after the last change to the behavior, and the behavior guard fails a pull request whose behavior changed after that commit. An amended implemented RFC returns to accepted, and gets `stage: implemented` again once its new `MUST` statements have tests.
+A change to the Behavior section of an accepted or implemented RFC sets it back to `status: draft` with `stage: review` in the same pull request, so the change gets approved. Fixing a typo is still a change. The maintainer approves a change a user would notice. A coordinator may approve one that only records the maintainer's decision, quoting them, or that no user would notice. Either approves it in that pull request by committing `status: stable` and removing `stage` after the last change to the behavior, and the behavior guard fails a pull request whose behavior changed after that commit. An amended implemented RFC returns to accepted, and gets `stage: implemented` again once its new `MUST` statements have tests.
 
 The scripts still read the statuses this workflow used before it adopted OKF, so an older RFC with `status: accepted` keeps passing until it is migrated.
 
