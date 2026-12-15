@@ -7,6 +7,8 @@ description: "Check an RFC's or PRD's behavior before the maintainer reads it. U
 
 The maintainer approves what a new feature does, and every later change a user would notice. A coordinator may approve, on the maintainer's behalf, a later change that only records the maintainer's decision or that no user would notice, and says which in the pull request. This review makes sure that when the maintainer reads an RFC's Motivation and Behavior sections, or a PRD's stories, the only question left is whether these are the right behaviors. Everything an agent can fix gets fixed first, and every decision the author made on the maintainer's behalf is put where the maintainer will see it.
 
+Where `AGENTS.md` gives sessions a standing approval, the author accepts the behavior on the maintainer's behalf once this review is clean, so this review is the last check. Settle each check that would go to the maintainer with your recommendation, in the text, and list it in the report as a pick rather than a question.
+
 Prose style is the author's own sweep under the writing guide, not this review's job.
 
 ## Inputs
@@ -59,4 +61,4 @@ When the agent-fixable checks pass, set `stage: review` on an RFC, which stays `
 
 Leave out the fixes the agent made. The diff holds them. When nothing needs the maintainer beyond reading the behavior, say so in one line.
 
-The comment is the record, not the message to the maintainer. Bring the maintainer the same decisions in plain English in the chat where you talk: what the feature will do, what each option leads to for users, and your pick, with no IDs and no link to read first.
+The comment is the record, not the message to the maintainer. Under a standing approval, tell the maintainer in a line or two what the feature will do and the picks you made, and ask nothing. Otherwise bring the maintainer the same decisions in plain English in the chat where you talk: what the feature will do, what each option leads to for users, and your pick, with no IDs and no link to read first.

@@ -82,14 +82,18 @@ Keep going between waves without waiting to be told. The harness wakes the coord
 
 ## Owner documents
 
-Owner documents are the ones `AGENTS.md` lists: typically the vision, an RFC's behavior and status, ADRs, and the glossary. The coordinator approves a change to one on the owner's behalf when the change does one of these. A task session never does, and leaves owner documents to the coordinator.
+Owner documents are the ones `AGENTS.md` lists: typically the vision, an RFC's behavior and status, ADRs, and the glossary. The coordinator approves a change to one on the owner's behalf when the change does one of these. Without a standing approval, a task session never does, and leaves owner documents to the coordinator.
 
 1. **It records a decision the owner already made.** Quote the owner's words in the pull request body as the record.
 2. **It is routine and changes nothing a user would notice**, such as a typo, a clearer sentence that keeps the meaning, or a term the glossary already settled. Say in the pull request body why no user would notice.
 
+**A standing approval.** When `AGENTS.md` says that sessions accept their own work, RFCs included, the owner has approved in advance every change it covers. Any session, a task session included, commits that approval itself and quotes the rule, and the list of what `AGENTS.md` still keeps for the owner replaces the next section. Never bring the owner an approval the rule already gives.
+
 Everything else in an owner document waits on the owner, as the next section lists. When you can't tell whether a user would notice, the change is the owner's. Commit an approval, such as an RFC's `status: stable`, in its own commit, and say in the pull request body who approved it: the owner, quoted, or the coordinator, with which of the two reasons applies. Then it merges like any other change.
 
 ## What waits on the owner
+
+When `AGENTS.md` gives a standing approval, only what it keeps for the owner waits on them. Otherwise:
 
 1. **A new effort**, such as a milestone or the RFC for a new feature, and starting any effort the owner has not started. Propose it as a session the owner starts.
 2. **A change users would notice**, meaning what a user sees, does, or pays, or what data the product keeps, including a behavior question no statement settles. Design reviews and code reviews turn these up mid-effort.
@@ -157,7 +161,7 @@ When the last task merges, report the calls the effort leaves for the owner, suc
 
 Anything that waits on the owner past the turn that raised it goes in GitHub, where every session can read it, never only in chat or memory:
 
-- A behavior question is a `kind:decision` issue with `status:needs-human`, and your pick in its body.
+- A behavior question is a `kind:decision` issue with `status:needs-human`, and your pick in its body. Under a standing approval, the session takes its pick and records it in the RFC, and no issue waits on the owner.
 - A hand check is an item in the feature's `status:needs-human` hand-check issue, with what to do and what should happen. File that issue when the feature has none. Close it when the owner reports each item done.
 - An approval the owner owes is a comment on its pull request with the proposed text, for sessions to read. The owner hears about it in chat, never through the comment.
 

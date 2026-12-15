@@ -32,7 +32,7 @@ Every pull request merges by auto-merge, and the session that opened it turns it
 
 Keep the pull request a draft, with auto-merge off, while any of these holds:
 
-- It changes an owner document, such as an RFC's behavior, and the owner has not approved the wording.
+- It changes an owner document, such as an RFC's behavior, and the wording is not yet approved, by the owner or by a standing approval in `AGENTS.md` that the session has committed.
 - A finding from its review is open.
 - It needs a check only a person can make before the change is safe on `main`.
 
