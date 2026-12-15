@@ -12,7 +12,7 @@ Milestones are releases or efforts, and every open issue sits in exactly one.
 | Task | One pull request's worth of work | `kind:task`, or `kind:bug` or `kind:security` for a defect | An imperative: `Expire reset links after 30 minutes` |
 | Decision | A question answered before tasks can proceed | `kind:decision`, plus `status:needs-human` on a behavior question | Starts with `Decide` |
 
-A tracker links its RFC and holds no requirements. A task with sub-issues is a parent: it keeps its kind, drops its size, and takes a noun phrase. GitHub's sub-issue links form the tree. A behavior question, meaning one about what a user sees, does, or pays, or what data the product keeps, belongs to the owner. A design question belongs to an agent, and the session that hits one answers it in the design.
+A tracker links its RFC and holds no requirements. A task with sub-issues is a parent: it keeps its kind, drops its size, and takes a noun phrase. GitHub's sub-issue links form the tree. A behavior question, meaning one about what a user sees, does, or pays, or what data the product keeps, belongs to the owner, unless `AGENTS.md` gives sessions a standing approval. Then the session that hits it answers it with its recommendation in the RFC, and files no decision. A design question belongs to an agent, and the session that hits one answers it in the design.
 
 ## Labels and titles
 

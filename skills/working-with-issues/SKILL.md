@@ -51,7 +51,7 @@ A task that fails the bar goes to the most capable model or a person, whatever i
 Sort each finding the work turns up before writing it down anywhere, without asking the user.
 
 1. Fix it in this pull request when the issue's statements or `Done when` need it, or when it sits in a file the pull request already changes and fits the task's size.
-2. When it shows that an RFC or the issue is wrong or silent, file one decision issue, with `status:needs-human` only when the answer is behavior. When the gap blocks the `Done when`, stop instead.
+2. When it shows that an RFC or the issue is wrong or silent, file one decision issue, with `status:needs-human` only when the answer is behavior. When the gap blocks the `Done when`, stop instead. Under a standing approval in `AGENTS.md`, settle a behavior gap in the RFC yourself instead: write the statement with your recommendation, then commit `status: stable` and remove `stage` in a commit of its own that quotes the rule.
 3. File anything else outside the scope yourself, under the effort it belongs to, including a security fix a review turns up in merged code. When an open task that no session has started changes the same files, add the finding to that task's body rather than filing a new one. Ask first only when it adds behavior no RFC asks for.
 4. Drop a nit that changes no behavior.
 

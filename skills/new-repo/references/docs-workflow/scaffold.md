@@ -24,6 +24,12 @@ Each feature is an RFC in `docs/rfcs/<feature>.md`, holding its motivation, its 
 - `planning-features` runs these steps for a feature, from whichever one it has reached. Code review loads `reviewing-code`. A milestone ends with `milestone-report`.
 ```
 
+When the maintainer wants sessions to accept their own RFCs, add a standing approval to that section, in the maintainer's words where they gave them, and name the few things still kept for the maintainer:
+
+```markdown
+**Standing approval.** The maintainer approves in advance every RFC and every change to an RFC's behavior that a session writes ("<the maintainer's words>", <date>). The session that writes one accepts it itself: once `reviewing-behavior` comes back clean, it takes its own recommendation on each open question, commits `status: stable` and removes `stage` in a commit of its own that quotes this rule, and merges once checks pass. This is the maintainer's approval, recorded, and not a session approving itself. Only these wait on the maintainer: <the short list>.
+```
+
 ## `AGENTS.md` section, PRD workflow
 
 ```markdown
