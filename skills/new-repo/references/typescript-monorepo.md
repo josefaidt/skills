@@ -62,10 +62,11 @@ oxlint runs type-aware through `oxlint-tsgolint`, which reads each package's `ts
 
 ### 4. Commits and git hooks
 
-Write `.commitlintrc.json` and the three hooks in `.git-hooks/` from [typescript-monorepo/git-hooks.md](typescript-monorepo/git-hooks.md), and make the hooks executable.
+Write `.commitlintrc.json` and the four hooks in `.git-hooks/` from [typescript-monorepo/git-hooks.md](typescript-monorepo/git-hooks.md), and make the hooks executable.
 
 - `pre-commit` checks the formatting and lint of what is staged, so a file with unstaged edits is checked as it will be committed.
 - `commit-msg` runs commitlint, which holds each message to Conventional Commits.
+- `pre-push` runs the type check and the tests of each workspace the branch touches, only when an agent pushes, so an agent without Claude Code's hooks still hears of a failure before CI does.
 - `post-rewrite` runs `bun ci` after a rebase that changed `bun.lock` or a `package.json`, since nothing else reinstalls mid-session.
 
 ### 5. The setup script

@@ -57,7 +57,7 @@ The skills in `.agents/skills/` are vendored and pinned in `skills-lock.json`, s
 
 Search the tree with `git grep`, which never opens a gitignored file such as `.env.local`.
 
-Claude Code hooks may run the static checks for you. A `PostToolUse` hook formats each file an `Edit` or `Write` changes, and a `Stop` hook formats, lints, and type checks everything the turn changed and hands any failure back before the turn can end. When the hooks run, fix what they report rather than running the checks again to confirm an edit. A session without them, such as a cloud session started above the checkout, or Codex, runs `bun run fmt`, `bun run lint`, and `bun run typecheck` before it finishes. Tests are not part of the hooks, so run the ones a change needs.
+Claude Code hooks may run the static checks for you. A `PostToolUse` hook formats each file an `Edit` or `Write` changes, and a `Stop` hook formats, lints, and type checks everything the turn changed and hands any failure back before the turn can end. When the hooks run, fix what they report rather than running the checks again to confirm an edit. Wherever git runs, the `pre-commit` hook formats and lints each commit, and when an agent pushes, the `pre-push` hook type checks and runs the tests of each workspace the branch touches. Fix what a hook reports rather than running the checks again by hand. Run the tests a change needs before you push, since the Claude Code hooks don't run them.
 
 ## Project structure
 
