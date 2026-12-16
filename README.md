@@ -138,6 +138,12 @@ CI runs the format check, the linter, and `check-skills` on each pull request an
 
 Tool versions are pinned in the root `package.json` catalog. Reference them from a workspace package with `"oxlint": "catalog:"` rather than a literal version.
 
+## GitHub calls use the REST API
+
+Every GitHub call in the skills goes through `gh api` and GitHub's REST API, never `gh pr`, `gh issue`, `gh run`, or `gh api graphql`. Claude Code's cloud sessions, which run project threads and scheduled tasks, send GitHub traffic through a proxy that allows only REST. It refuses the porcelain commands and GraphQL, so a skill written with them fails in those sessions. REST works in a local terminal too, so one command serves both.
+
+Three steps have no REST endpoint: marking a draft ready, turning auto-merge on or off, and listing or resolving review threads. For those, a skill gives the cloud session's own route under `repos/<owner>/<repo>/pulls/<n>/ccr/`, and the `gh` command to use elsewhere. `opening-pull-requests/references/commands.md` has the full table. A cloud session's refusal message names the routes it offers, so check it when a route changes.
+
 ## Adding a skill
 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. The `name` must match the directory.
