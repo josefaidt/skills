@@ -1,6 +1,13 @@
 # Labels
 
-The label set every repository gets. Create or update each with `gh label create <name> --repo <owner>/<repo> --color <color> --description "<description>" --force`.
+The label set every repository gets. Update each label that exists, and create each one that doesn't.
+
+```sh
+# Update; a 404 means the label doesn't exist yet
+gh api -X PATCH repos/<owner>/<repo>/labels/<name> -f color=<color> -f description='<description>'
+# Create
+gh api repos/<owner>/<repo>/labels -f name=<name> -f color=<color> -f description='<description>'
+```
 
 ## Kind
 

@@ -6,8 +6,8 @@ Every step is an outward change to the user's repository, so show the user the s
 
 ## Before you start
 
-1. Resolve the repository: the one the user named, or `gh repo view --json nameWithOwner --jq .nameWithOwner` in the current checkout. Stop if `gh auth status` fails or the user can't administer it, as `gh api repos/<owner>/<repo> --jq .permissions.admin` shows.
-2. Read what exists: `gh api repos/<owner>/<repo>`, `gh label list --repo <owner>/<repo> --limit 200`, `gh api 'repos/<owner>/<repo>/milestones?state=all'`, and `git ls-remote --heads origin`. Report what differs from each step below before changing anything.
+1. Resolve the repository: the one the user named, or the one `git remote get-url origin` names in the current checkout. Stop if `gh api user` fails or the user can't administer it, as `gh api repos/<owner>/<repo> --jq .permissions.admin` shows.
+2. Read what exists: `gh api repos/<owner>/<repo>`, `gh api 'repos/<owner>/<repo>/labels?per_page=100'`, `gh api 'repos/<owner>/<repo>/milestones?state=all'`, and `git ls-remote --heads origin`. Report what differs from each step below before changing anything.
 
 ## Steps
 
@@ -28,7 +28,7 @@ gh api -X PATCH repos/<owner>/<repo> \
   -f squash_merge_commit_title=COMMIT_OR_PR_TITLE -f squash_merge_commit_message=COMMIT_MESSAGES
 ```
 
-A squash keeps one commit per pull request on `main`, which is what a reviewer and `git log` read. Every pull request then merges by auto-merge, which waits for the checks the next step requires. Without a required check there is nothing to wait for, and `gh pr merge --auto` merges at once, so leave auto-merge unused until the next step is done.
+A squash keeps one commit per pull request on `main`, which is what a reviewer and `git log` read. Every pull request then merges by auto-merge, which waits for the checks the next step requires. Without a required check there is nothing to wait for, and auto-merge merges at once, so leave auto-merge unused until the next step is done.
 
 ### 3. CI and branch protection
 
@@ -53,7 +53,7 @@ JSON
 
 ### 4. Labels
 
-Create the label set in [labels.md](labels.md) with `gh label create --force`, which updates a label that already exists instead of failing. Leave every other label alone, and list any that overlap a label in the set, such as `bug` beside `kind:bug`, for the user to merge or delete.
+Create the label set in [labels.md](labels.md) with the calls it gives, which update a label that already exists instead of creating a second. Leave every other label alone, and list any that overlap a label in the set, such as `bug` beside `kind:bug`, for the user to merge or delete.
 
 The labels do three jobs: `kind:` says what an issue is, `priority:` orders it, and `size:` says how much reasoning it leaves its session, which picks the model a coordinator starts it on. `status:needs-human` marks work an agent must not pick up. Add `area:` labels only for the busiest folders, one per folder, from what `git log --stat` shows changes most, and ask the user before adding more than a few.
 

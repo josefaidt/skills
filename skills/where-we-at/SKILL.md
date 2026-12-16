@@ -10,7 +10,7 @@ Assume the user remembers their last message of substance and nothing after it. 
 Keep this turn read-only. Do not change code, start anything, or post anything. Check the current state before you describe it, rather than answering from memory:
 
 1. Each pull request, CI run, and session this chat touched.
-2. In a repository with an `Issues and sessions` section in `AGENTS.md`, each open `status:needs-human` issue (`gh issue list --label status:needs-human`) and each open pull request.
+2. In a repository with an `Issues and sessions` section in `AGENTS.md`, each open `status:needs-human` issue (`gh api 'repos/<owner>/<repo>/issues?labels=status:needs-human&state=open'`) and each open pull request.
 3. The session's own list of what is left, such as a plan or a memory file.
 
 Leave out a source the question does not reach, such as GitHub for a chat that never touched it.

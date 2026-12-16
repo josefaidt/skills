@@ -18,7 +18,7 @@ Read the repository and print this table with a status for each row: done, partl
 | Tooling, Rust | `Cargo.toml`, and CI that runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test` | No reference yet. Set these up by hand, with the CI rules in [references/github.md](references/github.md) |
 | CI | A workflow that runs every check on each pull request and each push to `main` | The tooling step, or [references/github.md](references/github.md) |
 | **Required check** | `gh api repos/<owner>/<repo>/branches/main --jq .protection.required_status_checks.contexts`, or a ruleset from `gh api repos/<owner>/<repo>/rules/branches/main` | [references/github.md](references/github.md) |
-| Merge settings and labels | `gh api repos/<owner>/<repo>` and `gh label list` | [references/github.md](references/github.md) |
+| Merge settings and labels | `gh api repos/<owner>/<repo>` and `gh api 'repos/<owner>/<repo>/labels?per_page=100'` | [references/github.md](references/github.md) |
 | Issues and sessions | That section in `AGENTS.md` | [references/github.md](references/github.md) |
 | Feature docs | A `Requirements and design` section in `AGENTS.md` | [references/docs-workflow.md](references/docs-workflow.md) |
 
