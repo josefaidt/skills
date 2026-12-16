@@ -18,7 +18,7 @@ description: { One sentence on what was decided }
 
 That is the whole template, and an ADR can be a single paragraph. Its value lies in recording that a decision was made and why.
 
-The frontmatter makes the ADR a concept in the repository's docs bundle, in the [Open Knowledge Format](https://github.com/GoogleCloudPlatform/open-knowledge-format) (OKF) v0.2. Its `type` is always `ADR`, and its `title` and `description` let a listing show the decision without opening the file. OKF reserves `index.md` and `log.md`, which a slug never produces, since every ADR filename starts with its number.
+The frontmatter makes the ADR a concept in the repository's docs bundle, in the [Open Knowledge Format](https://github.com/GoogleCloudPlatform/open-knowledge-format) (OKF) v0.2. Its `type` is `ADR`, unless the repository's existing ADRs or its docs check use another value, such as `type: reference` with an `adr` tag. Then write theirs. Its `title` and `description` let a listing show the decision without opening the file. OKF reserves `index.md` and `log.md`, which a slug never produces, since every ADR filename starts with its number.
 
 ## Optional sections
 

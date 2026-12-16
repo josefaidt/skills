@@ -7,7 +7,7 @@ description: Keep CODING_STANDARDS.md, the table of rules a code reviewer enforc
 
 `CODING_STANDARDS.md` is the list of judgment calls a reviewer enforces in one repository. A reviewer reads it in one pass and cites a rule by its ID, so each finding can be counted, and a rule earns its place by the findings it produces. Keep it short. Every rule costs review time on every pull request, and a rule nobody trusts teaches agents to ignore all of them.
 
-The format is in [references/format.md](references/format.md). Auditing a repository that already has scattered checks is in [references/audit.md](references/audit.md).
+The format is in [references/format.md](references/format.md). It applies to a new file. When `CODING_STANDARDS.md` already exists, keep its format, its levels, and its severity or status names, and map the terms below onto them. Auditing a repository that already has scattered checks is in [references/audit.md](references/audit.md).
 
 ## What earns a rule
 
@@ -15,7 +15,7 @@ A rule is a judgment call that a reviewer can make from a diff, such as "every q
 
 | The correction | Goes to |
 | :-- | :-- |
-| A fixed pattern a tool can match, such as a banned import or a file name shape | A lint rule, hook, or CI job. Never a row here, since a tool checks it on every edit |
+| A fixed pattern a tool can match, such as a banned import, a file name shape, a package's exports, or a relative path across workspaces | A lint rule, a `check-*` script, a hook, or a CI job. Never a row here, since a tool checks it on every edit. When auditing, mark an existing row that a tool could check, and propose the check |
 | A question about what the product does | The requirements document |
 | A preference with no failure behind it | Nowhere. Without a bug, a review comment, or a cost you can name, it is not a standard |
 | A rule only one file or module needs | A test or a type in that module, which fails where the rule breaks |
@@ -28,6 +28,7 @@ Before adding a rule, search the table and the lint config for one that already 
 - Give it an ID of the form `<area>/<name>` in lowercase kebab case, such as `tenancy/scoped-queries`. The area groups related rules and names the detail file. An ID is never reused or renamed, since findings and history point at it.
 - State the rule in one sentence that names the violation a reviewer would see in a diff. "Session tokens never appear in logs, errors, or telemetry" can be checked. "Handle secrets carefully" cannot.
 - Set the level with RFC 2119 meaning. `MUST` means a violation is a defect, and no pull request can claim an exception to it. When a case keeps coming up that a `MUST` rule should allow, change the rule, such as with a "Not a violation" case in its detail file. `SHOULD` means a violation needs a reason the reviewer can read in the pull request.
+- Say what is not a violation from the first version, in the rule or its detail file. A rule with no limit gets over-applied, and each narrowing afterward costs a round of reviews.
 - Link a detail file only when the rule needs rationale, examples, or edge cases to judge. Most rules need none.
 
 ## Status

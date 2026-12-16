@@ -9,7 +9,7 @@ The maintainer approves what a new feature does, and every later change a user w
 
 Where `AGENTS.md` gives sessions a standing approval, the author accepts the behavior on the maintainer's behalf once this review is clean, so this review is the last check. Settle each check that would go to the maintainer with your recommendation, in the text, and list it in the report as a pick rather than a question.
 
-Prose style is the author's own sweep under the writing guide, not this review's job.
+Prose style is the author's own sweep under the writing guide, not this review's job. Where the repository's docs use other status words or document types, as an existing document or its docs check shows, write the repository's words for the ones this skill names.
 
 ## Inputs
 

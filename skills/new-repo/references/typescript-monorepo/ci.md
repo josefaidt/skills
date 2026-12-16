@@ -53,6 +53,15 @@ jobs:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup
 
+      # The commit-msg hook never sees a pull request title, which becomes the squash commit's
+      # header with " (#<number>)" after it, so check the header as it will land
+      - name: Pull request title
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: printf '%s (#%s)\n' "$TITLE" "$NUMBER" | bun x commitlint
+
       - name: Format check
         if: ${{ !cancelled() }}
         run: bun run fmt:check

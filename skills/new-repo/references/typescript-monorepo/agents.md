@@ -11,7 +11,7 @@ Replace the placeholder under "What this is" with one paragraph saying what the 
 
 Guidance for coding agents working in this repository. `CLAUDE.md` is a symlink to this file, so Claude Code, Codex, and anything else reading `AGENTS.md` all get the same instructions. Edit this file, never the symlink.
 
-This file holds what every session needs before it picks a skill, plus pointers. A rule that matters for one kind of task goes in the skill or document that governs that task.
+This file holds what every session needs before it picks a skill, plus pointers. A rule that matters for one kind of task goes in the skill or document that governs that task. A skill or doc never copies a fact a source file declares, such as a worker, a binding, a port, a route, or a script. It names the file that declares it, or a command that prints it.
 
 `README.md` is the human-facing entry point. When onboarding someone, point them at it and `bun run setup`, since `scripts/setup.sh` is the single source of truth for what a checkout needs.
 
@@ -47,7 +47,7 @@ Load the matching skill before starting the work it covers.
 | `impeccable` | Designing, polishing, or critiquing UI |
 | Emil Kowalski's skills, such as `animate` and `emil-design-eng` | Adding or reviewing animation, gestures, or interface polish |
 
-The skills in `.agents/skills/` are vendored and pinned in `skills-lock.json`, so never edit a copy here.
+The skills in `.agents/skills/` are vendored and pinned in `skills-lock.json`, so never edit a copy here. <When a skill or doc of this repository replaces one of these for its task, say so here once, such as "Load `<repository skill>` in place of `<vendored skill>`." Otherwise delete this sentence.>
 
 `/reflect` runs only when the user types its name, and routes what a session taught to the files and checks future agents read. `new-repo` sets up or checks a repository.
 
@@ -57,7 +57,7 @@ The skills in `.agents/skills/` are vendored and pinned in `skills-lock.json`, s
 
 Search the tree with `git grep`, which never opens a gitignored file such as `.env.local`.
 
-Hooks run the static checks, so a Claude Code session never spends a tool call on them. A `PostToolUse` hook formats each file an `Edit` or `Write` changes, and a `Stop` hook formats, lints, and type checks everything the turn changed and hands any failure back before the turn can end. Do not run the formatter, the linter, or the type checker to confirm an edit; when the hook blocks, fix what it reports. Tests are not part of it, so run the ones a change needs. An agent without these hooks, such as Codex, runs `bun run fmt`, `bun run lint`, and `bun run typecheck` before it finishes.
+Claude Code hooks may run the static checks for you. A `PostToolUse` hook formats each file an `Edit` or `Write` changes, and a `Stop` hook formats, lints, and type checks everything the turn changed and hands any failure back before the turn can end. When the hooks run, fix what they report rather than running the checks again to confirm an edit. A session without them, such as a cloud session started above the checkout, or Codex, runs `bun run fmt`, `bun run lint`, and `bun run typecheck` before it finishes. Tests are not part of the hooks, so run the ones a change needs.
 
 ## Project structure
 

@@ -2,6 +2,8 @@
 
 A repository's docs directory is a bundle in the [Open Knowledge Format](https://github.com/GoogleCloudPlatform/open-knowledge-format) (OKF) v0.2, a tree of markdown files that people and agents read with no parser beyond YAML. Each document in the bundle is a concept: one file about one thing, opening with frontmatter that says what kind of document it is. The bundle is `docs/` unless the repository's `AGENTS.md` names another directory. Write every document in it to the rules below.
 
+Before writing a document, read the frontmatter of an existing document of the same kind, and the repository's docs check when it has one. Where they use other `type` or `status` values than this file, write theirs. The values here are the default for a repository that has none.
+
 Files outside the bundle, such as `README.md`, `AGENTS.md`, `CODING_STANDARDS.md`, and `GLOSSARY.md`, are not concepts and take no OKF frontmatter.
 
 ## Frontmatter

@@ -8,7 +8,7 @@ argument-hint: "[issue number | #N | issue URL]"
 
 An issue exists so a session with no memory of the project can carry it to a merged pull request without a call a person would want to review.
 
-Read the `Issues and sessions` section of `AGENTS.md` first. It names the repository, its labels, its checks, and its owner documents. When it is missing, ask the user rather than guessing a label. Then read the reference for what you are doing, before you do anything else:
+Read the `Issues and sessions` section of `AGENTS.md` first. It names the repository, its labels, its checks, and its owner documents. When it is missing, ask the user rather than guessing a label. A skill or doc of the repository's own that covers issues, or one `AGENTS.md` names for them, wins where the two differ. Then read the reference for what you are doing, before you do anything else:
 
 | You are | Read |
 | :-- | :-- |

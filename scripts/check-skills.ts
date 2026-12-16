@@ -19,6 +19,61 @@ const MAX_DESCRIPTION = 250
 const MAX_LINES = 200
 
 /*
+  Claude Code's own slash commands and bundled skills. One wins over a skill with the same name, so
+  a skill named like one of these never loads.
+*/
+const BUILT_IN_COMMANDS = new Set([
+  "add-dir",
+  "agents",
+  "bug",
+  "clear",
+  "code-review",
+  "compact",
+  "config",
+  "context",
+  "cost",
+  "doctor",
+  "export",
+  "help",
+  "hooks",
+  "ide",
+  "init",
+  "login",
+  "logout",
+  "mcp",
+  "memory",
+  "model",
+  "permissions",
+  "pr-comments",
+  "release-notes",
+  "resume",
+  "review",
+  "rewind",
+  "run",
+  "security-review",
+  "simplify",
+  "status",
+  "statusline",
+  "terminal-setup",
+  "todos",
+  "upgrade",
+  "usage",
+  "vim",
+])
+
+/*
+  Repositories that install these skills. A skill shared across repositories names none of them,
+  since a lesson only one repository needs belongs in that repository.
+*/
+const CONSUMER_REPOSITORIES = /\b(?:keyhaw|amoeba|josef\.ai|demo-mcp-apps)\b/i
+
+/*
+  GitHub CLI commands that go through GraphQL, which some sessions refuse. A skill may name one only
+  on the line that gives the `gh api` call for the same step.
+*/
+const PORCELAIN = /`gh (?:pr|issue|run) [a-z]/
+
+/*
   Files that may name another skill: the templates for a repository's AGENTS.md, an example row of a
   table whose column holds skill names, and a message that runs a skill which only its typed name
   can start.
@@ -53,6 +108,11 @@ function isFolder(entry: Dirent): boolean {
 }
 
 function checkLinks(path: string): void {
+  // A skill is installed alone, so a link out of its folder breaks wherever it is installed
+  const folder =
+    path.startsWith(`${SOURCE}/`) && path !== `${SOURCE}/README.md`
+      ? dirname(path).split("/").slice(0, 2).join("/")
+      : undefined
   let isFenced = false
   for (const line of read(path).split("\n")) {
     if (/^\s*```/.test(line)) {
@@ -70,6 +130,8 @@ function checkLinks(path: string): void {
       const file = join(dirname(path), target.split("#")[0] ?? "")
       if (!existsSync(join(root, file))) {
         problems.push(`${path}: links to ${target}, which does not exist`)
+      } else if (folder !== undefined && !file.startsWith(`${folder}/`)) {
+        problems.push(`${path}: links to ${target}, outside its skill's folder`)
       }
     }
   }
@@ -106,6 +168,9 @@ function checkSkill(name: string): void {
   if (frontmatter.name !== name) {
     problems.push(`${path}: the name must be ${name}, like its folder`)
   }
+  if (BUILT_IN_COMMANDS.has(name)) {
+    problems.push(`${path}: ${name} is a Claude Code command, which loads in place of the skill`)
+  }
   // YAML reads " #" in an unquoted value as the start of a comment, and drops the rest
   if (/^description: [^'"].* #/m.test(source)) {
     problems.push(`${path}: quote the description, since " #" cuts an unquoted one short`)
@@ -120,6 +185,17 @@ function checkSkill(name: string): void {
   }
   if (!skillsReadme.includes(`](./${name}/)`)) {
     problems.push(`${path}: no row in skills/README.md`)
+  }
+}
+
+function checkText(path: string): void {
+  for (const [index, line] of read(path).split("\n").entries()) {
+    if (CONSUMER_REPOSITORIES.test(line)) {
+      problems.push(`${path}:${index + 1}: names a repository that installs the skills`)
+    }
+    if (PORCELAIN.test(line) && !line.includes("`gh api")) {
+      problems.push(`${path}:${index + 1}: a gh porcelain command with no gh api call beside it`)
+    }
   }
 }
 
@@ -152,6 +228,7 @@ for (const { name, source, outputStyles } of plugins) {
 checkLinks("README.md")
 for (const path of documents) {
   checkLinks(path)
+  checkText(path)
   checkStandsAlone(path)
 }
 
