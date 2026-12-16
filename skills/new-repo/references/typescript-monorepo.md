@@ -78,7 +78,7 @@ Write `AGENTS.md`, `.claude/settings.json`, the four scripts in `.claude/hooks/`
 
 In `AGENTS.md`, describe the project in one paragraph saying what it is and who it is for, from the user's request or by asking them. Write a `README.md` for people too: what the project is, the prerequisites, `bun run setup`, the root commands, and the layout.
 
-The hooks run the checks so an agent never spends a tool call on them:
+The hooks run the checks in a Claude Code session that loads them, so the agent rarely spends a tool call on them. A session that starts above the checkout, as a cloud session does, never loads them:
 
 | Event | Script | Does |
 | :-- | :-- | :-- |
@@ -91,7 +91,7 @@ The hooks run the checks so an agent never spends a tool call on them:
 
 ### 7. CI
 
-Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from [typescript-monorepo/ci.md](typescript-monorepo/ci.md). One job runs every check, and each step runs even after an earlier one fails, so a push reports every failure at once. Nothing requires the job until branch protection on `main` does, and until then auto-merge merges without it. Tell the user so when you report, and offer to set up the GitHub side next.
+Write `.github/actions/setup/action.yml` and `.github/workflows/ci.yml` from [typescript-monorepo/ci.md](typescript-monorepo/ci.md). One job runs every check, including the pull request title, which no git hook sees, and each step runs even after an earlier one fails, so a push reports every failure at once. Nothing requires the job until branch protection on `main` does, and until then auto-merge merges without it. Tell the user so when you report, and offer to set up the GitHub side next.
 
 ### 8. Skills
 

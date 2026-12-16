@@ -21,7 +21,7 @@ Read the `Requirements and design` section of `AGENTS.md` first. It names the wo
 | An RFC with `status: stable`, a reviewed design, and `MUST` statements no task covers | 4. Tasks |
 | `stage: implemented` | Done. A new idea for it changes its Behavior, which is stage 1 |
 
-A PRD follows the same stages, with its design in a document of its own. Where an older document uses different words, such as `accepted`, treat them as the repository's `AGENTS.md` does. Tell the user that the words are out of date, and offer to migrate them.
+A PRD follows the same stages, with its design in a document of its own. Where the repository uses other words, such as `status: accepted`, read them from `AGENTS.md`, an existing document, or the repository's docs check, and write the repository's words for each status in this table. The words here are the default for a repository that has none.
 
 ## 1. Behavior
 

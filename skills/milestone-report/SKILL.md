@@ -7,7 +7,7 @@ description: Report the calls a finished milestone leaves for the user, with the
 
 A milestone ends with one report the user can clear in a single sitting. Agents settled everything else during the milestone, through design reviews, code reviews, and the checks, so the report holds only the calls an agent cannot make and the evidence for each. When an item could be settled without the user, settle it before writing the report rather than listing it.
 
-Keep this turn read-only, apart from running the coverage check below. Do not merge, close, or change anything the report asks the user to decide.
+Keep this turn read-only, apart from running the coverage check below. Do not merge, close, or change anything the report asks the user to decide. Where the repository's docs use other status words or document types, as an existing document or its docs check shows, write the repository's words for the ones this skill names.
 
 ## Gather
 

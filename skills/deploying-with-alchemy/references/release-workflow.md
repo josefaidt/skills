@@ -195,3 +195,10 @@ jobs:
 - **Check the stage's state** stops a deploy into an empty store, which would otherwise create a second copy of the stack. The first deploy of a new stage fails here too, by design: run that one deploy by hand with a dry-run first, then let the workflow take over.
 - **Tag the state store** fails when the tag doesn't come back from Cloudflare, so a token that can't edit Worker settings shows up at once.
 - **The smoke test** requests the deployed app, so a deploy that succeeded but serves errors still fails the release.
+
+## Keeping evidence when the smoke test fails
+
+A smoke test that fails on a deployed stage leaves nothing to debug once the run's log scrolls away. When the smoke test does more than one request, such as a browser test of sign-up, add two steps to the `smoke-test` job that run only on failure:
+
+1. Upload what the test wrote, such as traces and screenshots, with `actions/upload-artifact` under `if: failure()`. Upload the stage's logs for the minutes around the failure too, when the stack can export them.
+2. Open one issue for each failure signature, such as the failing test's name and the first line of its error, or comment on the open issue that already has that signature. Search with `gh api -X GET search/issues -f q='repo:<owner>/<repo> is:issue is:open in:title "<signature>"'`, then create or comment with `gh api` under `permissions: issues: write`. Link the run and its artifact in the issue, so a repeat failure adds evidence to one place rather than a new issue each time.

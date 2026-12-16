@@ -12,7 +12,7 @@ The skills in `skills/` are this repository's product, not its tooling, so a ses
 
 Put a rule as high as it can go. A pattern a tool can match belongs in a lint rule or script the skill tells the repository to install, and the skill names that check instead of restating it. Prose is for judgment calls.
 
-`bun run check-skills` checks what a skill must satisfy: its name matches its folder, its description fits 250 characters, its `SKILL.md` fits 200 lines, it has a row in `skills/README.md`, its links resolve, and it names no other skill. Don't check these by hand; run the script.
+`bun run check-skills` checks what a skill must satisfy: its name matches its folder, its description fits 250 characters, its `SKILL.md` fits 200 lines, it has a row in `skills/README.md`, its links resolve and stay inside its folder, it names no other skill, no Claude Code command shares its name, it names no repository that installs the skills, and every `gh pr`, `gh issue`, or `gh run` command sits beside the `gh api` call for the same step. Don't check these by hand; run the script.
 
 A skill that calls GitHub uses `gh api` and REST, since cloud sessions refuse `gh pr`, `gh issue`, and GraphQL. For the few steps REST can't do, it names the cloud session's route and the `gh` command to use elsewhere.
 
