@@ -55,6 +55,12 @@ Alchemy deploys the state store's Worker with no tags and has no option to add a
 
 Cloudflare supports no tags on D1 databases, KV namespaces, or queues. Their names start with the stack's name, such as `Games-RoomsDatabase-production-fgdpbpg5zhcpdrwk`, so the stack name is what ties them to a repository.
 
+## What the stack owns
+
+Declare in the stack every resource and setting a deploy needs, and leave the user nothing to do by hand after a merge. A step you are about to hand back, such as attaching an access policy, creating an app in a dashboard, or running a backfill, is a resource or a job the stack is missing.
+
+Reuse what the platform already manages before you build it. Who may sign in belongs to the account's identity setup, such as a Zero Trust policy that admits account members, never to an allow-list of emails in the stack or its environment. Data the platform already stores, such as uploaded objects, is read where it is, without a derived copy or a scheduled job that rebuilds one, until a measured cost asks for it.
+
 ## Releasing
 
 Deploy a stage only from the release workflow, never from a laptop. The workflow runs CI, then:
