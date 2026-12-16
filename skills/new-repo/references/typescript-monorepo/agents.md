@@ -42,8 +42,8 @@ Load the matching skill before starting the work it covers.
 | `opening-pull-requests` | Opening a pull request, pushing to one, fixing its CI, answering its review, or resolving conflicts |
 | `coordinating-sessions` | Before starting or proposing a session, or when a request holds an issue, feature, or bug fix that ships alone, fits a short brief, and doesn't hold up the main thread |
 | `deploying-with-alchemy` | Changing how the repository deploys to Cloudflare with Alchemy |
+| `building-with-effect` | Adding Effect, structuring its services and layers, or auditing how the code uses it |
 | `learn-mcp-apps` | Building or debugging an MCP App |
-| `okf-open-knowledge-format` | Validating the docs bundle, or converting existing docs to OKF |
 | `impeccable` | Designing, polishing, or critiquing UI |
 | Emil Kowalski's skills, such as `animate` and `emil-design-eng` | Adding or reviewing animation, gestures, or interface polish |
 
@@ -108,11 +108,7 @@ The allow list covers the commands an agent runs on every task, and the deny lis
       "Bash(git commit *)",
       "Bash(git fetch origin main)",
       "Bash(git rebase origin/main)",
-      "Bash(gh pr view *)",
-      "Bash(gh pr checks *)",
-      "Bash(gh pr list *)",
-      "Bash(gh issue view *)",
-      "Bash(gh issue list *)",
+      "Bash(gh api -X GET *)",
       "Read(**/.env.example)"
     ],
     "deny": ["Read(**/.env)", "Read(**/.env.local)", "Read(**/.env.*.local)"]

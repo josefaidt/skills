@@ -10,6 +10,18 @@ Make the compiler reject what the code cannot handle, and make every package loo
 
 When the repository has a `CODING_STANDARDS.md`, read it first. Its rules win where they differ, and it sets how strictly a review enforces each rule here. This skill covers what it leaves out. Each rule's ID is `ts/` and its name in lowercase kebab case, with code font and punctuation dropped, such as `ts/no-any` and `ts/derive-dont-copy`, and a review cites that ID. Renaming a rule changes its ID, so rename one only when retiring the old ID is acceptable. Examples for each rule are in [references/patterns.md](references/patterns.md).
 
+Several rules have an oxlint rule that checks them on every edit. When the repository's `.oxlintrc` turns one on, trust the linter for it: never restate it in a review, and fix what it reports instead of suppressing it.
+
+| Rule | oxlint rule |
+| :-- | :-- |
+| No `any` | `typescript/no-explicit-any` |
+| No `as` on unchecked data, for object literals | `typescript/consistent-type-assertions` with `objectLiteralTypeAssertions: "never"` |
+| Strengthen only to remove a lie, for `!` | `typescript/no-non-null-assertion` |
+| Long-form modifiers | `typescript/explicit-member-accessibility` |
+| Imports, for `import type` | `import/consistent-type-specifier-style` |
+| Kebab-case files | `unicorn/filename-case` |
+| Imports, for barrel files | `oxc/no-barrel-file` |
+
 ## Types
 
 | Rule | Summary |
