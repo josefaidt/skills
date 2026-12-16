@@ -47,7 +47,7 @@ gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge -f merge_method=squash -f sha
 # Bring a branch that is behind up to date
 gh api -X PUT repos/<owner>/<repo>/pulls/<n>/update-branch
 
-# Delete the branch, when the repository doesn't
+# Delete the branch, when the repository doesn't; a cloud session may refuse this, so leave the branch then
 gh api -X DELETE repos/<owner>/<repo>/git/refs/heads/<branch>
 ```
 
