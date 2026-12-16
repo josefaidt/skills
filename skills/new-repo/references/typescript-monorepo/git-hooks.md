@@ -146,6 +146,29 @@ set -e
 bun x commitlint --edit "$1"
 ```
 
+## `.git-hooks/pre-push`
+
+Runs what `pre-commit` leaves out, the type check and the tests of each workspace the branch touches, and only for an agent. A person's push waits on nothing, since CI runs every check anyway. Claude Code sets `CLAUDECODE` in every command it runs, including in a cloud session, where its own hooks never load.
+
+```sh
+#!/bin/sh
+set -e
+
+[ -n "$CI" ] && exit 0
+[ -n "$CLAUDECODE" ] || [ -n "$AI_AGENT" ] || exit 0
+
+BASE=$(git merge-base HEAD origin/main 2>/dev/null) || exit 0
+CHANGED=$(git diff --name-only "$BASE" HEAD)
+[ -z "$CHANGED" ] && exit 0
+
+bun run typecheck
+
+for WORKSPACE in $(echo "$CHANGED" | grep -oE '^(apps|packages)/[^/]+' | sort -u); do
+  [ -f "$WORKSPACE/package.json" ] || continue
+  bun run --filter "./$WORKSPACE" --if-present test
+done
+```
+
 ## `.git-hooks/post-rewrite`
 
 ```sh
