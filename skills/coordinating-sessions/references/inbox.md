@@ -28,17 +28,36 @@ Mark an item `answered` with the owner's words quoted once they answer, in the i
 
 ## A shared-context lesson
 
-The shared context is what every project draws on: shared skills, standards, and reference notes. A coordinator sends a lesson here when it holds beyond its own project, and keeps a project-only lesson in that project's docs. Lessons move one way: up from a project into the shared context, then down to the projects that read it. A coordinator never sends a lesson to another project, and never acts on another project's lesson before it reaches the shared context.
+The shared context is what every project draws on: shared skills, standards, and reference notes. Lessons move one way: up from a project into the shared context, then down to the projects that read it. A coordinator never sends a lesson to another project, never acts on another project's lesson before it reaches the shared context, and never edits the shared context directly.
+
+### Where a lesson starts
+
+Every lesson starts in the project's own memory or docs, where the coordinator reconciled it. It becomes a candidate for the shared context only when it passes this check: **state the lesson without the project's names, paths, or domain terms.** A lesson that can't be stated that way stays local and is never posted.
+
+### Posting a candidate
 
 ```markdown
-### <project>: <the lesson, in a few words>
+### <the lesson, in a few words, with no project names>
 
 - **Kind:** lesson
-- **Status:** open
-- **What happened:** <the miss, and what it cost>
-- **Evidence:** <how many workstreams hit it, with links>
+- **Status:** candidate
+- **Project:** <the project that saw it>
+- **Failure:** <what went wrong, stated generally>
+- **Fix:** <what fixed it, stated generally>
+- **Cost:** <what the miss cost, and how many workstreams hit it>
 - **Proposed change:** <the file in the shared context, and the exact wording or check>
-- **Scope:** <why it holds beyond this project, written without names, data, or decisions private to it>
+- **Applies to:** <language, platform, harness, and kind of work where it held>
+- **Posted:** <date>
 ```
 
-The assistant reconciles lessons from every project into one proposal per shared file, and brings the owner that batch. A coordinator never edits the shared context directly.
+The project field is for the assistant, which never passes it on to another project.
+
+### How a candidate becomes shared
+
+One project's lesson is an anecdote, and two is a pattern. The assistant matches candidates on a weekly pass:
+
+1. **Promote on a second project.** When a second project independently posts the same failure with the same fix, the assistant merges the two into one proposal for the owner. Same failure with a different fix is a choice for the owner, with both fixes.
+2. **Tag what it applies to.** A promoted lesson carries the tags both projects share: language, platform, harness, and kind of work. A project loads only the lessons whose tags match it.
+3. **Expire the rest.** A candidate no second project matches within about eight weeks expires. It stays in its own project's memory.
+
+The owner approves each promotion, as a batch with the other proposals, before the assistant changes the shared context.

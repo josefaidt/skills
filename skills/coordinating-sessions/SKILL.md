@@ -59,7 +59,7 @@ Lessons climb, and each layer filters what the layer below can't judge, since a 
 
 1. **Helpers report lessons** in their report to the lead.
 2. **The lead filters them.** It merges duplicates, drops what held for one change only, and marks each lesson it keeps as local to the workstream or possibly general. It never decides a lesson is general.
-3. **The coordinator reconciles them** against the other workstreams and the core workflow: `AGENTS.md`, the standards, the skills, and the owner's decisions. Only the coordinator changes those files. A lesson that holds beyond this project goes up to the shared context through the inbox, as [references/inbox.md](references/inbox.md) sets out.
+3. **The coordinator reconciles them** against the other workstreams and the core workflow: `AGENTS.md`, the standards, the skills, and the owner's decisions. Only the coordinator changes those files. A lesson that can be stated without the project's names, paths, or domain terms is posted as a candidate for the shared context, as [references/inbox.md](references/inbox.md) sets out. Every other lesson stays in the project.
 
 **Projects never share ideas with each other directly.** A coordinator sends nothing project-specific to another project, and reads other projects' lessons only once they reach the shared context. A lesson climbs to the shared context first, and other projects take it from there.
 
