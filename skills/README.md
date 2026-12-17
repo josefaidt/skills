@@ -31,7 +31,7 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 
 ## Setup skills
 
-Setup happens once per repository, so [`new-repo`](./new-repo/) is one skill whose long steps live in `references/`, where they cost nothing until one runs. It shows what a repository has and lacks, reads the reference for each missing piece, and never calls setup done while `main` has no required check. `/new-repo check` does the same on an existing repository, and sorts each difference into what is broken, what is only out of date, and what the repository chose. `/new-repo github` runs one step. There is no Rust tooling step yet.
+Setup happens once per repository, so [`new-repo`](./new-repo/) is one skill whose long steps live in `references/`, where they cost nothing until one runs. It shows what a repository has and lacks, reads the reference for each missing piece, and never calls setup done while `main` has no required check. `/new-repo check` does the same on an existing repository, and sorts each difference into what is broken, what is only out of date, and what the repository chose. `/new-repo github` runs one step. The tooling step has a reference for TypeScript and one for Rust, and maps one of them onto any other language.
 
 `reflect` also runs only by name.
 
