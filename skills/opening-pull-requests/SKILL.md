@@ -30,7 +30,7 @@ Talk to GitHub through `gh api` and its REST endpoints, which work wherever `gh`
 Every pull request merges by auto-merge, and the session that opened it turns it on, whether or not a coordinator started that session. Never ask anyone to merge.
 
 1. Check that CI is required, through branch protection or a ruleset. When neither names a check, auto-merge merges at once with nothing tested, or GitHub refuses it. Leave the pull request ready instead, and tell the user that the repository needs a required check. Offer to set one up.
-2. Turn on squash auto-merge, as its own command. When GitHub refuses because the required check has already passed, merge it now with the REST merge call, passing the head commit so a late push can't slip in. This direct merge is a temporary stopgap so work ships fast, not a standing rule. Where the repository forbids merging by hand, its rule wins: leave the pull request ready and report it instead. Delete the branch after only when the repository doesn't delete merged branches itself.
+2. Turn on squash auto-merge, as its own command. When GitHub refuses because the required check has already passed, merge it now with the REST merge call, passing the head commit so a late push can't slip in. Where the repository forbids merging by hand, its rule wins: leave the pull request ready and report it instead. Delete the branch after only when the repository doesn't delete merged branches itself.
 3. Retarget each pull request stacked on this branch to the default branch before this one merges, since deleting the branch closes them. After the merge, rebase each with `git rebase --onto origin/main <old base> <branch>`.
 
 Keep the pull request a draft, with auto-merge off, while any of these holds:
