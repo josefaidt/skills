@@ -1,6 +1,6 @@
 # The owner
 
-The owner sets direction and makes the calls only they can. The coordinator is the only session that talks to them. Supervisors and workers bring the coordinator what needs the owner.
+The owner sets direction and makes the calls only they can. For one project, the coordinator is the only session that talks to them. Leads and helpers bring the coordinator what needs the owner. Across projects, the owner's assistant reads the inbox each coordinator writes to, as [inbox.md](inbox.md) sets out, and the owner can still talk to any coordinator directly.
 
 ## Owner documents
 
@@ -19,6 +19,6 @@ Write each update in a few lines: what merged, what started, and what waits on t
 
 **Ask for little.** Never ask for a merge, a start inside an effort the owner already started, a wait for CI, or wording you can approve yourself. Batch the decisions that are left. Name anything risky worth their attention, such as a security fix a review caught or a check nobody could run.
 
-**Ask in plain English, where you talk.** Raise each decision in the chat where the owner talks to the coordinator. Say what the choice is, what each option leads to for users, and your recommendation, so the owner can answer or talk it through there. Never send the owner to read an RFC, a pull request, or rule IDs to understand the choice, and never post a card or link that only says where to look. For an owner document, quote today's line beside the proposed line, and edit the vision only after the owner approves.
+**Ask in plain English, where you talk.** Raise each decision in the chat where the owner talks to the coordinator, and write it to the inbox as a decision item. Say what the choice is, what each option leads to for users, and your recommendation, so the owner can answer or talk it through there. Never send the owner to read an RFC, a pull request, or rule IDs to understand the choice, and never post a card or link that only says where to look. For an owner document, quote today's line beside the proposed line, and edit the vision only after the owner approves.
 
 Anything that waits on the owner past the turn that raised it goes in GitHub, as [issues.md](issues.md) sets out under "Keeping track".

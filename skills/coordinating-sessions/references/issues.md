@@ -6,9 +6,9 @@ GitHub issues are the record every session reads. This file covers keeping them 
 
 1. **Check the repository.** `main` exists on GitHub and is the default branch, since GitHub reads `Closes #N` only on a pull request into the default branch. The labels exist. CI runs every check the `Issues and sessions` section of `AGENTS.md` lists, and branch protection on `main` requires them. When a repository fails any of these, offer to fix that first.
 2. **Groom the milestone.** Look for duplicates, work already merged, dependencies stated only in prose, and tasks with no size. Fold small tasks that change the same files into one before any session starts. Each task folded saves a brief, a session's start-up reading, a review, and a report.
-3. **Make the tasklist** with [tasklist.md](tasklist.md): sort the milestone, order the ready tasks, and group them into lanes. Each lane gets one supervisor.
+3. **Make the tasklist** with [tasklist.md](tasklist.md): sort the milestone, order the ready tasks, and group them into workstreams. Each workstream gets one lead.
 
-Re-run the tasklist after several merges, and whenever a supervisor reports a task finished that unblocks another bucket.
+Re-run the tasklist after several merges, and whenever a lead reports a merge that unblocks another workstream.
 
 ## After each merge
 
@@ -19,7 +19,7 @@ Re-run the tasklist after several merges, and whenever a supervisor reports a ta
 
 Each question under Decisions and each review finding a session skipped becomes one of these:
 
-1. An owner question, raised as `SKILL.md` sets out under "What waits on the owner".
+1. An owner question, raised in the coordinator's chat and the inbox, as [owner.md](owner.md) sets out.
 2. A filed issue, in the milestone when it blocks the effort, and without one when it doesn't.
 3. An item you drop, named to the owner with the reason.
 
