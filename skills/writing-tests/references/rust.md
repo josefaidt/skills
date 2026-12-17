@@ -37,6 +37,10 @@ A coverage script such as `criteria-coverage.ts` reads functions marked `#[test]
 
 Use the runtime's test attribute, such as `#[tokio::test]`. Control time with `#[tokio::test(start_paused = true)]`, which needs tokio's `test-util` feature and the current-thread runtime, instead of sleeping.
 
+Pause the clock only in a test with no real I/O. A paused clock jumps to the next timer whenever every task waits, so a timeout around a socket, a file, a child process, or a channel fed by another thread fires at once, before the I/O can finish. Give such a test the real clock and a timeout long enough for a loaded machine.
+
+Check a timeout before you await it. Call `tokio::time::timeout` with the duration you mean, and when the test needs the timeout to fire, assert that the result is `Err(Elapsed)`. A test that awaits the inner future alone hangs on the bug it should catch.
+
 ## Results and panics
 
 Return `Result` from a test and use `?` for setup. Use `assert_eq!` so a failure prints both values, and `assert!(matches!(…))` with a message for an enum. Give `#[should_panic]` an `expected = "…"`, since any panic passes without it. Prefer asserting on an `Err` value to catching a panic.

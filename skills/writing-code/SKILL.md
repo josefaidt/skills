@@ -8,7 +8,14 @@ user-invocable: false
 
 Write code whose names, types, and shape say what it does, so a reader never needs prose to follow it. A comment is for what the code cannot say. Most comments in generated code are narration that goes stale on the next change, and the rest often excuse a surprise the code could have removed.
 
-When the repository has a `CODING_STANDARDS.md` or a comment rule of its own, read it first. Its rules win where they differ. The language's own rules set the comment syntax. Examples for each rule are in [references/comments.md](references/comments.md).
+When the repository has a `CODING_STANDARDS.md` or a comment rule of its own, read it first. Its rules win where they differ. Examples for each rule are in [references/comments.md](references/comments.md). Load the reference for the language you are writing in, which sets the comment syntax and how suppressions and unsafe code are written:
+
+| Language                  | Reference                                                       |
+| :------------------------ | :-------------------------------------------------------------- |
+| TypeScript and JavaScript | The TypeScript language skill, when the repository installs one |
+| Rust                      | [references/rust.md](references/rust.md)                        |
+
+For a language with no reference, follow its own conventions for doc comments and suppressions, and keep the rules below.
 
 ## Comments
 

@@ -15,13 +15,25 @@ A rule is a judgment call that a reviewer can make from a diff, such as "every q
 
 | The correction | Goes to |
 | :-- | :-- |
-| A fixed pattern a tool can match, such as a banned import, a file name shape, a package's exports, or a relative path across workspaces | A lint rule, a `check-*` script, a hook, or a CI job. Never a row here, since a tool checks it on every edit. When auditing, mark an existing row that a tool could check, and propose the check |
+| A fixed pattern a tool can match, such as a banned import, a file name shape, a package's exports, or a relative path across workspaces | A check in the language's home for one, as the next section lists. Never a row here, since a tool checks it on every edit. When auditing, mark an existing row that a tool could check, and propose the check |
 | A question about what the product does | The requirements document |
 | A preference with no failure behind it | Nowhere. Without a bug, a review comment, or a cost you can name, it is not a standard |
 | A rule only one file or module needs | A test or a type in that module, which fails where the rule breaks |
 | A rule every repository you own should share | The language's shared skill, and a row here only to raise its level |
 
 Before adding a rule, search the table and the lint config for one that already covers it. When the agent broke an existing rule, the fix is how the reviewer missed it, not a second copy.
+
+## Where a check lives
+
+Read the `House rules` line in the `Issues and sessions` section of `AGENTS.md` first, and put the check where it says. Without that line, use the language's home, and add the line naming it:
+
+| Language | A banned call, macro, type, or import | A pattern the linter cannot match |
+| :-- | :-- | :-- |
+| TypeScript and JavaScript | A rule in `.oxlintrc.jsonc`, such as `no-restricted-imports` | A custom rule in the repository's own lint plugin, or a `check-*` script that CI runs |
+| Rust | `disallowed-methods`, `disallowed-macros`, or `disallowed-types` in `clippy.toml`, each with a `reason`, or a clippy lint set to `deny` in `[workspace.lints]` | A `cargo test` that reads the source files and fails with each file and line that matches, such as a bare number passed to `px()` |
+| Another language | Its linter's ban list | A test or script in CI that reads the source |
+
+A check prints why the code is banned and what to write instead, so the agent that trips it fixes the code without a review.
 
 ## Writing a rule
 

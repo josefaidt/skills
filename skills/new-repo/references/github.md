@@ -73,6 +73,7 @@ Write this section into `AGENTS.md`, filling each value from the repository. Iss
 - CI: the `<job name>` job in `.github/workflows/ci.yml` runs these checks on each pull request and push to `main`, and branch protection requires it. A failure on `main` is fixed before anything else merges.
 - Merging: every pull request merges by squash auto-merge, which its session turns on once the review is done and the pull request is ready. <Any exception, such as a breaking change that waits for the owner.>
 - Owner documents: <VISION.md, an RFC's Behavior and status, ADRs, GLOSSARY.md>. The coordinator approves wording that only records the owner's decision, quoted in the pull request, or that no user would notice. The rest, and every change to <VISION.md>, waits on the owner, who hears each choice in plain English in chat.
+- House rules: <where a correction becomes a check, such as a rule in `.oxlintrc.jsonc` for TypeScript, or `clippy.toml` and a source-scanning test for Rust>.
 - See the app: <how a session looks at the real app after a change to what a user sees, such as `bunx playwright test --project=screens` for a web app, or the branch a native app's scenario captures are pushed to, such as `scenario-captures/pr-<n>`>. Leave this line out when the repository has no UI.
 - Assignee for issues in flight: <a bot account, or none, in which case an open pull request alone marks an issue in flight>.
 ```
