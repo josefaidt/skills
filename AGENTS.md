@@ -10,9 +10,11 @@ Josef's agent skills, one folder each under `skills/`, which other repositories 
 
 The skills in `skills/` are this repository's product, not its tooling, so a session here does not load them. Before writing or revising one, read `skills/writing-prose/SKILL.md` and its `references/agent-instructions.md`, and follow them as if the skill had loaded.
 
+A skill that holds in any language states its rules without naming one language's tools, and routes each language to a reference file through a Language and Reference table, as `writing-tests` does. `LANGUAGE_SKILLS` in `scripts/check-skills.ts` lists the skills written for one language.
+
 Put a rule as high as it can go. A pattern a tool can match belongs in a lint rule or script the skill tells the repository to install, and the skill names that check instead of restating it. Prose is for judgment calls.
 
-`bun run check-skills` checks what a skill must satisfy: its name matches its folder, its description fits 250 characters, its `SKILL.md` fits 200 lines, it has a row in `skills/README.md`, its links resolve and stay inside its folder, it names no other skill, no Claude Code command shares its name, it names no repository that installs the skills, and every `gh pr`, `gh issue`, or `gh run` command sits beside the `gh api` call for the same step. Don't check these by hand; run the script.
+`bun run check-skills` checks what a skill must satisfy: its name matches its folder, its description fits 250 characters, its `SKILL.md` fits 200 lines, it has a row in `skills/README.md`, its links resolve and stay inside its folder, it names no other skill, a skill not written for one language keeps that language's tools and code out of its `SKILL.md` except in a Language table, no Claude Code command shares its name, it names no repository that installs the skills, and every `gh pr`, `gh issue`, or `gh run` command sits beside the `gh api` call for the same step. Don't check these by hand; run the script.
 
 A skill that calls GitHub uses `gh api` and REST, since cloud sessions refuse `gh pr`, `gh issue`, and GraphQL. For the few steps REST can't do, it names the cloud session's route and the `gh` command to use elsewhere.
 

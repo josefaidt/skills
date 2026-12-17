@@ -97,6 +97,36 @@ const Marketplace = z.object({
 const Frontmatter = z.object({ name: z.string(), description: z.string().min(1) })
 
 const root = join(import.meta.dirname, "..")
+/*
+  Skills for one language or its ecosystem. Every other skill is language-neutral: its SKILL.md states
+  rules that hold in any language, and leaves each language's tools and syntax to a reference file,
+  so an agent in a Rust repository never reads TypeScript as the house style.
+*/
+const LANGUAGE_SKILLS = new Set([
+  "building-with-effect",
+  "deploying-with-alchemy",
+  "learn-mcp-apps",
+  "monorepo",
+  "new-typescript-package",
+  "styling-ui",
+  "writing-typescript",
+])
+
+/* A code fence in one language's syntax. */
+const LANGUAGE_FENCE = /^\s*```(?:typescript|ts|tsx|javascript|js|jsx|rust|rs)\b/
+
+/* A code span that names one language's tool or config file. */
+const LANGUAGE_TOOL =
+  /^(?:bunx?|oxlint|oxfmt|vitest|cargo|clippy|rustfmt|tokio)\b|(?:^|\/)(?:package\.json|tsconfig[\w.-]*|Cargo\.(?:toml|lock)|clippy\.toml|rust-toolchain\.toml|\.oxlintrc[\w.]*)$/
+
+/*
+  A row of a table that routes each language to its reference, whose first cell names the language,
+  and a line that runs a script that ships with the skills, which runs on Bun in a repository of any
+  language.
+*/
+const LANGUAGE_ROW = /^\|[^|]*\b(?:TypeScript|JavaScript|Rust|language)\b/
+const OWN_SCRIPT = /`[^`]*scripts\/[\w-]+\.ts\b/
+
 const problems: string[] = []
 
 function read(path: string): string {
@@ -199,6 +229,34 @@ function checkText(path: string): void {
   }
 }
 
+function checkLanguageNeutral(name: string): void {
+  if (LANGUAGE_SKILLS.has(name)) {
+    return
+  }
+  const path = `skills/${name}/SKILL.md`
+  if (!existsSync(join(root, path))) {
+    return
+  }
+  for (const [index, line] of read(path).split("\n").entries()) {
+    if (LANGUAGE_ROW.test(line) || OWN_SCRIPT.test(line)) {
+      continue
+    }
+    const where = `${path}:${index + 1}`
+    if (LANGUAGE_FENCE.test(line)) {
+      problems.push(
+        `${where}: a language's code in a language-neutral skill; move it to a reference`,
+      )
+    }
+    for (const [, span] of line.matchAll(/`([^`]+)`/g)) {
+      if (span !== undefined && LANGUAGE_TOOL.test(span)) {
+        problems.push(
+          `${where}: names ${span}, one language's tool; move it to a reference or a Language table`,
+        )
+      }
+    }
+  }
+}
+
 function checkStandsAlone(path: string): void {
   const own = path.split("/")[1]
   if (path === "skills/README.md" || NAMES_SKILLS.some((file) => file === path)) {
@@ -215,6 +273,7 @@ function checkStandsAlone(path: string): void {
 
 for (const name of names) {
   checkSkill(name)
+  checkLanguageNeutral(name)
 }
 
 for (const { name, source, outputStyles } of plugins) {
