@@ -20,9 +20,10 @@ Talk to GitHub through `gh api` and its REST endpoints, which work wherever `gh`
 5. **Open a draft** against the default branch, so it can't merge before its review. Write the body to a scratch file and pass it as `-F body=@<file>`. Where the harness tracks pull requests, register it there and let the harness report CI. Never poll CI yourself.
 6. **Confirm the issue link.** Read the body back from GitHub and check that each issue it closes follows a closing keyword, as `Closes #12`, outside any code span. A keyword that is missing, misspelled, or inside backticks closes nothing.
 7. **Review it in this session.** Run the harness's code review against `origin/main`, such as `/code-review <pr>` in Claude Code. When the repository has written standards, such as a `CODING_STANDARDS.md`, check the diff against those too. Read the whole diff before reporting a finding. When the review's output is cut short, read the file it was saved to. Fix each finding that holds, with a test where the fix changes behavior, or answer why it does not apply. Rerun the checks and push.
-8. **Mark it ready**, as its own command.
-9. **Turn on auto-merge**, as the next section describes.
-10. **Report** the pull request's URL and head commit, the issue it closes, each check by name and what it concluded, what the review found and what changed, and anything you could not check. Say whether auto-merge is on.
+8. **See the real app.** When the diff changes what a user sees, such as a layout, a style, or a screen's text, look at the real app on its real platform before you call the change done. Tests alone do not show it, and a headless test platform can pass a layout that breaks on the real one. Use the tool that the `See the app` line in `AGENTS.md` names, such as Playwright for a web app or the scenario captures for a native one. Without that line, ask the user which tool to use, and keep the pull request a draft. Compare each picture with what the change should look like, fix what is wrong, and link the pictures in the body.
+9. **Mark it ready**, as its own command.
+10. **Turn on auto-merge**, as the next section describes.
+11. **Report** the pull request's URL and head commit, the issue it closes, each check by name and what it concluded, what the review found and what changed, the pictures you read, and anything you could not check. Say whether auto-merge is on.
 
 ## Merging
 
@@ -37,6 +38,7 @@ Keep the pull request a draft, with auto-merge off, while any of these holds:
 - It changes an owner document, such as an RFC's behavior, and the wording is not yet approved, by the owner or by a standing approval in `AGENTS.md` that the session has committed.
 - A finding from its review is open.
 - It needs a check only a person can make before the change is safe on `main`.
+- It changes what a user sees, and nobody has looked at the real app yet.
 
 **After auto-merge is on, push nothing more.** A commit pushed after the squash merge never reaches `main`. For a finding that arrives late, check the pull request's state first. When it is still open, turn auto-merge off, confirm that it is still open, fix the finding, push, and turn auto-merge on again. When it has merged, fix it in a new pull request, or report the finding when a coordinator started this session.
 
@@ -52,7 +54,7 @@ The body is a briefing. Use the repository's template when it has one.
 2. Two or three sentences: the outcome for the person it serves, the approach, and the behavior IDs or decision it implements.
 3. At most three notes on what a reviewer would otherwise miss, such as a departure from the issue, a risk, or a decision they might question.
 4. What it leaves out, each with the issue that tracks it.
-5. Which checks ran and what each reported, and what you could not check.
+5. Which checks ran and what each reported, the pictures of the real app for a change a user sees, and what you could not check.
 
 When a later commit changes something the body says, rewrite those lines after the push.
 

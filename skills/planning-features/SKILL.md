@@ -53,7 +53,7 @@ A question that comes up later and changes what a user sees, does, or pays, or w
 
 ## 4. Tasks
 
-1. File the feature's tracker when it has none, and cut the first wave of tasks, each one pull request's worth of work with no open question.
+1. File the feature's tracker when it has none, and cut the first wave of tasks, each one pull request's worth of work with no open question. A task that changes what a user sees names, in its `Done when`, the screens to check in the real app with the tool that the `See the app` line in `AGENTS.md` names, as well as its tests.
 2. Check that the wave and the later ones it leaves together cover every `MUST` statement, each exactly once.
 3. **File the hand checks.** List each behavior that only a person can confirm, such as a purchase, a real device, or a real account. File one `status:needs-human` issue for them under the tracker, blocked by the tasks they need. Each item says what to do, what should happen, and the behavior ID it confirms.
 4. Report the wave: each task with its size and what it waits on, and what starts first. Start nothing unless the owner asked for the feature to be built. Then start the first wave.

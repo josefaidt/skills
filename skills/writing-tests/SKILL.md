@@ -19,6 +19,7 @@ The repository's own test rules, in `AGENTS.md` or a skill of its own, win over 
 - **At the layer that holds the behavior.** A test that two requests never share a session belongs where the per-request state lives, not in a component that renders no user.
 - **Against the real thing when you can run it.** A test that needs a database, a queue, or a file system uses a real local one. A mock can't show that a link works only once or that a migration applies. Fake only what cannot run locally.
 - **At the caller's side of the boundary.** Drive a server through its request handler and a library through its public interface.
+- **On the real platform for what a user sees.** A headless test platform, such as jsdom or GPUI's no-op text system, does not lay out text as the real one does, so a layout test that passes there can break in the app. Back a layout fix with a picture of the real app, and say in the pull request that the test alone does not cover it.
 - **Beside its own data.** Each test makes the rows, files, and IDs it uses, and shares none, so tests run in any order and in parallel.
 
 Look for an existing helper before you write one.
