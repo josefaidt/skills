@@ -27,13 +27,14 @@ Skip a rule that a lint rule in the repository's config already enforces, and a 
 
 ## Findings
 
-Report three kinds of finding, and any kind `REVIEW.md` adds, and nothing else:
+Report four kinds of finding, and any kind `REVIEW.md` adds, and nothing else:
 
 | Kind | What it is |
 | :-- | :-- |
 | Rule violation | The diff breaks a rule. Cite its ID, level, and status |
 | Defect | Code that does the wrong thing, which a test could show, such as a wrong branch, an unhandled error path, a race, a missing tenant or permission check, or data loss |
 | Untested behavior | The pull request claims a behavior, such as `RESET-3.2`, and no test in the diff or the repository names that ID, in its title for a TypeScript test or as the snake_case prefix of its name for a Rust one (`fn reset_3_2_rejects_a_used_link()`), or in the doc comment above it (`/// Also covers RESET-3.3.`) |
+| Unseen UI change | The diff changes what a user sees, and nobody has checked it in the real app. Read the pictures that the pull request links, or that the `See the app` line in `AGENTS.md` names, for each screen the diff touches. Report a picture that shows something wrong as a defect. When no picture exists, or none shows that screen, ask the user which pictures to read |
 
 Style you would have written differently, naming you would change, and refactors the diff did not need are not findings. When you see a judgment call that keeps coming up and no rule covers it, list it once under "Rule candidates" at the end, with the evidence, and do not count it against the diff. When a finding is a pattern a tool could match, such as a banned import or a naming shape, propose the lint rule or script that would catch it next time, beside the fix.
 
@@ -49,7 +50,7 @@ List every exception, accepted or rejected, in the review, since the milestone r
 
 ## Verdict
 
-- **Request changes** for any defect, any violation of a `blocking` `MUST` rule, any violation of a `blocking` `SHOULD` rule with no accepted exception, and any untested required behavior, meaning a `MUST` statement in an RFC or a criterion of a P0 story in a PRD. A behavior's ID starts with its document's `key`, so find the RFC or PRD with that key in its frontmatter to read its level.
+- **Request changes** for any defect, any violation of a `blocking` `MUST` rule, any violation of a `blocking` `SHOULD` rule with no accepted exception, any unseen UI change, and any untested required behavior, meaning a `MUST` statement in an RFC or a criterion of a P0 story in a PRD. A behavior's ID starts with its document's `key`, so find the RFC or PRD with that key in its frontmatter to read its level.
 - **Comment** when every finding is `advisory` or an untested `SHOULD`, `MAY`, P1, or P2 behavior.
 - **Approve** when nothing is found. Accepted exceptions and rule candidates do not change the verdict.
 
