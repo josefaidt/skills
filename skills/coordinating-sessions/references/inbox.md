@@ -28,7 +28,7 @@ Mark an item `answered` with the owner's words quoted once they answer, in the i
 
 ## A shared-context lesson
 
-The shared context is what every project draws on: shared skills, standards, and reference notes. A coordinator sends a lesson here when it holds beyond its own project, and keeps a project-only lesson in that project's docs.
+The shared context is what every project draws on: shared skills, standards, and reference notes. A coordinator sends a lesson here when it holds beyond its own project, and keeps a project-only lesson in that project's docs. Lessons move one way: up from a project into the shared context, then down to the projects that read it. A coordinator never sends a lesson to another project, and never acts on another project's lesson before it reaches the shared context.
 
 ```markdown
 ### <project>: <the lesson, in a few words>
@@ -38,7 +38,7 @@ The shared context is what every project draws on: shared skills, standards, and
 - **What happened:** <the miss, and what it cost>
 - **Evidence:** <how many workstreams hit it, with links>
 - **Proposed change:** <the file in the shared context, and the exact wording or check>
-- **Scope:** <why it holds beyond this project>
+- **Scope:** <why it holds beyond this project, written without names, data, or decisions private to it>
 ```
 
 The assistant reconciles lessons from every project into one proposal per shared file, and brings the owner that batch. A coordinator never edits the shared context directly.

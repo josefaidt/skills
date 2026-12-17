@@ -43,13 +43,15 @@ A small task needs no lead. The coordinator runs it the way a lead would: a help
 
 ## When to split a lead
 
-Split by how much open state the lead holds, never by the size of its pull requests. A pull request can be a whole workstream early in a project and a one-line style fix later. Split the workstream when any of these holds:
+Split by the lead's working set, never by the size of its pull requests. A pull request can be a whole workstream early in a project and a one-line style fix later. The working set is what the lead must hold in mind to take its next step: the plan, the decisions still open, and the unmerged diffs and reports it has not closed. Reports and diffs it has merged and written down don't count, since it can read them again.
 
-1. **The lead's context compacts mid-workstream.** Its next report forgets a decision it made, or asks something it already settled.
-2. **It holds open several things it can't close in order**, such as more than three unmerged changes, or two designs waiting on different answers.
-3. **Its plan has two parts that share no files** and could run in parallel.
+1. **Compaction mid-workstream is the hard signal.** A lead whose context compacted before its workstream finished splits, since its next report can forget a decision it made.
+2. **Split before then** when the working set would pass about half the lead's context window, which leaves room for helper reports and review findings.
+3. **Split along a seam** when the plan has two parts that share no files. Otherwise finish the open changes first, and start a second lead for the rest.
 
-Split along the line in point 3 when there is one. Otherwise finish the open changes first, and start a second lead for the rest.
+## Keeping the coordinator's context small
+
+The coordinator outlives every lead, so it keeps its state outside its context: the workstreams and their leads, each open decision, and the inbox items it wrote, in the issue tracker, the inbox, or the harness's memory. Compacting then loses nothing, so compact at a quiet moment once the context passes about 40% of its window, such as 400k tokens on a 1M window, rather than waiting for the harness to force it. Load this skill again after each compaction.
 
 ## Lessons
 
@@ -57,7 +59,9 @@ Lessons climb, and each layer filters what the layer below can't judge, since a 
 
 1. **Helpers report lessons** in their report to the lead.
 2. **The lead filters them.** It merges duplicates, drops what held for one change only, and marks each lesson it keeps as local to the workstream or possibly general. It never decides a lesson is general.
-3. **The coordinator reconciles them** against the other workstreams and the core workflow: `AGENTS.md`, the standards, the skills, and the owner's decisions. Only the coordinator changes those files. A lesson that holds beyond this project goes to the inbox, as [references/inbox.md](references/inbox.md) sets out.
+3. **The coordinator reconciles them** against the other workstreams and the core workflow: `AGENTS.md`, the standards, the skills, and the owner's decisions. Only the coordinator changes those files. A lesson that holds beyond this project goes up to the shared context through the inbox, as [references/inbox.md](references/inbox.md) sets out.
+
+**Projects never share ideas with each other directly.** A coordinator sends nothing project-specific to another project, and reads other projects' lessons only once they reach the shared context. A lesson climbs to the shared context first, and other projects take it from there.
 
 The coordinator runs a checkpoint after about six merges and when the effort's last change merges, as [references/reflections.md](references/reflections.md) sets out.
 
@@ -82,7 +86,7 @@ Once the owner starts an effort, such as "build this milestone", these are stand
 3. **Write the shared docs** leads report under Docs to change.
 4. **Run lesson checkpoints**, and apply what the owner approves.
 
-Keep going between reports without waiting to be told, and tell the owner in a few lines what moved. End a turn with a question only when something waits on the owner. Load this skill again after a compaction and after its files change.
+Keep going between reports without waiting to be told, and tell the owner in a few lines what moved. End a turn with a question only when something waits on the owner. Load this skill again after its files change.
 
 ## What waits on the owner
 
