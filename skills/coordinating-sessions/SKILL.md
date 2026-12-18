@@ -35,7 +35,7 @@ Start each lead as a session the owner can open and talk to, with its own workin
 ## Running leads
 
 1. **Cap running leads at five.** Queue the rest in the order they unblock, and start the next when one finishes. Each running lead adds reports to the coordinator's context, and past five it loses track of them.
-2. **Give each lead its workstream whole**: the issues in order, the base branch at the current remote `main`, the files other leads are changing, and what the owner asked, as [references/lead.md](references/lead.md) sets out.
+2. **Give each lead its workstream whole**: the issues in order, the base branch at the current remote `main`, the files other leads are changing, and what the owner asked, as [references/prompts/lead.md](references/prompts/lead.md) sets out.
 3. **Sequence only between leads.** Inside a workstream, the lead orders the work. Between workstreams, the coordinator names which change merges first and which lead rebases.
 4. **Re-plan as leads report.** A merge can unblock another workstream. Start what it unblocks, or add it to a running lead's workstream when it touches the same files.
 
@@ -105,9 +105,10 @@ Leads and helpers bring each of these to the coordinator, never to the owner. Th
 
 | Load | When |
 | :-- | :-- |
-| [references/lead.md](references/lead.md) | Starting a lead, or working as one |
-| [references/helpers.md](references/helpers.md) | Briefing an author helper or a review helper |
+| [references/prompts/lead.md](references/prompts/lead.md) | Starting a lead, or working as one |
+| [references/prompts/helpers.md](references/prompts/helpers.md) | Briefing an author helper or a review helper |
 | [references/inbox.md](references/inbox.md) | Writing a decision or a cross-project lesson for the owner's inbox |
+| [references/prompts/assistant.md](references/prompts/assistant.md) | Working as the owner's assistant across projects: triage and curation |
 | [references/issues.md](references/issues.md) | Preparing a milestone, closing issues after merges, routing open items, or closing an effort |
 | [references/tasklist.md](references/tasklist.md) | Sorting a milestone into workstreams, with `scripts/tasklist.ts` |
 | [references/merging.md](references/merging.md) | Reading a pull request's state, merging, or keeping `main` green |

@@ -20,7 +20,7 @@ The lead sees its whole workstream, so it checks what one helper couldn't:
 4. **Note conflicts.** When two helpers proposed different fixes for one problem, list both.
 5. **Add its own.** A lesson about the lead's own planning or briefs goes on the list the same way.
 
-The lead sends its list in each report, as [lead.md](lead.md) sets out.
+The lead sends its list in each report, as [prompts/lead.md](prompts/lead.md) sets out.
 
 ## 3. The coordinator reconciles
 

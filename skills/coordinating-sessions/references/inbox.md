@@ -6,25 +6,28 @@ Write to the inbox the owner set up, such as a file, an issue tracker, or a shar
 
 ## A decision item
 
-Write each decision so the owner can act on it without opening the thread it came from.
+The inbox replaces the owner's email for decisions, so each item stands on its own. The owner reads what needs them and why, decides, and moves on. A link is there for depth they may want, never for context they need: if they would have to open the thread to decide, the item is not finished.
 
 ```markdown
-### <project>: <the choice, in a few words>
+### <project>: <the decision, as a question the owner answers>
 
 - **Kind:** decision
 - **Status:** open
-- **Blocks:** <what waits on it, or "nothing yet">
-- **Choice:** <what has to be decided, in one or two plain sentences>
+- **Needs you because:** <which kind from the list in SKILL.md, and why no session can make this call>
+- **Background:** <three to five plain sentences: what the work is, what happened, and what forced the question. No IDs without a few words beside them>
 - **Options:**
-  1. <option>: <what it leads to for users>
-  2. <option>: <what it leads to for users>
-- **Recommendation:** <option>, because <reason in one sentence>
-- **Today and proposed:** <for an owner document, today's line beside the proposed line>
-- **Where to talk:** <link to the coordinator's chat>
-- **Record:** <links to the issue or pull request that holds it>
+  1. <option>: <what it leads to for users, what it costs, and what is hard to undo>
+  2. <option>: <the same>
+- **Recommendation:** <option>, because <the reason in one or two sentences>
+- **If you wait:** <what is blocked, what keeps moving, and by when the answer matters>
+- **Today and proposed:** <for an owner document, today's line beside the proposed line; otherwise leave out>
+- **How to answer:** <the reply that settles it, such as "take 1", and where: here or the coordinator's chat>
+- **Depth:** <links to the thread, issue, or pull request, for optional reading>
 ```
 
-Mark an item `answered` with the owner's words quoted once they answer, in the inbox or in the coordinator's chat, and act on it there. Never act on an answer nobody quoted.
+Before posting, read the item as the owner would, cold, with no thread open. Rewrite any line that needs the thread to make sense.
+
+Mark an item `answered` with the owner's words quoted once they answer, in the inbox or in the coordinator's chat, and act on it there. Never act on an answer nobody quoted. When the question changes or goes away, update the item or mark it `withdrawn` with a line saying why, so the owner never decides something stale.
 
 ## A shared-context lesson
 
@@ -54,10 +57,4 @@ The project field is for the assistant, which never passes it on to another proj
 
 ### How a candidate becomes shared
 
-One project's lesson is an anecdote, and two is a pattern. The assistant matches candidates on a weekly pass:
-
-1. **Promote on a second project.** When a second project independently posts the same failure with the same fix, the assistant merges the two into one proposal for the owner. Same failure with a different fix is a choice for the owner, with both fixes.
-2. **Tag what it applies to.** A promoted lesson carries the tags both projects share: language, platform, harness, and kind of work. A project loads only the lessons whose tags match it.
-3. **Expire the rest.** A candidate no second project matches within about eight weeks expires. It stays in its own project's memory.
-
-The owner approves each promotion, as a batch with the other proposals, before the assistant changes the shared context.
+One project's lesson is an anecdote, and two is a pattern. The assistant promotes a candidate only once a second project independently reports the same failure with the same fix, tags it by where it applies, and expires candidates no project matches, as [prompts/assistant.md](prompts/assistant.md) sets out under "Curation". The owner approves each promotion before the shared context changes.
