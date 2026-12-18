@@ -37,7 +37,7 @@ Each report to the coordinator holds these sections, so the coordinator can read
 
 1. **Done**: each pull request merged or open, and what it changes.
 2. **Decisions**: each question the lead answered itself, with its pick, and each it left open.
-3. **Needs the owner**: each item from the list in `SKILL.md`, written as an inbox item as [inbox.md](../inbox.md) sets out.
+3. **Needs the owner**: each item from the list in `SKILL.md`, written as an inbox decision as [inbox.md](../inbox.md) sets out.
 4. **Docs to change**: shared docs or owner documents that need an edit, with the proposed wording.
 5. **Lessons**: the filtered list, each marked local or possibly general, or "none".
 

@@ -40,7 +40,7 @@ Add the coordinator's own lessons, such as a brief or a workstream cut that went
 
 ## 4. Bring the owner one batch
 
-Write one message in the chat where the owner talks to the coordinator, in plain English, and one inbox item for the batch. For each proposal, give:
+Write one message in the chat where the owner talks to the coordinator, in plain English, and one inbox decision that sums up the batch. For each proposal, give:
 
 1. Take or skip, as your recommendation.
 2. The problem, which workstreams hit it, and what it cost.

@@ -4,30 +4,37 @@ The owner may run several projects, each with its own coordinator, and a separat
 
 Write to the inbox the owner set up, such as a file, an issue tracker, or a shared memory folder, named in the project's instructions or `AGENTS.md`. When none is set up, raise items in the coordinator's own chat only, and keep them in GitHub as [issues.md](issues.md) sets out.
 
-## A decision item
+## Two kinds of entry
 
-The inbox replaces the owner's email for decisions, so each item stands on its own. The owner reads what needs them and why, decides, and moves on. A link is there for depth they may want, never for context they need: if they would have to open the thread to decide, the item is not finished.
+The inbox holds two kinds of entry, so the owner can tell at a glance what needs them:
+
+- **Decision**: something only the owner can settle. It is the one kind that interrupts them.
+- **Mail**: for the owner's information only, such as a weekly digest, a finished result, or a lesson batch already approved. Mail never interrupts, and the owner reads it in batches.
+
+When an entry fits neither, it stays in the project's own chat. Write every entry in plain English: short full sentences, everyday words, no jargon, no bare IDs, and no arrows.
+
+## A decision
+
+A decision reads in about 30 seconds, in 80 words or fewer before the optional link. It is a blend of an email and an issue that actually needs the owner, so they decide without opening a thread or switching context.
 
 ```markdown
-### <project>: <the decision, as a question the owner answers>
+### <project>: <the question the owner answers>
 
-- **Kind:** decision
-- **Status:** open
-- **Needs you because:** <which kind from the list in SKILL.md, and why no session can make this call>
-- **Background:** <three to five plain sentences: what the work is, what happened, and what forced the question. No IDs without a few words beside them>
-- **Options:**
-  1. <option>: <what it leads to for users, what it costs, and what is hard to undo>
-  2. <option>: <the same>
-- **Recommendation:** <option>, because <the reason in one or two sentences>
-- **If you wait:** <what is blocked, what keeps moving, and by when the answer matters>
-- **Today and proposed:** <for an owner document, today's line beside the proposed line; otherwise leave out>
-- **How to answer:** <the reply that settles it, such as "take 1", and where: here or the coordinator's chat>
-- **Depth:** <links to the thread, issue, or pull request, for optional reading>
+<Two or three sentences: why it needs you, and what happened.>
+
+1. <Option>: <what it leads to, in one line.>
+2. <Option>: <what it leads to, in one line.>
+
+I recommend <option>, because <one sentence>. It matters by <when, or what waits on it>.
+
+<Optional: a link for more depth.>
 ```
 
-Before posting, read the item as the owner would, cold, with no thread open. Rewrite any line that needs the thread to make sense.
+Before posting, read it cold, with no thread open, and rewrite any sentence that needs the thread to make sense. Mark it answered with the owner's words quoted once they reply, in the inbox or in the coordinator's chat, and act on it there. Never act on an answer nobody quoted. When the question changes or goes away, update it or withdraw it with a line saying why, so the owner never decides something stale.
 
-Mark an item `answered` with the owner's words quoted once they answer, in the inbox or in the coordinator's chat, and act on it there. Never act on an answer nobody quoted. When the question changes or goes away, update the item or mark it `withdrawn` with a line saying why, so the owner never decides something stale.
+## Mail
+
+Mail is shorter still: a title and one to three sentences of what happened and what it means for the owner, with an optional link. A sender that already emits events, such as a digest server, writes mail to the inbox instead of a chat message.
 
 ## A shared-context lesson
 
