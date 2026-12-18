@@ -15,7 +15,7 @@ When an entry fits neither, it stays in the project's own chat. Write every entr
 
 ## A decision
 
-A decision reads in about 30 seconds, in 80 words or fewer before the optional link. It is a blend of an email and an issue that actually needs the owner, so they decide without opening a thread or switching context.
+A decision reads in about 30 seconds, in 80 words or fewer before its links. It is a blend of an email and an issue that actually needs the owner, so they decide without opening a thread or switching context.
 
 ```markdown
 ### <project>: <the question the owner answers>
@@ -27,14 +27,19 @@ A decision reads in about 30 seconds, in 80 words or fewer before the optional l
 
 I recommend <option>, because <one sentence>. It matters by <when, or what waits on it>.
 
-<Optional: a link for more depth.>
+Go deeper:
+
+- <link>: <what it holds, such as the pull request with the diff>
+- <link>: <what it holds, such as the thread where it came up>
 ```
+
+Every decision ends with one to three links for going deeper, each saying what it holds: the pull request, issue, document, or thread where the detail lives. The links are for depth only, never for context the owner needs to decide.
 
 Before posting, read it cold, with no thread open, and rewrite any sentence that needs the thread to make sense. Mark it answered with the owner's words quoted once they reply, in the inbox or in the coordinator's chat, and act on it there. Never act on an answer nobody quoted. When the question changes or goes away, update it or withdraw it with a line saying why, so the owner never decides something stale.
 
 ## Mail
 
-Mail is shorter still: a title and one to three sentences of what happened and what it means for the owner, with an optional link. A sender that already emits events, such as a digest server, writes mail to the inbox instead of a chat message.
+Mail is shorter still: a title and one to three sentences of what happened and what it means for the owner, with a link to the full result. A sender that already emits events, such as a digest server, writes mail to the inbox instead of a chat message.
 
 ## A shared-context lesson
 
