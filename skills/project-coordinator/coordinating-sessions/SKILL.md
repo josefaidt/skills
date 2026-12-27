@@ -98,7 +98,7 @@ The rules above refer to these values by name. Each is a starting point: change 
 | Running workstream sessions per coordinator | 5 |
 | Running workers per workstream session, reviewers included | 3 |
 | Split a workstream before its working set passes | Half the session's context window |
-| Compact the coordinator once its context passes | 40% of its window, such as 400k tokens of 1M |
+| Compact the coordinator once its context passes | 40% of the window the harness actually gives, such as about 200k tokens of a 500k window |
 | Run a lesson checkpoint | About every six merges, and when the effort's last change merges |
 | Rounds of the fresh-reader test for an inbox entry | 2 |
 | Longest decision | 80 words before its links, read in about 30 seconds |
