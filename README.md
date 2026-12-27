@@ -66,7 +66,7 @@ skills/                     every skill, which the skills CLI installs
   opening-pull-requests/    from a branch to a reviewed pull request that merges itself
     SKILL.md
     references/
-  coordinating-sessions/    coordinator, threads, and workers, with a tasklist script
+  coordinating-sessions/    project coordinator, workstreams, and workers, with a tasklist script
     SKILL.md
     references/
     scripts/

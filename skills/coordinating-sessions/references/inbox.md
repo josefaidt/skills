@@ -1,6 +1,6 @@
 # Inbox
 
-The owner may run several projects, each with its own coordinator, and a separate assistant that reads across them. The inbox is the hand-off between them: a durable queue the owner's assistant reads, holding what needs the owner and what one project learned that the others could use. Each coordinator writes to it. The owner can still talk to any coordinator directly, so the inbox adds a path and replaces none.
+The owner may run several projects, each with its own project coordinator, and a separate assistant that reads across them. The inbox is the hand-off between them: a durable queue the owner's assistant reads, holding what needs the owner and what one project learned that the others could use. Each project coordinator writes to it. The owner can still talk to any project coordinator directly, so the inbox adds a path and replaces none.
 
 Write to the inbox the owner set up, such as a file, an issue tracker, or a shared memory folder, named in the project's instructions or `AGENTS.md`. When none is set up, raise items in the coordinator's own chat only, and keep them in GitHub as [issues.md](issues.md) sets out.
 
