@@ -1,6 +1,6 @@
 # Skills
 
-Reusable skill definitions for agents. Each skill lives in its own directory with a `SKILL.md` and any supporting reference files. The Group column puts related skills together.
+Reusable skill definitions for agents. Each skill lives in its own directory with a `SKILL.md` and any supporting reference files, either directly under `skills/` or in a folder for the role that loads it, such as `assistant/` or `project-coordinator/`. The Group column puts related skills together.
 
 | Skill | Group | Covers |
 | :-- | :-- | :-- |
@@ -25,7 +25,9 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 | [`learn-mcp-apps`](./learn-mcp-apps/) | Learn MCP Apps | Building and debugging MCP Apps, and what hosts actually do |
 | [`working-with-issues`](./working-with-issues/) | Issues | Addressing an issue, and filing, sizing, and organizing issues a session with no memory can carry |
 | [`opening-pull-requests`](./opening-pull-requests/) | Issues | From a branch to a reviewed pull request that merges itself |
-| [`coordinating-sessions`](./coordinating-sessions/) | Issues | One coordinator handing work to child sessions on the right models, from one bug fix to a milestone |
+| [`coordinating-sessions`](./project-coordinator/coordinating-sessions/) | Project coordinator | One project's coordinator over workstreams that hand code to workers and get a fresh review, writing decisions, mail, and lesson candidates to an inbox |
+| [`triaging-inbox`](./assistant/triaging-inbox/) | Assistant | One ranked batch of the decisions and mail every project wrote, each decidable in about 30 seconds |
+| [`curating-lessons`](./assistant/curating-lessons/) | Assistant | Promoting a lesson to the shared context once a second project reports the same failure and fix |
 | [`new-repo`](./new-repo/) | Setup | Setting up a repository, or checking one: tooling, GitHub settings and required CI, and the docs workflow |
 | [`deploying-with-alchemy`](./deploying-with-alchemy/) | Deploys | Cloudflare deploys with Alchemy: one shared state store, repository tags, guarded releases, and rebuilding lost state |
 
@@ -131,7 +133,7 @@ The pipeline follows Cloudflare's [standards enforcement](https://blog.cloudflar
 | File | Covers |
 | :-- | :-- |
 | [`learn-mcp-apps/references/protocol.md`](./learn-mcp-apps/references/protocol.md) | Resource and tool `_meta.ui`, negotiation, lifecycle, every `ui/*` method, host context, caching, and the spec's own inconsistencies |
-| [`learn-mcp-apps/references/sdk.md`](./learn-mcp-apps/references/sdk.md) | The SDK's entry points, `App`, server helpers, style helpers, `AppBridge`, and the transport |
+| [`learn-mcp-apps/references/sdk.md`](./learn-mcp-apps/references/sdk.md) | The SDK's entry points, `App`, server workers, style workers, `AppBridge`, and the transport |
 | [`learn-mcp-apps/references/patterns.md`](./learn-mcp-apps/references/patterns.md) | Design patterns tied to the constraints that cause them |
 | [`learn-mcp-apps/references/hosts.md`](./learn-mcp-apps/references/hosts.md) | Dated observations of Claude and other hosts, and open questions |
 | [`learn-mcp-apps/references/security.md`](./learn-mcp-apps/references/security.md) | What the host enforces and what the server and View must do |

@@ -1,0 +1,68 @@
+# Inbox
+
+The inbox is where the coordinator's outputs go: a durable queue of decisions, mail, and lesson candidates. Whoever reads it, the owner or a layer above that works across projects, sits outside this skill, so write each entry to stand alone. The owner can still talk to the coordinator directly, so the inbox adds a path and replaces none.
+
+The setup block says where the inbox lives and how to post to it, as [setup.md](setup.md) sets out. When there is none, raise decisions in the coordinator's own chat instead, and keep them in GitHub as [issues.md](issues.md) sets out. Raise each decision in one place, never both.
+
+## Two kinds of entry
+
+The inbox holds two kinds of entry, so the owner can tell at a glance what needs them:
+
+- **Decision**: something only the owner can settle. It is the one kind that interrupts them.
+- **Mail**: for the owner's information only, such as a weekly digest, a finished result, or the lessons a checkpoint applied. Mail never interrupts, and the owner reads it in batches.
+
+When an entry fits neither, it stays in the project's own chat. Write every entry in plain English: short full sentences, everyday words, no jargon, no bare IDs, and no arrows.
+
+## A decision
+
+A decision fits the length in "Defaults" in `SKILL.md`: about 30 seconds to read, before its links. It is a blend of an email and an issue that actually needs the owner, so they decide without opening a thread or switching context.
+
+```markdown
+### <project>: <the question the owner answers>
+
+<Two or three sentences: why it needs you, and what happened.>
+
+1. <Option>: <what it leads to, in one line.>
+2. <Option>: <what it leads to, in one line.>
+
+I recommend <option>, because <one sentence>. It matters by <when, or what waits on it>.
+
+Go deeper:
+
+- <link>: <what it holds, such as the pull request with the diff>
+- <link>: <what it holds, such as the thread where it came up>
+```
+
+Every decision ends with one to three links for going deeper, each saying what it holds: the pull request, issue, document, or thread where the detail lives. The links are for depth only, never for context the owner needs to decide.
+
+Before posting, test it on a fresh reader as [communicating.md](communicating.md) sets out, and rewrite any sentence that needs the thread to make sense. Mark it answered with the owner's words quoted once they reply, in the inbox or in the coordinator's chat, and act on it there. Never act on an answer nobody quoted. When the question changes or goes away, update it or withdraw it with a line saying why, so the owner never decides something stale.
+
+## Mail
+
+Mail is shorter still: a title and one to three sentences of what happened and what it means for the owner, with a link to the full result. A sender that already emits events, such as a digest server, writes mail to the inbox instead of a chat message.
+
+## A lesson candidate
+
+The shared context is what every project draws on: shared skills, standards, and reference notes. Lessons move one way: up from a project into the shared context, then down to the projects that read it. A coordinator never sends a lesson to another project, never acts on another project's lesson before it reaches the shared context, and never edits the shared context directly.
+
+### Where a lesson starts
+
+Every lesson starts in the project's own memory or docs, where the coordinator reconciled it. It becomes a candidate for the shared context only when it passes this check: **state the lesson without the project's names, paths, or domain terms.** A lesson that can't be stated that way stays local and is never posted.
+
+### Posting a candidate
+
+```markdown
+### <the lesson, in a few words, with no project names>
+
+- **Kind:** lesson
+- **Status:** candidate
+- **Project:** <the project that saw it>
+- **Failure:** <what went wrong, stated generally>
+- **Fix:** <what fixed it, stated generally>
+- **Cost:** <what the miss cost, and how many workstreams hit it>
+- **Proposed change:** <the file in the shared context, and the exact wording or check>
+- **Applies to:** <language, platform, harness, and kind of work where it held>
+- **Posted:** <date>
+```
+
+The project field is for whoever curates the shared context, and never reaches another project. What becomes shared, and when, is that layer's call: a candidate posted here changes nothing in another project on its own.

@@ -66,10 +66,11 @@ skills/                     every skill, which the skills CLI installs
   opening-pull-requests/    from a branch to a reviewed pull request that merges itself
     SKILL.md
     references/
-  coordinating-sessions/    one coordinator handing work to child sessions, with a tasklist script
-    SKILL.md
-    references/
-    scripts/
+  project-coordinator/      skills one project's coordinator loads
+    coordinating-sessions/  workstreams and workers, the inbox it writes, and a tasklist script
+  assistant/                skills the owner's cross-project assistant loads
+    triaging-inbox/         one ranked batch of decisions and mail
+    curating-lessons/       promoting lessons to the shared context
   learn-mcp-apps/           MCP Apps protocol, SDK, patterns, and host notes
     SKILL.md
     references/
@@ -146,7 +147,7 @@ Three steps have no REST endpoint: marking a draft ready, turning auto-merge on 
 
 ## Adding a skill
 
-1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. The `name` must match the directory.
+1. Create `skills/<name>/SKILL.md`, or `skills/<role>/<name>/SKILL.md` for a skill one role loads, with `name` and `description` frontmatter. The `name` must match the directory, and be unique across role folders, since the CLI installs by name.
 2. Write a description of at most 250 characters: what the skill does in a phrase, then when to load it, in words the user would say. Leave out what it covers. Claude Code drops whole descriptions when its list of skills runs out of room, so a long one can hide another skill.
 3. Keep `SKILL.md` under 200 lines. State each rule's intent in a line or a table row rather than every case behind it, and put anything the skill needs only sometimes in `references/`, linked from `SKILL.md`, so the agent loads it on demand instead of up front.
 4. Add `user-invocable: false` for skills an agent should load on its own, `disable-model-invocation: true` for skills used once per repository, which then run only when the user types their name, and `argument-hint` for skills a user invokes with arguments.
