@@ -1,6 +1,6 @@
 ---
 name: writing-prose
-description: Rules for prose a person or an agent reads. Use when writing or revising a reply, report, README, skill, AGENTS.md, issue, pull request, commit message, RFC, PRD, proposal, runbook, or docs page, or explaining something plainly.
+description: Rules for prose a person or an agent reads. Use when writing or revising a reply, report, README, skill, AGENTS.md, issue, pull request, commit message, RFC, PRD, VISION.md, proposal, runbook, or docs page, or explaining something plainly.
 ---
 
 # Writing prose
@@ -76,6 +76,7 @@ Pick the kind before writing, and keep one document to one kind. Split and link 
 | PRD | What a feature must do, for whom, and how to tell it is done | [references/prd.md](references/prd.md) |
 | Design document | How the product will deliver one PRD, traced to its acceptance criteria | [references/design-doc.md](references/design-doc.md) |
 | RFC | Why a feature exists, its behavior as MUST and SHOULD statements, and its design, in one file one person approves | [references/rfc.md](references/rfc.md) |
+| Vision document | What the project is for, for whom, and the experience it aims for, with no tactical detail | [references/vision.md](references/vision.md) |
 | Business document | A product or business analysis for stakeholders | [references/business-doc.md](references/business-doc.md) |
 | Proposal | Options weighed against tenets, and a recommendation | [references/proposal.md](references/proposal.md), with [tenets](references/tenets.md) and [FAQs](references/faqs.md) |
 
@@ -99,7 +100,7 @@ These read as polished but mark text as generated. Each has a fuller entry in [r
 ## Before you publish
 
 1. **Sweep.** With `references/anti-patterns.md` open, scan the draft section by section, fix each tell or keep it for a stated reason, and read once more for new ones. Sweep once the content settles, not mid-draft.
-2. **Review.** Read for redundancy between sections, whether each section advances the point, tone, and rhythm. Check any budget the document's reference file sets, and that anything a revision added is set up and followed through everywhere it touches.
+2. **Review.** Read for redundancy between sections, whether each section advances the point, tone, and rhythm. Check any budget the document's reference file sets, and that anything a revision added is set up and followed through everywhere it touches. For a vision document, run the replacement test in `references/vision.md` on each sentence.
 3. **Delegate only as a backstop.** A reviewer catches only what its prompt names, so name the tell classes when the user asks for one.
 
 Skip both for a reply in a conversation, a typo fix, a date change, or text the user has already approved.
