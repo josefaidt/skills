@@ -1,6 +1,6 @@
 # Communicating
 
-These rules hold whenever a session writes to another person or agent: a decision or mail for the owner, a report to the coordinator, or a brief for a lead or helper.
+These rules hold whenever a session writes to another person or agent: a decision or mail for the owner, a report to the coordinator, or a brief for a lead or worker.
 
 ## Model the reader
 

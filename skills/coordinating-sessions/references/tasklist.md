@@ -1,6 +1,6 @@
 # Tasklist
 
-The tasklist turns a milestone's open issues into a worklist for the coordinator: what to start, in what order, which workstreams run side by side, and which tier each change's helper runs on. Each workstream gets one lead.
+The tasklist turns a milestone's open issues into a worklist for the coordinator: what to start, in what order, which workstreams run side by side, and which tier each change's worker runs on. Each workstream gets one lead.
 
 ## Procedure
 
@@ -22,7 +22,7 @@ The tasklist turns a milestone's open issues into a worklist for the coordinator
 ```markdown
 | Workstream | Order | Issue | Size | Tier | Effort | Note |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| Tokens | 1 | [#4](https://github.com/<owner>/<repo>/issues/4) Move token helpers into their own module | sm | Small | medium | Moves code #5 would otherwise edit |
+| Tokens | 1 | [#4](https://github.com/<owner>/<repo>/issues/4) Move token workers into their own module | sm | Small | medium | Moves code #5 would otherwise edit |
 | Tokens | 2 | [#5](https://github.com/<owner>/<repo>/issues/5) Expire reset links after 30 minutes | md | Mid-size | high |  |
 | Limits | 1 | [#7](https://github.com/<owner>/<repo>/issues/7) Rate-limit reset requests | md | Mid-size | high | Concurrent requests per account |
 | Keys | 1 | [#11](https://github.com/<owner>/<repo>/issues/11) Sign reset tokens with rotating keys | lg | Largest | highest | New trust boundary: signing keys |

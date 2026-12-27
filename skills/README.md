@@ -25,7 +25,7 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 | [`learn-mcp-apps`](./learn-mcp-apps/) | Learn MCP Apps | Building and debugging MCP Apps, and what hosts actually do |
 | [`working-with-issues`](./working-with-issues/) | Issues | Addressing an issue, and filing, sizing, and organizing issues a session with no memory can carry |
 | [`opening-pull-requests`](./opening-pull-requests/) | Issues | From a branch to a reviewed pull request that merges itself |
-| [`coordinating-sessions`](./coordinating-sessions/) | Issues | A coordinator over workstream leads that hand code to helpers and get a fresh review, with lessons and decisions climbing to a cross-project inbox |
+| [`coordinating-sessions`](./coordinating-sessions/) | Issues | A coordinator over workstream leads that hand code to workers and get a fresh review, with lessons and decisions climbing to a cross-project inbox |
 | [`new-repo`](./new-repo/) | Setup | Setting up a repository, or checking one: tooling, GitHub settings and required CI, and the docs workflow |
 | [`deploying-with-alchemy`](./deploying-with-alchemy/) | Deploys | Cloudflare deploys with Alchemy: one shared state store, repository tags, guarded releases, and rebuilding lost state |
 
@@ -131,7 +131,7 @@ The pipeline follows Cloudflare's [standards enforcement](https://blog.cloudflar
 | File | Covers |
 | :-- | :-- |
 | [`learn-mcp-apps/references/protocol.md`](./learn-mcp-apps/references/protocol.md) | Resource and tool `_meta.ui`, negotiation, lifecycle, every `ui/*` method, host context, caching, and the spec's own inconsistencies |
-| [`learn-mcp-apps/references/sdk.md`](./learn-mcp-apps/references/sdk.md) | The SDK's entry points, `App`, server helpers, style helpers, `AppBridge`, and the transport |
+| [`learn-mcp-apps/references/sdk.md`](./learn-mcp-apps/references/sdk.md) | The SDK's entry points, `App`, server workers, style workers, `AppBridge`, and the transport |
 | [`learn-mcp-apps/references/patterns.md`](./learn-mcp-apps/references/patterns.md) | Design patterns tied to the constraints that cause them |
 | [`learn-mcp-apps/references/hosts.md`](./learn-mcp-apps/references/hosts.md) | Dated observations of Claude and other hosts, and open questions |
 | [`learn-mcp-apps/references/security.md`](./learn-mcp-apps/references/security.md) | What the host enforces and what the server and View must do |

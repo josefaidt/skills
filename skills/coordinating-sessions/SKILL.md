@@ -1,11 +1,11 @@
 ---
 name: coordinating-sessions
-description: Coordinate work across sessions, with a coordinator over workstream leads that delegate to helpers. Use before starting or proposing a session, when a request holds work that can ship alone, or when asked to coordinate or run a milestone.
+description: Coordinate work across sessions, with a coordinator over workstream leads that delegate to workers. Use before starting or proposing a session, when a request holds work that can ship alone, or when asked to coordinate or run a milestone.
 ---
 
 # Coordinating sessions
 
-Work runs in two tiers. The **coordinator** is the session the owner talks to about one project. It cuts the effort into workstreams, starts a **lead** for each one, sequences work between leads, and reconciles what the leads learn. A lead is one session on the largest model that owns a workstream from start to merge. It plans the work, hands the writing of code to **helpers**, has a fresh helper review each change, and reports to the coordinator. Helpers are subagents inside the lead's session.
+Work runs in two tiers. The **coordinator** is the session the owner talks to about one project. It cuts the effort into workstreams, starts a **lead** for each one, sequences work between leads, and reconciles what the leads learn. A lead is one session on the largest model that owns a workstream from start to merge. It plans the work, hands the writing of code to **workers**, has a fresh worker review each change, and reports to the coordinator. Workers are subagents inside the lead's session.
 
 Each role has its own prompt in `references/`, as "References" lists.
 
@@ -26,27 +26,28 @@ Anything else stays with the coordinator, such as a question, a small edit, or a
 | Role | Owns | Never |
 | :-- | :-- | :-- |
 | Coordinator | Talking to the owner about this project, cutting workstreams, starting leads, sequencing between them, the shared docs, and reconciling lessons | Writes code or reviews a lead's change |
-| Lead | One workstream: its plan, its order of changes, briefing helpers, settling review findings, merging, and filtering its helpers' lessons | Reviews a change it wrote, edits shared docs, or starts work outside its workstream |
-| Author helper | One change, briefed by the lead: the code, its tests, and a report | Reviews its own change |
-| Review helper | One change it did not write: a review against the repository's written rules, with fresh context | Widens the change beyond its brief |
+| Lead | One workstream: its plan, its order of changes, briefing workers, settling review findings, merging, and filtering its workers' lessons | Reviews a change it wrote, edits shared docs, or starts work outside its workstream |
+| Author worker | One change, briefed by the lead: the code, its tests, and a report | Reviews its own change |
+| Review worker | One change it did not write: a review against the repository's written rules, with fresh context | Widens the change beyond its brief |
 
-Start each lead as a session the owner can open and talk to, with its own working copy. A lead starts its helpers as subagents. When the harness gives a lead no subagents, the lead writes the code itself and asks the coordinator for a second session to review it, since no change merges on its author's review alone.
+Start each lead as a session the owner can open and talk to, with its own working copy. A lead starts its workers as subagents and starts no sessions of its own. When the harness gives a lead no subagents, the lead writes the code itself and asks the coordinator for a second session to review it, since no change merges on its author's review alone.
 
 ## Running leads
 
-1. **Cap running leads at five.** Queue the rest in the order they unblock, and start the next when one finishes. Each running lead adds reports to the coordinator's context, and past five it loses track of them.
-2. **Give each lead its workstream whole**: the issues in order, the base branch at the current remote `main`, the files other leads are changing, and what the owner asked, as [references/prompts/lead.md](references/prompts/lead.md) sets out.
-3. **Sequence only between leads.** Inside a workstream, the lead orders the work. Between workstreams, the coordinator names which change merges first and which lead rebases.
-4. **Re-plan as leads report.** A merge can unblock another workstream. Start what it unblocks, or add it to a running lead's workstream when it touches the same files.
+1. **Cap running leads at five.** Queue the rest in the order they unblock, and start the next when one finishes. Each running lead adds reports to the coordinator's context, and past five it loses track of them. A review session the coordinator starts for a lead with no subagents counts toward the five.
+2. **Cap each lead at three running workers**, review workers included. The lead queues the rest, so its own context holds no more reports than it can settle.
+3. **Give each lead its workstream whole**: the issues in order, the base branch at the current remote `main`, the files other leads are changing, and what the owner asked, as [references/prompts/lead.md](references/prompts/lead.md) sets out.
+4. **Sequence only between leads.** Inside a workstream, the lead orders the work. Between workstreams, the coordinator names which change merges first and which lead rebases.
+5. **Re-plan as leads report.** A merge can unblock another workstream. Start what it unblocks, or add it to a running lead's workstream when it touches the same files.
 
-A small task needs no lead. The coordinator runs it the way a lead would: a helper writes it, and a second helper reviews it.
+A small task needs no lead. The coordinator runs it the way a lead would: a worker writes it, and a second worker reviews it.
 
 ## When to split a lead
 
 Split by the lead's working set, never by the size of its pull requests. A pull request can be a whole workstream early in a project and a one-line style fix later. The working set is what the lead must hold in mind to take its next step: the plan, the decisions still open, and the unmerged diffs and reports it has not closed. Reports and diffs it has merged and written down don't count, since it can read them again.
 
 1. **Compaction mid-workstream is the hard signal.** A lead whose context compacted before its workstream finished splits, since its next report can forget a decision it made.
-2. **Split before then** when the working set would pass about half the lead's context window, which leaves room for helper reports and review findings.
+2. **Split before then** when the working set would pass about half the lead's context window, which leaves room for worker reports and review findings.
 3. **Split along a seam** when the plan has two parts that share no files. Otherwise finish the open changes first, and start a second lead for the rest.
 
 ## Keeping the coordinator's context small
@@ -57,7 +58,7 @@ The coordinator outlives every lead, so it keeps its state outside its context: 
 
 Lessons climb, and each layer filters what the layer below can't judge, since a lesson learned in one workstream is learned in a silo.
 
-1. **Helpers report lessons** in their report to the lead.
+1. **Workers report lessons** in their report to the lead.
 2. **The lead filters them.** It merges duplicates, drops what held for one change only, and marks each lesson it keeps as local to the workstream or possibly general. It never decides a lesson is general.
 3. **The coordinator reconciles them** against the other workstreams and the core workflow: `AGENTS.md`, the standards, the skills, and the owner's decisions. Only the coordinator changes those files. A lesson that can be stated without the project's names, paths, or domain terms is posted as a candidate for the shared context, as [references/inbox.md](references/inbox.md) sets out. Every other lesson stays in the project.
 
@@ -67,9 +68,9 @@ The coordinator runs a checkpoint after about six merges and when the effort's l
 
 ## Models
 
-The coordinator and every lead run on the largest model at the highest effort the harness offers. A helper runs on the tier its change's size names. Size measures the reasoning the change leaves its helper, never its line count.
+The coordinator and every lead run on the largest model at the highest effort the harness offers. A worker runs on the tier its change's size names. Size measures the reasoning the change leaves its worker, never its line count.
 
-| Change                   | Helper tier       | Effort   |
+| Change                   | Worker tier       | Effort   |
 | :----------------------- | :---------------- | :------- |
 | `size:sm`                | Small, fast model | `medium` |
 | `size:md`                | Mid-size model    | `high`   |
@@ -90,7 +91,7 @@ Keep going between reports without waiting to be told, and tell the owner in a f
 
 ## What waits on the owner
 
-Leads and helpers bring each of these to the coordinator, never to the owner. The coordinator raises each one in its own chat and in the inbox, as [references/owner.md](references/owner.md) sets out. When `AGENTS.md` gives a standing approval, only what it keeps for the owner waits on them.
+Leads and workers bring each of these to the coordinator, never to the owner. The coordinator raises each one in its own chat and in the inbox, as [references/owner.md](references/owner.md) sets out. When `AGENTS.md` gives a standing approval, only what it keeps for the owner waits on them.
 
 1. **A new effort**, such as a milestone or the RFC for a new feature.
 2. **A change users would notice**, meaning what a user sees, does, or pays, or what data the product keeps.
@@ -106,7 +107,7 @@ Leads and helpers bring each of these to the coordinator, never to the owner. Th
 | Load | When |
 | :-- | :-- |
 | [references/prompts/lead.md](references/prompts/lead.md) | Starting a lead, or working as one |
-| [references/prompts/helpers.md](references/prompts/helpers.md) | Briefing an author helper or a review helper |
+| [references/prompts/workers.md](references/prompts/workers.md) | Briefing an author worker or a review worker |
 | [references/communicating.md](references/communicating.md) | Writing to the owner or another session: a decision, mail, report, or brief |
 | [references/inbox.md](references/inbox.md) | Writing a decision or a cross-project lesson for the owner's inbox |
 | [references/prompts/assistant.md](references/prompts/assistant.md) | Working as the owner's assistant across projects: triage and curation |
