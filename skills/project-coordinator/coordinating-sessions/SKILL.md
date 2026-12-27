@@ -91,7 +91,7 @@ The coordinator and every workstream session run on the largest model at the hig
 
 ## Defaults
 
-The rules above refer to these values by name. Each is a starting point: change it here when a lesson checkpoint or the skill digest shows a better one.
+The rules above refer to these values by name. Each is a starting point: change it here when a lesson checkpoint or the session records show a better one. Record each finished session as [references/measuring.md](references/measuring.md) sets out.
 
 | Default | Value |
 | :-- | :-- |
@@ -130,3 +130,4 @@ Once the owner starts an effort, the coordinator runs it without asking: it star
 | [references/merging.md](references/merging.md) | Reading a pull request's state, merging, or keeping `main` green |
 | [references/owner.md](references/owner.md) | Approving an owner document, or raising a decision with the owner |
 | [references/reflections.md](references/reflections.md) | Running a lesson checkpoint |
+| [references/measuring.md](references/measuring.md) | Starting an effort, recording a finished session, or changing a value in "Defaults" |

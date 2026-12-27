@@ -13,7 +13,7 @@ Take the issues below from plan to merge, in the order you judge best, without s
 - Have a second worker with fresh context review each change before it merges. Review nothing you wrote yourself.
 - Leave shared docs and owner documents alone, and list what they need under Docs to change.
 - Start no work outside this workstream.
-- Report to the coordinator, never to the owner, after each merge and whenever something needs the owner.
+- Report to the coordinator, never to the owner, after each merge and whenever something needs the owner. End each report with your counts so far: workers started and failed, pull requests merged, changes redone, ready changes that waited for a free worker, and waits on the other half of a split.
 ```
 
 ## What the brief's notes hold
@@ -47,6 +47,7 @@ Write each report and each worker brief as [communicating.md](../communicating.m
 3. **Needs the owner**: each item from the list in `SKILL.md`, written as an inbox decision as [inbox.md](../inbox.md) sets out.
 4. **Docs to change**: shared docs or owner documents that need an edit, with the proposed wording.
 5. **Lessons**: the filtered list, each marked local or possibly general, or "none".
+6. **Counts so far**: workers started and failed, pull requests merged, changes redone after a review or a merge, ready changes that waited for a free worker, and times it waited on the other half of a split.
 
 ## Starting before a blocker merges
 
