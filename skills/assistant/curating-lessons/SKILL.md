@@ -1,0 +1,35 @@
+---
+name: curating-lessons
+description: Promote lessons that projects post as candidates into the shared context everyone reads. Use as the owner's assistant on the weekly curation run, or when asked to review lesson candidates or update the shared context.
+---
+
+# Curating lessons
+
+The shared context is what every project draws on: shared skills, standards, and reference notes. Lessons move one way, up from a project into the shared context and then down to the projects that read it. Each project's coordinator posts a lesson as a **candidate** in the inbox only when it can state the lesson without the project's names, paths, or domain terms. Curation decides which candidates become shared.
+
+One project's lesson is an anecdote, and two is a pattern. So a candidate becomes shared only when a second project, working on its own, hits the same failure and finds the same fix.
+
+## When it runs
+
+Run curation once a week, on a schedule. An inbox event only signals that a candidate arrived, and curation waits for the weekly run, since a match needs candidates from more than one project.
+
+## What a candidate holds
+
+Each candidate gives the failure and the fix stated generally, what the miss cost, a proposed change to a shared file with its exact wording, where it held (language, platform, harness, and kind of work), the project that posted it, and the date.
+
+## Procedure
+
+1. **Read the candidates** posted since the last run, and every open candidate from earlier.
+2. **Match them.** Two candidates match when they describe the same failure with the same fix, posted by two projects that never saw each other's. The same failure with different fixes is a choice for the owner, with both fixes.
+3. **Write each match as one proposal**: the general lesson, the shared file and the exact wording or check, the evidence from both projects stated without their names or data, and the tags both share.
+4. **Check it against the shared context.** Read the destination file whole. Drop a proposal the file already says, and rewrite one that contradicts it or a decision the owner made.
+5. **Expire old candidates.** A candidate with no match after about eight weeks expires. It stays in its own project's memory.
+6. **Bring the owner one batch** as a single decision in the inbox, with each proposal's take-or-skip recommendation, and change the shared context only as they approve.
+
+## Tags
+
+A promoted lesson carries the tags both projects share. A project loads only the lessons whose tags match it, so a lesson learned in two Rust projects never reaches a TypeScript one. Leave a tag off rather than guess it.
+
+## What never crosses
+
+The project field on a candidate is for curation alone. A proposal, a tag, and the shared file never name a project or carry its data, and no project ever hears another project's candidate.

@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository. `CLAUDE.md` is a symlink 
 
 ## What this is
 
-Josef's agent skills, one folder each under `skills/`, which other repositories install with the skills CLI and pin in their own `skills-lock.json`. `plugins/writing/` holds the one plugin, which ships only the Simplified English output style. [`README.md`](README.md) and [`skills/README.md`](skills/README.md) describe the layout and every skill.
+Josef's agent skills, one folder each under `skills/` or under a role folder such as `skills/assistant/`, which other repositories install with the skills CLI and pin in their own `skills-lock.json`. `plugins/writing/` holds the one plugin, which ships only the Simplified English output style. [`README.md`](README.md) and [`skills/README.md`](skills/README.md) describe the layout and every skill.
 
 ## Writing a skill
 

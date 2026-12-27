@@ -1,8 +1,8 @@
 # Inbox
 
-The owner may run several projects, each with its own project coordinator, and a separate assistant that reads across them. The inbox is the hand-off between them: a durable queue the owner's assistant reads, holding what needs the owner and what one project learned that the others could use. Each project coordinator writes to it. The owner can still talk to any project coordinator directly, so the inbox adds a path and replaces none.
+The inbox is where the coordinator's outputs go: a durable queue of decisions, mail, and lesson candidates. Whoever reads it, the owner or a layer above that works across projects, sits outside this skill, so write each entry to stand alone. The owner can still talk to the coordinator directly, so the inbox adds a path and replaces none.
 
-Write to the inbox the owner set up, such as a file, an issue tracker, or a shared memory folder, named in the project's instructions or `AGENTS.md`. When none is set up, raise items in the coordinator's own chat only, and keep them in GitHub as [issues.md](issues.md) sets out.
+Write to the inbox the owner set up, such as a file, an issue tracker, or a shared memory folder, named in the project's instructions or `AGENTS.md`. When none is set up, raise decisions in the coordinator's own chat instead, and keep them in GitHub as [issues.md](issues.md) sets out. Raise each decision in one place, never both.
 
 ## Two kinds of entry
 
@@ -15,7 +15,7 @@ When an entry fits neither, it stays in the project's own chat. Write every entr
 
 ## A decision
 
-A decision reads in about 30 seconds, in 80 words or fewer before its links. It is a blend of an email and an issue that actually needs the owner, so they decide without opening a thread or switching context.
+A decision fits the length in "Defaults" in `SKILL.md`: about 30 seconds to read, before its links. It is a blend of an email and an issue that actually needs the owner, so they decide without opening a thread or switching context.
 
 ```markdown
 ### <project>: <the question the owner answers>
@@ -41,7 +41,7 @@ Before posting, test it on a fresh reader as [communicating.md](communicating.md
 
 Mail is shorter still: a title and one to three sentences of what happened and what it means for the owner, with a link to the full result. A sender that already emits events, such as a digest server, writes mail to the inbox instead of a chat message.
 
-## A shared-context lesson
+## A lesson candidate
 
 The shared context is what every project draws on: shared skills, standards, and reference notes. Lessons move one way: up from a project into the shared context, then down to the projects that read it. A coordinator never sends a lesson to another project, never acts on another project's lesson before it reaches the shared context, and never edits the shared context directly.
 
@@ -65,8 +65,4 @@ Every lesson starts in the project's own memory or docs, where the coordinator r
 - **Posted:** <date>
 ```
 
-The project field is for the assistant, which never passes it on to another project.
-
-### How a candidate becomes shared
-
-One project's lesson is an anecdote, and two is a pattern. The assistant promotes a candidate only once a second project independently reports the same failure with the same fix, tags it by where it applies, and expires candidates no project matches, as [prompts/assistant.md](prompts/assistant.md) sets out under "Curation". The owner approves each promotion before the shared context changes.
+The project field is for whoever curates the shared context, and never reaches another project. What becomes shared, and when, is that layer's call: a candidate posted here changes nothing until the owner approves it.

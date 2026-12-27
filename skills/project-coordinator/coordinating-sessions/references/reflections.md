@@ -24,7 +24,7 @@ The workstream session sends its list in each report, as [prompts/workstream.md]
 
 ## 3. The coordinator reconciles
 
-After about six merges across all workstreams, and when the effort's last change merges, the coordinator takes every workstream session's list and checks each lesson against the whole effort. A lesson that fails a check is dropped, rewritten until it passes, or brought to the owner as a choice.
+At each checkpoint in "Defaults" in `SKILL.md`, the coordinator takes every workstream session's list and checks each lesson against the whole effort. A lesson that fails a check is dropped, rewritten until it passes, or brought to the owner as a choice.
 
 | Check | How |
 | :-- | :-- |
@@ -33,14 +33,14 @@ After about six merges across all workstreams, and when the effort's last change
 | It fits the core workflow | Search the repository's `AGENTS.md`, contributing guide, standards, design documents, decision records, and skills for the same topic. A line that disagrees with any of them, or with a decision the owner made, is rewritten to agree or dropped |
 | It goes with the grain | A lesson that pulls toward a pattern the project rejected on purpose is dropped, however well it worked in one workstream |
 | It breaks nothing | Run a proposed check or lint rule against the whole tree, and a proposed hook once. A check that flags existing code ships with those fixes in the same change |
-| It lands in the right place | A lesson one workstream needs goes in that workstream session's next briefs, not in a shared file. A lesson one repository needs goes in that repository's docs. A lesson that holds beyond this project goes to the inbox as a shared-context lesson, as [inbox.md](inbox.md) sets out, with nothing private from this one |
+| It lands in the right place | A lesson one workstream needs goes in that workstream session's next briefs, not in a shared file. A lesson one repository needs goes in that repository's docs. A lesson that holds beyond this project goes to the inbox as a lesson candidate, as [inbox.md](inbox.md) sets out, with nothing private from this one |
 | It earns its place | Weigh what the miss cost and how often it will recur against what the change costs to keep. A line in a file every session loads costs every session |
 
 Add the coordinator's own lessons, such as a brief or a workstream cut that went wrong, and check them the same way.
 
 ## 4. Bring the owner one batch
 
-Write one message in the chat where the owner talks to the coordinator, in plain English, and one inbox decision that sums up the batch. For each proposal, give:
+Raise the batch as one decision, as [owner.md](owner.md) sets out, in plain English. For each proposal, give:
 
 1. Take or skip, as your recommendation.
 2. The problem, which workstreams hit it, and what it cost.

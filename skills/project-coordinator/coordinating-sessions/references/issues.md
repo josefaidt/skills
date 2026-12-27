@@ -19,7 +19,7 @@ Re-run the tasklist after several merges, and whenever a workstream session repo
 
 Each question under Decisions and each review finding a session skipped becomes one of these:
 
-1. An owner question, raised in the coordinator's chat and the inbox, as [owner.md](owner.md) sets out.
+1. An owner question, raised as [owner.md](owner.md) sets out.
 2. A filed issue, in the milestone when it blocks the effort, and without one when it doesn't.
 3. An item you drop, named to the owner with the reason.
 

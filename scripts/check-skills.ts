@@ -12,7 +12,11 @@ import { dirname, join } from "node:path"
 import { YAML } from "bun"
 import { z } from "zod"
 
-/* The folder every skill lives in, where the skills CLI finds them. */
+/*
+  The folder every skill lives in, where the skills CLI finds them: `skills/<name>/`, or
+  `skills/<role>/<name>/` for skills grouped by the role that loads them. A role folder holds no
+  SKILL.md of its own, since the CLI lets a shallower one hide the skills below it.
+*/
 const SOURCE = "skills"
 
 const MAX_DESCRIPTION = 250
@@ -82,7 +86,7 @@ const NAMES_SKILLS = [
   "skills/new-repo/references/typescript-monorepo/agents.md",
   "skills/new-repo/references/docs-workflow/scaffold.md",
   "skills/coding-standards/references/format.md",
-  "skills/coordinating-sessions/references/reflections.md",
+  "skills/project-coordinator/coordinating-sessions/references/reflections.md",
 ] as const
 
 const Marketplace = z.object({
@@ -137,12 +141,38 @@ function isFolder(entry: Dirent): boolean {
   return entry.isDirectory()
 }
 
+/* A skill's name and its folder under the repository root, such as `skills/assistant/triaging-inbox`. */
+interface Skill {
+  name: string
+  folder: string
+}
+
+function findSkills(): Skill[] {
+  const found: Skill[] = []
+  for (const entry of readdirSync(join(root, SOURCE), { withFileTypes: true }).filter(isFolder)) {
+    const folder = `${SOURCE}/${entry.name}`
+    if (existsSync(join(root, folder, "SKILL.md"))) {
+      found.push({ name: entry.name, folder })
+      continue
+    }
+    const nested = readdirSync(join(root, folder), { withFileTypes: true }).filter(isFolder)
+    if (nested.length === 0) {
+      problems.push(`${folder}: no SKILL.md, and no skill folders inside it`)
+    }
+    for (const child of nested) {
+      found.push({ name: child.name, folder: `${folder}/${child.name}` })
+    }
+  }
+  return found
+}
+
+function skillOf(path: string): Skill | undefined {
+  return skills.find((skill) => path.startsWith(`${skill.folder}/`))
+}
+
 function checkLinks(path: string): void {
   // A skill is installed alone, so a link out of its folder breaks wherever it is installed
-  const folder =
-    path.startsWith(`${SOURCE}/`) && path !== `${SOURCE}/README.md`
-      ? dirname(path).split("/").slice(0, 2).join("/")
-      : undefined
+  const folder = skillOf(path)?.folder
   let isFenced = false
   for (const line of read(path).split("\n")) {
     if (/^\s*```/.test(line)) {
@@ -169,16 +199,15 @@ function checkLinks(path: string): void {
 
 const { plugins } = Marketplace.parse(JSON.parse(read(".claude-plugin/marketplace.json")))
 const skillsReadme = read("skills/README.md")
-const names = readdirSync(join(root, SOURCE), { withFileTypes: true })
-  .filter(isFolder)
-  .map((entry) => entry.name)
+const skills = findSkills()
+const names = skills.map((skill) => skill.name)
 const documents = readdirSync(join(root, SOURCE), { recursive: true, encoding: "utf8" })
-  .filter((file) => file.endsWith(".md") && names.some((name) => file.startsWith(`${name}/`)))
   .map((file) => `${SOURCE}/${file}`)
+  .filter((file) => file.endsWith(".md") && skillOf(file) !== undefined)
   .concat(`${SOURCE}/README.md`)
 
-function checkSkill(name: string): void {
-  const path = `skills/${name}/SKILL.md`
+function checkSkill({ name, folder }: Skill): void {
+  const path = `${folder}/SKILL.md`
   if (!existsSync(join(root, path))) {
     problems.push(`${path}: missing`)
     return
@@ -213,7 +242,7 @@ function checkSkill(name: string): void {
   if (lines > MAX_LINES) {
     problems.push(`${path}: ${lines} lines, over ${MAX_LINES}`)
   }
-  if (!skillsReadme.includes(`](./${name}/)`)) {
+  if (!skillsReadme.includes(`](./${folder.slice(SOURCE.length + 1)}/)`)) {
     problems.push(`${path}: no row in skills/README.md`)
   }
 }
@@ -229,11 +258,11 @@ function checkText(path: string): void {
   }
 }
 
-function checkLanguageNeutral(name: string): void {
+function checkLanguageNeutral({ name, folder }: Skill): void {
   if (LANGUAGE_SKILLS.has(name)) {
     return
   }
-  const path = `skills/${name}/SKILL.md`
+  const path = `${folder}/SKILL.md`
   if (!existsSync(join(root, path))) {
     return
   }
@@ -258,7 +287,7 @@ function checkLanguageNeutral(name: string): void {
 }
 
 function checkStandsAlone(path: string): void {
-  const own = path.split("/")[1]
+  const own = skillOf(path)?.name
   if (path === "skills/README.md" || NAMES_SKILLS.some((file) => file === path)) {
     return
   }
@@ -271,9 +300,16 @@ function checkStandsAlone(path: string): void {
   }
 }
 
-for (const name of names) {
-  checkSkill(name)
-  checkLanguageNeutral(name)
+const seen = new Set<string>()
+for (const skill of skills) {
+  if (seen.has(skill.name)) {
+    problems.push(
+      `${skill.folder}: another skill is named ${skill.name}, and the CLI installs by name`,
+    )
+  }
+  seen.add(skill.name)
+  checkSkill(skill)
+  checkLanguageNeutral(skill)
 }
 
 for (const { name, source, outputStyles } of plugins) {

@@ -16,6 +16,6 @@ For an inbox entry, or any message that leaves its project, test the draft on a 
 
 1. Give the draft alone to a fresh subagent with no context, and ask it to say back what the message asks, why, and what the reader should do.
 2. Rewrite every point it got wrong or had to guess, and shorten what it got right.
-3. Repeat with a new subagent each round, for at most two rounds.
+3. Repeat with a new subagent each round, up to the rounds in "Defaults" in `SKILL.md`.
 
 Stop when a fresh reader gets everything, or when shortening further would lose clarity, completeness, or a natural voice. Other messages, such as a report to the coordinator or a brief, skip the loop and get a cold read of your own instead.

@@ -1,6 +1,6 @@
 # Skills
 
-Reusable skill definitions for agents. Each skill lives in its own directory with a `SKILL.md` and any supporting reference files. The Group column puts related skills together.
+Reusable skill definitions for agents. Each skill lives in its own directory with a `SKILL.md` and any supporting reference files, either directly under `skills/` or in a folder for the role that loads it, such as `assistant/` or `project-coordinator/`. The Group column puts related skills together.
 
 | Skill | Group | Covers |
 | :-- | :-- | :-- |
@@ -25,7 +25,9 @@ Reusable skill definitions for agents. Each skill lives in its own directory wit
 | [`learn-mcp-apps`](./learn-mcp-apps/) | Learn MCP Apps | Building and debugging MCP Apps, and what hosts actually do |
 | [`working-with-issues`](./working-with-issues/) | Issues | Addressing an issue, and filing, sizing, and organizing issues a session with no memory can carry |
 | [`opening-pull-requests`](./opening-pull-requests/) | Issues | From a branch to a reviewed pull request that merges itself |
-| [`coordinating-sessions`](./coordinating-sessions/) | Issues | A project coordinator over workstreams that hand code to workers and get a fresh review, with lessons and decisions climbing to a cross-project inbox |
+| [`coordinating-sessions`](./project-coordinator/coordinating-sessions/) | Project coordinator | One project's coordinator over workstreams that hand code to workers and get a fresh review, writing decisions, mail, and lesson candidates to an inbox |
+| [`triaging-inbox`](./assistant/triaging-inbox/) | Assistant | One ranked batch of the decisions and mail every project wrote, each decidable in about 30 seconds |
+| [`curating-lessons`](./assistant/curating-lessons/) | Assistant | Promoting a lesson to the shared context once a second project reports the same failure and fix |
 | [`new-repo`](./new-repo/) | Setup | Setting up a repository, or checking one: tooling, GitHub settings and required CI, and the docs workflow |
 | [`deploying-with-alchemy`](./deploying-with-alchemy/) | Deploys | Cloudflare deploys with Alchemy: one shared state store, repository tags, guarded releases, and rebuilding lost state |
 
