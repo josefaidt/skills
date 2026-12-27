@@ -35,7 +35,7 @@ Go deeper:
 
 Every decision ends with one to three links for going deeper, each saying what it holds: the pull request, issue, document, or thread where the detail lives. The links are for depth only, never for context the owner needs to decide.
 
-Before posting, read it cold, with no thread open, and rewrite any sentence that needs the thread to make sense. Mark it answered with the owner's words quoted once they reply, in the inbox or in the coordinator's chat, and act on it there. Never act on an answer nobody quoted. When the question changes or goes away, update it or withdraw it with a line saying why, so the owner never decides something stale.
+Before posting, test it on a fresh reader as [communicating.md](communicating.md) sets out, and rewrite any sentence that needs the thread to make sense. Mark it answered with the owner's words quoted once they reply, in the inbox or in the coordinator's chat, and act on it there. Never act on an answer nobody quoted. When the question changes or goes away, update it or withdraw it with a line saying why, so the owner never decides something stale.
 
 ## Mail
 

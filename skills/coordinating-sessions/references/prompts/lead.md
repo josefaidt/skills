@@ -33,7 +33,7 @@ Tell the coordinator when the workstream needs splitting, as `SKILL.md` sets out
 
 ## What every report holds
 
-Each report to the coordinator holds these sections, so the coordinator can read it in a minute:
+Write each report and each helper brief as [communicating.md](../communicating.md) sets out. Each report to the coordinator holds these sections, so the coordinator can read it in a minute:
 
 1. **Done**: each pull request merged or open, and what it changes.
 2. **Decisions**: each question the lead answered itself, with its pick, and each it left open.

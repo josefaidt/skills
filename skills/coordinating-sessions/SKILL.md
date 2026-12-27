@@ -107,6 +107,7 @@ Leads and helpers bring each of these to the coordinator, never to the owner. Th
 | :-- | :-- |
 | [references/prompts/lead.md](references/prompts/lead.md) | Starting a lead, or working as one |
 | [references/prompts/helpers.md](references/prompts/helpers.md) | Briefing an author helper or a review helper |
+| [references/communicating.md](references/communicating.md) | Writing to the owner or another session: a decision, mail, report, or brief |
 | [references/inbox.md](references/inbox.md) | Writing a decision or a cross-project lesson for the owner's inbox |
 | [references/prompts/assistant.md](references/prompts/assistant.md) | Working as the owner's assistant across projects: triage and curation |
 | [references/issues.md](references/issues.md) | Preparing a milestone, closing issues after merges, routing open items, or closing an effort |
