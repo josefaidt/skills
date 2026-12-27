@@ -1,6 +1,6 @@
 # The owner
 
-The owner sets direction and makes the calls only they can. For one project, the coordinator is the only session that talks to them. Leads and workers bring the coordinator what needs the owner. Across projects, the owner's assistant reads the inbox each coordinator writes to, as [inbox.md](inbox.md) sets out, and the owner can still talk to any coordinator directly.
+The owner sets direction and makes the calls only they can. For one project, the coordinator is the only session that talks to them. Threads and workers bring the coordinator what needs the owner. Across projects, the owner's assistant reads the inbox each coordinator writes to, as [inbox.md](inbox.md) sets out, and the owner can still talk to any coordinator directly.
 
 ## Owner documents
 

@@ -1,30 +1,30 @@
 # Running a lesson checkpoint
 
-A lesson learned in one workstream is learned in a silo. It can be right for that change and wrong for the rest of the effort, so it climbs two layers before anything changes. Workers report, leads filter within their workstream, and the coordinator reconciles across workstreams and against the core workflow. The owner approves one batch and never runs a checkpoint.
+A lesson learned in one workstream is learned in a silo. It can be right for that change and wrong for the rest of the effort, so it climbs two layers before anything changes. Workers report, threads filter within their workstream, and the coordinator reconciles across workstreams and against the core workflow. The owner approves one batch and never runs a checkpoint.
 
 ## 1. Workers reflect
 
-Each worker's report ends with its lessons, written while its corrections are still in its context. When a lead wants more, it asks a worker before the worker ends:
+Each worker's report ends with its lessons, written while its corrections are still in its context. When a thread wants more, it asks a worker before the worker ends:
 
 > Report each lesson with the file it would change and the exact wording, and say what it cost you this time. Edit nothing, file nothing, and ask no questions.
 
 When the harness has a reflection command, start the message with it.
 
-## 2. The lead filters
+## 2. The thread filters
 
-The lead sees its whole workstream, so it checks what one worker couldn't:
+The thread sees its whole workstream, so it checks what one worker couldn't:
 
 1. **Merge duplicates.** The same lesson from the author and the review worker, or from several changes, becomes one entry, with how many times it came up.
 2. **Drop one-offs.** A lesson that held for one change only, such as a typo in one brief, is dropped with a line saying why.
-3. **Mark the scope.** Each lesson kept is local to the workstream, such as a quirk of one module, or possibly general. The lead never decides a lesson is general, since it saw one workstream.
+3. **Mark the scope.** Each lesson kept is local to the workstream, such as a quirk of one module, or possibly general. The thread never decides a lesson is general, since it saw one workstream.
 4. **Note conflicts.** When two workers proposed different fixes for one problem, list both.
-5. **Add its own.** A lesson about the lead's own planning or briefs goes on the list the same way.
+5. **Add its own.** A lesson about the thread's own planning or briefs goes on the list the same way.
 
-The lead sends its list in each report, as [prompts/lead.md](prompts/lead.md) sets out.
+The thread sends its list in each report, as [prompts/thread.md](prompts/thread.md) sets out.
 
 ## 3. The coordinator reconciles
 
-After about six merges across all workstreams, and when the effort's last change merges, the coordinator takes every lead's list and checks each lesson against the whole effort. A lesson that fails a check is dropped, rewritten until it passes, or brought to the owner as a choice.
+After about six merges across all workstreams, and when the effort's last change merges, the coordinator takes every thread's list and checks each lesson against the whole effort. A lesson that fails a check is dropped, rewritten until it passes, or brought to the owner as a choice.
 
 | Check | How |
 | :-- | :-- |
@@ -33,7 +33,7 @@ After about six merges across all workstreams, and when the effort's last change
 | It fits the core workflow | Search the repository's `AGENTS.md`, contributing guide, standards, design documents, decision records, and skills for the same topic. A line that disagrees with any of them, or with a decision the owner made, is rewritten to agree or dropped |
 | It goes with the grain | A lesson that pulls toward a pattern the project rejected on purpose is dropped, however well it worked in one workstream |
 | It breaks nothing | Run a proposed check or lint rule against the whole tree, and a proposed hook once. A check that flags existing code ships with those fixes in the same change |
-| It lands in the right place | A lesson one workstream needs goes in its lead's next briefs, not in a shared file. A lesson one repository needs goes in that repository's docs. A lesson that holds beyond this project goes to the inbox as a shared-context lesson, as [inbox.md](inbox.md) sets out, with nothing private from this one |
+| It lands in the right place | A lesson one workstream needs goes in its thread's next briefs, not in a shared file. A lesson one repository needs goes in that repository's docs. A lesson that holds beyond this project goes to the inbox as a shared-context lesson, as [inbox.md](inbox.md) sets out, with nothing private from this one |
 | It earns its place | Weigh what the miss cost and how often it will recur against what the change costs to keep. A line in a file every session loads costs every session |
 
 Add the coordinator's own lessons, such as a brief or a workstream cut that went wrong, and check them the same way.

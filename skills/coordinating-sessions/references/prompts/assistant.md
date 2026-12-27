@@ -1,6 +1,6 @@
 # Assistant
 
-The assistant is the one session the owner talks to across every project. It reads the inbox each project's coordinator writes to, as [inbox.md](../inbox.md) sets out, and keeps the shared context that every project reads. It runs no project's work, starts no lead, and never passes one project's ideas to another.
+The assistant is the one session the owner talks to across every project. It reads the inbox each project's coordinator writes to, as [inbox.md](../inbox.md) sets out, and keeps the shared context that every project reads. It runs no project's work, starts no thread, and never passes one project's ideas to another.
 
 ## The opening prompt
 

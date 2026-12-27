@@ -6,9 +6,9 @@ GitHub issues are the record every session reads. This file covers keeping them 
 
 1. **Check the repository.** `main` exists on GitHub and is the default branch, since GitHub reads `Closes #N` only on a pull request into the default branch. The labels exist. CI runs every check the `Issues and sessions` section of `AGENTS.md` lists, and branch protection on `main` requires them. When a repository fails any of these, offer to fix that first.
 2. **Groom the milestone.** Look for duplicates, work already merged, dependencies stated only in prose, and tasks with no size. Fold small tasks that change the same files into one before any session starts. Each task folded saves a brief, a session's start-up reading, a review, and a report.
-3. **Make the tasklist** with [tasklist.md](tasklist.md): sort the milestone, order the ready tasks, and group them into workstreams. Each workstream gets one lead.
+3. **Make the tasklist** with [tasklist.md](tasklist.md): sort the milestone, order the ready tasks, and group them into workstreams. Each workstream gets one thread.
 
-Re-run the tasklist after several merges, and whenever a lead reports a merge that unblocks another workstream.
+Re-run the tasklist after several merges, and whenever a thread reports a merge that unblocks another workstream.
 
 ## After each merge
 

@@ -1,6 +1,6 @@
 # Tasklist
 
-The tasklist turns a milestone's open issues into a worklist for the coordinator: what to start, in what order, which workstreams run side by side, and which tier each change's worker runs on. Each workstream gets one lead.
+The tasklist turns a milestone's open issues into a worklist for the coordinator: what to start, in what order, which workstreams run side by side, and which tier each change's worker runs on. Each workstream gets one thread.
 
 ## Procedure
 
@@ -13,7 +13,7 @@ The tasklist turns a milestone's open issues into a worklist for the coordinator
    - `tracker` and `parent` are containers, not work.
 3. Read the body of each ready task and check that it is ready to build: no open question, a link to each requirement and design section it builds, and a `Done when` that someone can confirm from the diff or by running the code. A task that fails goes to the largest model at the highest effort, and the note says why. Size any task that has no size label before going on, as `md` unless its design settles every choice or it is plainly large.
 4. Order the ready tasks by priority, then by how many issues each unblocks through chains in the blocked bucket, then smaller first.
-5. Group the ready tasks into workstreams. Two tasks share a workstream when they carry the same area label, when both change the same files on `origin/main`, judged from the design sections each cites, or when one waits on the other. Workstreams run in parallel, up to the cap in `SKILL.md`, and the lead orders the tasks inside one. A blocked issue joins the workstream of its blocker, after it. A small task that moves or deletes code goes before the tasks that would otherwise edit that code.
+5. Group the ready tasks into workstreams. Two tasks share a workstream when they carry the same area label, when both change the same files on `origin/main`, judged from the design sections each cites, or when one waits on the other. Workstreams run in parallel, up to the cap in `SKILL.md`, and the thread orders the tasks inside one. A blocked issue joins the workstream of its blocker, after it. A small task that moves or deletes code goes before the tasks that would otherwise edit that code.
 6. Move `priority:3` tasks that unblock nothing into a tail list for spare capacity.
 7. Report in the format below.
 
