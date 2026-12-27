@@ -11,7 +11,7 @@ One project's lesson is an anecdote, and two is a pattern. So a candidate become
 
 ## Setup
 
-This skill names no harness, tool, or location. A setup block, in the harness's system prompt or in `AGENTS.md`, says where the inbox and the shared context live and how to read and write each, since the assistant is the one role that changes the shared context, and only as the owner approves. It holds pointers, never contents. When there is no block, say what isn't set up and stop. Never guess a location.
+This skill names no harness, tool, or location. A setup block, in the harness's system prompt or in `AGENTS.md`, says where the inbox and the shared context live and how to read and write each. The assistant is the one role that writes to the shared context, and only as the owner approves. It holds pointers, never contents. When there is no block, say what isn't set up and stop. Never guess a location.
 
 ## When it runs
 
