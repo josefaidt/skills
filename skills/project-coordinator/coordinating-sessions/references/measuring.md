@@ -14,8 +14,8 @@ Record a session again when it does more work later. The new record replaces the
 The recording tool describes each number it takes. They come from three places:
 
 1. **The harness:** start and end times, context size and window, compactions, tokens, and cost. When a workstream ran its workers as separate sessions, add their tokens and cost to its own, and say that its workers ran as threads. Otherwise its record looks cheaper than the work was.
-2. **The workstream's reports and pull requests:** workers started and failed, changes merged, changes redone after a review or a merge, and ready changes that waited for a free worker.
-3. **The coordinator's own count:** ready workstreams that waited for a slot, times the owner corrected it, questions it asked again after an answer, files it read again after compacting, inbox entries that needed every fresh-reader round, and decisions that were slow or unclear to the owner. Nothing can recover these later, so note each one as it happens, where the coordinator keeps its other state.
+2. **The workstream's reports and pull requests:** workers started and failed, changes merged, changes redone after a review or a merge, ready changes that waited for a free worker, and times it waited on the other half of a split.
+3. **The coordinator's own count:** what only it sees, such as ready workstreams that waited for a slot, or each decision the owner answered and whether it was slow or unclear. Nothing can recover these later, so read the tool's coordinator fields when the effort starts, and tally each one as it happens, where the coordinator keeps its other state.
 
 Send the "Defaults" values the session really worked under, and leave out any it didn't follow. A session that ran no workers says nothing about the worker cap.
 
