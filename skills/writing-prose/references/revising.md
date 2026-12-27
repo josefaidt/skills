@@ -4,7 +4,7 @@ A revision leaves the document reading as one piece written today. The gotchas b
 
 ## Carry new information through the whole document
 
-New information, such as a decision, a reframing, or a fact, lands everywhere it touches, not only in the section you were editing. Before you finish, trace it: does an earlier section need to introduce it, does a later one need to reflect it, and does any claim now contradict it? Put each part at its section's altitude, with the framing in the summary, the mechanism in the body, and the open question in the open decisions or FAQ.
+New information, such as a decision, a reframing, or a fact, lands everywhere it touches, not only in the section you were editing. Before you finish, trace it: does an earlier section need to introduce it, does a later one need to reflect it, and does any claim now contradict it? Put each part at its section's altitude, with the framing in the summary, the mechanism in the body, and the open question in the open decisions or FAQ. A vision document is the exception: [vision.md](vision.md) says when a change reaches one.
 
 - Avoid: a new constraint stated in one requirement while the summary and the FAQ still describe the old behavior.
 - Prefer: the summary names the constraint, the requirement specifies it, and the FAQ answer that assumed otherwise is rewritten.

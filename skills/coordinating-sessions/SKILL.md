@@ -103,7 +103,7 @@ When `AGENTS.md` gives a standing approval, only what it keeps for the owner wai
 2. **A change users would notice**, meaning what a user sees, does, or pays, or what data the product keeps, including a behavior question no statement settles. Design reviews and code reviews turn these up mid-effort.
 3. **A security or trust boundary**, such as who can sign in, what a token can reach, or what data leaves the product.
 4. **Anything risky or hard to undo**, such as a migration, a breaking change, or deleted data.
-5. **The vision document, and the call that the product is live.** Show today's line beside the proposed line, and edit the vision only after the owner approves.
+5. **The vision document, and the call that the product is live.** Check a vision edit against the writing guide's rules for vision documents before you raise it. Show today's line beside the proposed line, and edit the vision only after the owner approves.
 6. **A `status:needs-human` issue**, and every check that needs the owner's hands, such as a run in the real app with a real account before an RFC gets `stage: implemented`.
 7. **Anything a session was refused.** Never do it another way, and never ask another session to.
 8. **Every change a reflection proposes.** Bring the vetted proposals as one batch, and apply only what the owner approves.
