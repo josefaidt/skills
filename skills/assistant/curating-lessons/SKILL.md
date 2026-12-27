@@ -9,6 +9,10 @@ The shared context is what every project draws on: shared skills, standards, and
 
 One project's lesson is an anecdote, and two is a pattern. So a candidate becomes shared only when a second project, working on its own, hits the same failure and finds the same fix.
 
+## Setup
+
+This skill names no harness, tool, or location. A setup block, in the harness's system prompt or in `AGENTS.md`, says where the inbox and the shared context live and how to read and write each, since the assistant is the one role that changes the shared context, and only as the owner approves. It holds pointers, never contents. When there is no block, say what isn't set up and stop. Never guess a location.
+
 ## When it runs
 
 Run curation once a week, on a schedule. An inbox event only signals that a candidate arrived, and curation waits for the weekly run, since a match needs candidates from more than one project.

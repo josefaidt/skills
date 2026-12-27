@@ -7,6 +7,10 @@ description: Triage the owner's cross-project inbox into one ranked batch of dec
 
 The owner's assistant works across every project. Each project's coordinator writes to a shared inbox: **decisions** only the owner can settle, and **mail** for their information. Triage turns that queue into one short batch, so the owner sees what needs them, in order, and decides without opening a project's thread. The assistant runs no project's work and changes nothing in one.
 
+## Setup
+
+This skill names no harness, tool, or location. A setup block, in the harness's system prompt or in `AGENTS.md`, says where the inbox and the shared context live and how to read and write each. It holds pointers, never contents. When there is no block, say what isn't set up and stop. Never guess a location.
+
 ## When it runs
 
 An event, such as a new inbox entry, only signals that something changed. Judgment needs a session, so triage runs at two kinds of moments:

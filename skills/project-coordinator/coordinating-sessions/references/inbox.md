@@ -2,7 +2,7 @@
 
 The inbox is where the coordinator's outputs go: a durable queue of decisions, mail, and lesson candidates. Whoever reads it, the owner or a layer above that works across projects, sits outside this skill, so write each entry to stand alone. The owner can still talk to the coordinator directly, so the inbox adds a path and replaces none.
 
-Write to the inbox the owner set up, such as a file, an issue tracker, or a shared memory folder, named in the project's instructions or `AGENTS.md`. When none is set up, raise decisions in the coordinator's own chat instead, and keep them in GitHub as [issues.md](issues.md) sets out. Raise each decision in one place, never both.
+The setup block says where the inbox lives and how to post to it, as [setup.md](setup.md) sets out. When there is none, raise decisions in the coordinator's own chat instead, and keep them in GitHub as [issues.md](issues.md) sets out. Raise each decision in one place, never both.
 
 ## Two kinds of entry
 

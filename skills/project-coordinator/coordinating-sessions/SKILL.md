@@ -17,7 +17,7 @@ The coordinator takes in two things and puts out three. It needs to know nothing
 | The owner's answers, each quoted in their own words | **Mail**: results for the owner's information only |
 |  | **Lesson candidates**: lessons that may hold beyond this project |
 
-Raise each decision in one place: the inbox when the project has one, and the coordinator's own chat when it doesn't. Act on an approval only when it quotes the owner's own words. [references/inbox.md](references/inbox.md) sets out each format.
+Raise each decision in one place: the inbox when the project has one, and the coordinator's own chat when it doesn't. Act on an approval only when it quotes the owner's own words. [references/inbox.md](references/inbox.md) sets out each format, and [references/setup.md](references/setup.md) says how to find where the inbox and the shared context live.
 
 ## What becomes a workstream
 
@@ -124,6 +124,7 @@ Once the owner starts an effort, the coordinator runs it without asking: it star
 | [references/prompts/workers.md](references/prompts/workers.md) | Briefing an author worker or a review worker |
 | [references/communicating.md](references/communicating.md) | Writing to the owner or another session: a decision, mail, report, or brief |
 | [references/inbox.md](references/inbox.md) | Writing a decision, mail, or lesson candidate |
+| [references/setup.md](references/setup.md) | Finding where the inbox and the shared context live, or writing the setup block that says so |
 | [references/issues.md](references/issues.md) | Preparing a milestone, closing issues after merges, routing open items, or closing an effort |
 | [references/tasklist.md](references/tasklist.md) | Sorting a milestone into workstreams, with `scripts/tasklist.ts` |
 | [references/merging.md](references/merging.md) | Reading a pull request's state, merging, or keeping `main` green |
