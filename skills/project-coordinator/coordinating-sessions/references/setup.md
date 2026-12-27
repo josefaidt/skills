@@ -5,7 +5,7 @@ This skill names no harness, tool, or location for the inbox or the shared conte
 ## What the block holds
 
 - **Pointers, never contents.** Say where each thing lives and how to read and write it. Lessons load on demand, by matching their tags against the project.
-- **Only what this role uses.** A project coordinator reads the shared context and posts to the inbox. Workstream sessions and workers get what they need from their brief, so their block names neither.
+- **Only what this role uses.** A project coordinator reads the shared context and posts to the inbox. The cross-project assistant's block also says how to write to the shared context, where it applies the lessons that pass its safety check and asks the owner about the rest. Workstream sessions and workers get what they need from their brief, so their block names neither.
 
 ## Template
 

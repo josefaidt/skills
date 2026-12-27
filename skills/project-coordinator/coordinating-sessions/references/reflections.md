@@ -1,6 +1,6 @@
 # Running a lesson checkpoint
 
-A lesson learned in one workstream is learned in a silo. It can be right for that change and wrong for the rest of the effort, so it climbs two layers before anything changes. Workers report, workstream sessions filter within their workstream, and the coordinator reconciles across workstreams and against the core workflow. The owner approves one batch and never runs a checkpoint.
+A lesson learned in one workstream is learned in a silo. It can be right for that change and wrong for the rest of the effort, so it climbs two layers before anything changes. Workers report, workstream sessions filter within their workstream, and the coordinator reconciles across workstreams and against the core workflow. The coordinator applies the safe lessons itself, the owner decides only the rest, and the owner never runs a checkpoint.
 
 ## 1. Workers reflect
 
@@ -38,17 +38,19 @@ At each checkpoint in "Defaults" in `SKILL.md`, the coordinator takes every work
 
 Add the coordinator's own lessons, such as a brief or a workstream cut that went wrong, and check them the same way.
 
-## 4. Bring the owner one batch
+## 4. Apply or ask
 
-Raise the batch as one decision, as [owner.md](owner.md) sets out, in plain English. For each proposal, give:
+The owner should not be the bottleneck, so the coordinator applies a lesson to the project's own docs itself when all of these hold:
 
-1. Take or skip, as your recommendation.
-2. The problem, which workstreams hit it, and what it cost.
-3. The file, and the exact wording or check.
-4. What could go wrong, and what you checked to rule it out.
+1. **It adds or clarifies.** It removes, weakens, or contradicts no existing rule and no decision the owner made.
+2. **It is one small entry** that can be undone alone.
+3. **A fresh reader understands it** with no context from the workstream that taught it.
+4. **It stays clear of the owner's ground:** security or trust, spending, deleting data, the vision, what needs the owner's approval, and what any session may do, this list included.
 
-Then list each lesson dropped at either layer, in a line each with its reason, so the owner can bring one back. A checkpoint whose lessons all read "none" says so in a line.
+A lesson that fails point 1 or point 4 goes to the owner as one decision, as [owner.md](owner.md) sets out, with the take-or-skip recommendation, the problem and its cost, the file and exact wording, and what could go wrong. A lesson that only lacks evidence or clarity never goes to the owner: hold it for the next checkpoint, or drop it with a line saying why.
 
-## 5. Apply what the owner approves
+## 5. Apply and report
 
-The coordinator makes the approved changes itself, since lessons from several workstreams often touch one file. Changes to this repository go in one pull request, which merges like any other. A shared-context change goes through the inbox, and any repository that vendors a changed skill re-vendors it once that change merges. Approving the wording approves the merge.
+The coordinator makes the changes itself, since lessons from several workstreams often touch one file. Changes to this repository go in one pull request, which merges like any other. A lesson that may hold beyond this project also goes to the inbox as a candidate.
+
+Send one mail per checkpoint listing what was applied, one line each with how to undo it, and each lesson dropped with its reason, so the owner can bring one back. When an applied lesson later fails or causes a correction, remove it and say so in the next mail. A checkpoint whose lessons all read "none" says so in a line.

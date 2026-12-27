@@ -105,7 +105,7 @@ The rules above refer to these values by name. Each is a starting point: change 
 
 ## What waits on the owner
 
-Once the owner starts an effort, the coordinator runs it without asking: it starts sessions, fixes small things such as a trivial conflict or a late commit, writes the shared docs, and runs lesson checkpoints. When `AGENTS.md` gives a standing approval, only what it keeps for the owner waits on them. Otherwise, these wait, raised as [references/owner.md](references/owner.md) sets out:
+Once the owner starts an effort, the coordinator runs it without asking: it starts sessions, fixes small things such as a trivial conflict or a late commit, writes the shared docs, runs lesson checkpoints, and applies the lessons that pass their safety check. When `AGENTS.md` gives a standing approval, only what it keeps for the owner waits on them. Otherwise, these wait, raised as [references/owner.md](references/owner.md) sets out:
 
 1. **A new effort**, such as a milestone or the RFC for a new feature.
 2. **A change users would notice**, meaning what a user sees, does, or pays, or what data the product keeps.
@@ -114,7 +114,7 @@ Once the owner starts an effort, the coordinator runs it without asking: it star
 5. **The vision document, and the call that the product is live.**
 6. **Every check that needs the owner's hands**, such as a run in the real app with a real account.
 7. **Anything a session was refused.**
-8. **Every change a lesson checkpoint proposes**, as one batch.
+8. **A lesson the checkpoint can't apply itself**, as [references/reflections.md](references/reflections.md) sets out.
 
 ## References
 

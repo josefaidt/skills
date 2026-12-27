@@ -9,7 +9,7 @@ The setup block says where the inbox lives and how to post to it, as [setup.md](
 The inbox holds two kinds of entry, so the owner can tell at a glance what needs them:
 
 - **Decision**: something only the owner can settle. It is the one kind that interrupts them.
-- **Mail**: for the owner's information only, such as a weekly digest, a finished result, or a lesson batch already approved. Mail never interrupts, and the owner reads it in batches.
+- **Mail**: for the owner's information only, such as a weekly digest, a finished result, or the lessons a checkpoint applied. Mail never interrupts, and the owner reads it in batches.
 
 When an entry fits neither, it stays in the project's own chat. Write every entry in plain English: short full sentences, everyday words, no jargon, no bare IDs, and no arrows.
 
@@ -65,4 +65,4 @@ Every lesson starts in the project's own memory or docs, where the coordinator r
 - **Posted:** <date>
 ```
 
-The project field is for whoever curates the shared context, and never reaches another project. What becomes shared, and when, is that layer's call: a candidate posted here changes nothing until the owner approves it.
+The project field is for whoever curates the shared context, and never reaches another project. What becomes shared, and when, is that layer's call: a candidate posted here changes nothing in another project on its own.
