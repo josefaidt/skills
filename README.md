@@ -98,7 +98,7 @@ Three skills split the work of running several projects with agents: `coordinati
 
 ### What your setup supplies
 
-The skills name no harness, tool, or location. Your setup supplies the inbox and the shared context, and a short setup block, in the harness's system prompt or in `AGENTS.md`, that points to each and says what the role may do with it. `coordinating-sessions/references/setup.md` has a template. With no block, a session says so and keeps lessons in its project.
+The skills name no harness, tool, or location. Your setup supplies the inbox and the shared context, and a short setup block, in the harness's system prompt or in `AGENTS.md`, that points to each and says what the role may do with it. [`setup.md`](./skills/project-coordinator/coordinating-sessions/references/setup.md) has a template. With no block, a session says so and keeps lessons in its project.
 
 ### When to use them
 
