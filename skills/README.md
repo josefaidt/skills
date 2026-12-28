@@ -52,7 +52,7 @@ A skill loads only when the agent decides that it fits, so it cannot shape every
 | [`writing-prose/references/prd.md`](./writing-prose/references/prd.md) | PRDs: executive summary, customer problem, numbered user stories with acceptance criteria, behavioral clarifications, open decisions |
 | [`writing-prose/references/design-doc.md`](./writing-prose/references/design-doc.md) | Design documents: summary, traceability to acceptance criteria, design, decisions, scope, open questions |
 | [`writing-prose/references/rfc.md`](./writing-prose/references/rfc.md) | RFCs: motivation, behavior as MUST, SHOULD, and MAY statements, design, and the status lifecycle |
-| [`writing-prose/references/vision.md`](./writing-prose/references/vision.md) | Vision documents: the high-level picture only, the test that keeps tactical details out, and when to propose an edit |
+| [`writing-prose/references/vision.md`](./writing-prose/references/vision.md) | Vision documents: the high-level picture only, the default sections, the test that keeps tactical details out, and when to propose an edit |
 | [`writing-prose/references/business-doc.md`](./writing-prose/references/business-doc.md) | Internal product and business docs: proposals, analyses, strategy memos, options-and-tenets templates |
 | [`writing-prose/references/anti-patterns.md`](./writing-prose/references/anti-patterns.md) | The tripwire scan: phrase patterns, em-dash use, banned words, comparison closures, heading shapes |
 | [`writing-prose/references/markdown-gfm.md`](./writing-prose/references/markdown-gfm.md) | GFM formatting: fences, lists, headings, tables, emphasis, blockquotes |
