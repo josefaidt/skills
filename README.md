@@ -83,6 +83,36 @@ See [`skills/README.md`](./skills/README.md) for what each skill covers.
 
 Each skill directory stands alone. A skill never requires another, so any one of them can be copied out on its own.
 
+## Coordinating projects and sessions
+
+Three skills split the work of running several projects with agents: `coordinating-sessions` for the coordinator of one project, and `triaging-inbox` and `curating-lessons` for an assistant that works across them. They rest on a few ideas.
+
+### How the work is shaped
+
+- **One assistant across projects.** The owner talks to one assistant about everything that needs them. It reads an inbox every project writes to, ranks what waits on the owner into one short batch, and keeps the shared context that every project reads. It runs no project's work.
+- **One coordinator per project.** A project coordinator owns one project and nothing else. Goals and the owner's answers come in, and decisions, mail, and lesson candidates go out. The owner can still talk to any coordinator directly for deep work on one project.
+- **Workstreams with workers.** The coordinator cuts its project into workstreams, such as one feature each, so work that depends on other work stays together. One session runs each workstream: it holds the plan, hands code to worker subagents, and has a fresh worker review every change. A client may show that session as a thread.
+- **Decisions short enough to answer.** An inbox decision reads in about 30 seconds, with the options, a recommendation, and links only for depth. Mail is for information and never interrupts.
+- **Lessons climb, and projects never talk sideways.** A lesson starts in its project. It becomes a candidate for the shared context only when it can be stated without the project's names, and becomes shared only when a second project finds the same failure and fix on its own. A lesson that only adds or clarifies, can be undone alone, and stays off the owner's ground applies itself, so the owner sees only the rest.
+- **Limits are defaults.** The caps on running sessions, the point at which a workstream splits, and when a coordinator compacts live in one table in `coordinating-sessions`, to change when data shows a better value.
+
+### What your setup supplies
+
+The skills name no harness, tool, or location. Your setup supplies the inbox and the shared context, and a short setup block, in the harness's system prompt or in `AGENTS.md`, that points to each and says what the role may do with it. `coordinating-sessions/references/setup.md` has a template. With no block, a session says so and keeps lessons in its project.
+
+### When to use them
+
+- **Use `coordinating-sessions` where nothing else coordinates**, such as a custom harness, or a plain Claude Code session you ask to run a milestone.
+- **Use the assistant skills** once more than one project writes to a shared inbox.
+- **Don't load `coordinating-sessions` in a Claude project.** The project chat already has its own coordinator, and the two sets of rules clash. Put only the parts that don't compete in the project's instructions instead:
+
+```markdown
+- A fresh worker reviews every change before it merges. No change merges on its author's review alone.
+- Merge pull requests once CI passes, without asking me.
+- Bring me only: new efforts, changes users would notice, security or trust boundaries, anything hard to undo, and the vision.
+- Apply a lesson yourself when it only adds or clarifies, can be undone alone, reads clearly with no project context, and touches none of the above. Bring me the rest as one batch.
+```
+
 ## Installing
 
 ### Skills
