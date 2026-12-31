@@ -71,7 +71,7 @@ The anti-pattern catalog draws on two open-source skills that document AI writin
 
 ## Answering skills
 
-[`answering-with-sources`](./answering-with-sources/) applies when an answer depends on documents, specs, code, or other sources rather than general knowledge. It prefixes substantive answers with a "Sources consulted" list, each source with its location and a High/Medium/Low confidence level, and prefers citing a specific source over answering from memory. It is model-invoked, so an agent reaches for it on its own when accuracy and provenance matter.
+[`answering-with-sources`](./answering-with-sources/) applies when an answer depends on documents, specs, code, or other sources rather than general knowledge. It prefixes substantive answers with a "Sources consulted" list, each source with its location and a High/Medium/Low confidence level, and prefers citing a specific source over answering from memory. A price, a limit, or a claim about code or another product is checked even for a short question. It is model-invoked, so an agent reaches for it on its own when accuracy and provenance matter.
 
 ## TypeScript skills
 
@@ -116,7 +116,7 @@ The pipeline follows Cloudflare's [standards enforcement](https://blog.cloudflar
 
 ## Agent environment skills
 
-[`reflect`](./reflect/) mines a session at its end for lessons that will still hold in six months and would change what a future agent does, and routes each to where it will fire: a mechanical mistake to an automated check, a judgment call to a standard, a missed skill to its description, a question to the requirements or design document, and a repo-wide note out of memory. It lists what it accepted, what it rejected and why, and what belongs in a backlog, and edits nothing until the user approves. It runs only when the user invokes it, with optional focus topics to examine in depth.
+[`reflect`](./reflect/) mines a session at its end, or several sessions together, for lessons that will still hold in six months and would change what a future agent does, and routes each to where it will fire: a mechanical mistake to an automated check, a judgment call to a standard, a missed skill to its description, a question to the requirements or design document, and a repo-wide note out of memory. It lists what it accepted, what it rejected and why, and what belongs in a backlog, and edits nothing until the user approves. It runs only when the user invokes it, with optional focus topics to examine in depth.
 
 [`where-we-at`](./where-we-at/) says what changed since the user's last message, lists each decision waiting on them with the agent's pick and its risk, and says what comes next. It loads when the user asks a question such as "where are we at?"
 

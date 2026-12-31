@@ -1,11 +1,11 @@
 ---
 name: answering-with-sources
-description: Find, check, and cite the sources behind an answer, with a confidence level for each. Use when asked to research, look up, verify, or cite something, or when an answer rests on docs, specs, or tickets.
+description: Find, check, and cite the sources behind an answer, with a confidence level for each. Use when asked to research, verify, or cite, or when an answer rests on docs or tickets, or states a price, estimate, limit, or what code or another product does.
 ---
 
 # Answering with sources
 
-Ground substantive answers in the sources you actually consulted, and show your work. This applies when the answer depends on documents, specs, code, tickets, or other retrievable material. It does not apply to casual conversation or small factual details you already hold; answer those directly.
+Ground substantive answers in the sources you actually consulted, and show your work. This applies when the answer depends on documents, specs, code, tickets, or other retrievable material. It does not apply to casual conversation. A short question still gets a short answer, but a price, a limit, or a claim about code or another product is checked first, however sure you are. Call an estimate an estimate, and give its basis.
 
 ## Method
 

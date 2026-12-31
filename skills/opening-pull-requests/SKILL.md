@@ -60,7 +60,7 @@ When a later commit changes something the body says, rewrite those lines after t
 
 ## CI failures
 
-Read only the failing steps: list the head commit's check runs to find the failed job, then read that job's log. Reproduce the failure with the same command and fix the cause. A failure that does not reproduce and touches nothing in the diff gets one rerun. A second failure is real. Report CI by check name, since one passing check says nothing about another.
+Read only the failing steps: list the head commit's check runs to find the failed job, then read that job's log. Reproduce the failure with the same command and fix the cause. A failure that does not reproduce and touches nothing in the diff gets one rerun, once it is on record. Search the open issues for the test's name and its error first. File one with the run's link when none covers it, and add the link when one does. A second failure is real, on this pull request or any other, so find its cause. Report CI by check name, since one passing check says nothing about another.
 
 ## Review threads and conflicts
 
