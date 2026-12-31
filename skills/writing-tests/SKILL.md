@@ -52,4 +52,4 @@ Say plainly which of these you did not run.
 
 ## When a test fails
 
-A failure in code the diff does not touch, with a different test each run, points at machine load. Check the load, then rerun only those files before you treat it as a bug. Never fix a failure by loosening an assertion, adding a sleep or a retry, or skipping the test.
+A failure in code the diff does not touch, with a different test each run, points at machine load. Check the load, then rerun only those files before you treat it as a bug. When it happens in CI, record it in an issue with the run's link before the rerun, since the same failure twice has a cause. Never fix a failure by loosening an assertion, adding a sleep or a retry, or skipping the test.
