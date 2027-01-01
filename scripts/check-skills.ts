@@ -141,7 +141,7 @@ function isFolder(entry: Dirent): boolean {
   return entry.isDirectory()
 }
 
-/* A skill's name and its folder under the repository root, such as `skills/assistant/triaging-inbox`. */
+/* A skill's name and its folder under the repository root, such as `skills/project-coordinator/coordinating-sessions`. */
 interface Skill {
   name: string
   folder: string
